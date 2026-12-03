@@ -201,7 +201,7 @@ python <LOCAL_TOOLS_ROOT>/idml_chapter_build.py ^
   --manuscript-md "<CH_ROOT>/Manuscript/<ChapterName>_Manuscript.md"
 ```
 
-**`--manuscript-md` is required** (2026-12-02). The eBook page shows each RCF term in violet small caps once in the whole book and plain everywhere else, so a print build from the eBook page alone loses the manuscript's term bold. In Ch8 all 22 term bolds were missing and <AUTHOR> had to bold them by hand. With the flag, the builder bolds an RCF term wherever the manuscript bolds it (the term's first introduction), so print keeps the manuscript's sentence. The list of terms comes from `<Ch>_TermStyling_CONFIRMED.md`, which the builder looks for in `<CH_ROOT>/Governance/`, then `<CH_ROOT>/Manuscript/`; pass `--term-styling` if it is elsewhere. If it finds none, it warns and uses only the eBook's term spans: treat that warning as a stop and find the file. Without `--manuscript-md`, the build still runs but warns that the term bold will be missing.
+**`--manuscript-md` is required** (2026-12-02). The eBook page shows each RCF term in violet small caps once in the whole book and plain everywhere else, so a print build from the eBook page alone loses the manuscript's term bold. In Ch8 all 22 term bolds were missing and <AUTHOR> had to bold them by hand. With the flag, the builder bolds an RCF term wherever the manuscript bolds it (the term's first introduction), so print keeps the manuscript's sentence. The list of terms comes from `<ChapterName>_TermStyling_CONFIRMED.md`, which the builder looks for in `<CH_ROOT>/Governance/`, then `<CH_ROOT>/Manuscript/`; pass `--term-styling` if it is elsewhere. If it finds none, it warns and uses only the eBook's term spans: treat that warning as a stop and find the file. Without `--manuscript-md`, the build still runs but warns that the term bold will be missing.
 
 It prints a JSON report covering:
 - pages;
@@ -217,12 +217,11 @@ python -I <LOCAL_TOOLS_ROOT>/booktools/print_bold_check.py ^
   --idml "<CH_ROOT>/InDesign/<NNN>_Chapter<N>_<Title>.idml" ^
   --md "<CH_ROOT>/Manuscript/<ChapterName>_Manuscript.md" ^
   --ebook "<EBOOK_DSM_ROOT>/Chapter<N>_eBook.dc.html" ^
-  --term-styling "<CH_ROOT>/Governance/<ChapterName>_TermStyling_CONFIRMED.md" ^
   --md-out "<CH_ROOT>/InDesign/<ChapterName>_PrintBoldCheck_<YYYYMMDD>.md"
 ```
 
-- It is read-only and always exits 0, so read the counts. Expect **0 missing and 0 extra term spots** (marked `TERM`).
-- A spot is tagged `TERM` only from the TermStyling file and the eBook's term spans. Without them nothing is tagged, and "0 TERM" proves nothing. So pass both (use the `Manuscript/` path for `--term-styling` if that is where the file is), and check that the untagged missing spots look plausible.
+- It is read-only and exits 0 whenever it runs (it never fails on findings), so read the counts. Expect **0 missing and 0 extra term spots** (marked `TERM`).
+- A spot is tagged `TERM` from the TermStyling file and the eBook's term spans. Always pass `--ebook`: it has no fallback. The TermStyling file is found from `--md` (in `<CH_ROOT>/Governance/`, then `<CH_ROOT>/Manuscript/`); add `--term-styling <path>` only when it is elsewhere. If no terms are found, "0 TERM" proves nothing: with `--json`, check that `termStyling` names the file, and check that the untagged missing spots look plausible.
 - A missing `TERM` spot means the build is wrong: rebuild with `--manuscript-md`. Don't hand the IDML to <AUTHOR> until it shows 0.
 - Bold that the manuscript has on something that isn't an RCF term is reported but not added automatically. List it in the print build note for <AUTHOR> to decide.
 - Run it again after any later IDML patch, and on <AUTHOR>'s finished IDML before PHASE 4 Part 0 syncs print edits back. When print and manuscript bold the same term in different sentences, use the manuscript's sentence (<AUTHOR>, 2026-12-02).
