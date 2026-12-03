@@ -5,6 +5,22 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 
 ---
 
+## [v1.4.3] — 2026-12-02 (PROD)
+
+**Folder:** `v_1_3_0/` (edited in place, so no new version folder) · **Tag:** `v1_4_3.PROD`. Released with the author's go-ahead after the check was run on Ch8 (it finds the 15 missing and 3 extra term bolds in his pre-fix print IDML, and 0 in the fixed one).
+
+This release includes the PHASE 3.5B term-bold steps (#72, PR #73).
+
+The deployed `instructions/` copy matches this release.
+
+## [v1.4.3] — PHASE 3.5B: print keeps the manuscript's term bold (#72)
+
+Edited in place in `v_1_3_0/`. From the Ch8 final sync (2026-12-02): the print IDML is built from the eBook page, where each RCF term is styled once in the whole book and plain elsewhere, so all 22 of Ch8's term bolds were missing in print and the author bolded them by hand.
+
+- **Build (PHASE 3.5B §4):** `idml_chapter_build.py` now takes `--manuscript-md "<CH_ROOT>/Manuscript/<ChapterName>_Manuscript.md"`, and the runbook marks it required. It bolds an RCF term wherever the manuscript bolds it. The term list comes from `<ChapterName>_TermStyling_CONFIRMED.md` (looked for in `Governance/`, then `Manuscript/`, or given by `--term-styling`); if none is found the build warns and uses only the eBook's term spans, which is a stop. Without `--manuscript-md` the build warns.
+- **Bold check (required before hand-off):** `booktools/print_bold_check.py --idml … --md … --ebook … --md-out …` compares print bold with the manuscript. It is read-only and exits 0 whenever it runs, so read the counts: expect 0 missing and 0 extra `TERM` spots. `TERM` tags come from the TermStyling file (found from `--md`, or `--term-styling`) and the eBook's term spans, so `--ebook` is always passed. A missing term means rebuild. Non-term manuscript bold is listed for the author, not added. Re-run after any IDML patch and on the author's finished IDML before PHASE 4 Part 0. When print and manuscript bold a term in different sentences, the manuscript's sentence wins (author, 2026-12-02). Record the result in the print build note (`<CH_ROOT>/InDesign/<ChapterName>_PrintBuild_<YYYYMMDD>.md`).
+- **Updated:** PHASE 3.5B (tools table, §4), PHASE 4 (the Part 0 print-sync note: run the bold check on the author's finished IDML first), HOW_TO_RUN_THE_PIPELINE (Step 2d items 3 and 4), MASTER_PIPELINE_OVERVIEW (3.5B summary, outputs table, folder tree, deterministic tools). The deployed `instructions/` copy matches.
+
 ## [v1.4.2] — 2026-11-25 (PROD)
 
 **Folder:** `v_1_3_0/` (edited in place, so no new version folder) · **Tag:** `v1_4_2.PROD`. Released after the HumanSourceCheck was tested on Ch2 (2026-11-24), with the author's go-ahead.
