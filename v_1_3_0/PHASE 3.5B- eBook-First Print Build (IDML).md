@@ -23,8 +23,9 @@ Neither phase blocks the other. **3.5B is the default, 3.5A is the fallback, and
 |---|---|
 | `ebook_paginate.py` | Fits the eBook's content blocks into fixed 8.5×11 `<doc-page>` pages, measured in headless Edge |
 | `ebook_print.py` | Prints an eBook page file to PDF once fonts, images, and pages are ready, and checks the fonts |
-| `idml_chapter_build.py` | Builds the chapter's print IDML from the eBook page file |
+| `idml_chapter_build.py` | Builds the chapter's print IDML from the eBook page file, with the manuscript's term bold (`--manuscript-md`) |
 | `idml_workbook_build.py` | Builds the exercise's print IDML by cloning the previous exercise's IDML |
+| `booktools/print_bold_check.py` | Compares the print IDML's bold with the manuscript MD, paragraph by paragraph (read-only) |
 
 The IDML tools need the Python standard library, plus Pillow and the fonts' TTF files for text measurement. The eBook tools also need `websocket-client` and Edge or Chrome.
 
@@ -196,8 +197,11 @@ python <LOCAL_TOOLS_ROOT>/idml_chapter_build.py ^
   --out "<CH_ROOT>/InDesign/<NNN>_Chapter<N>_<Title>.idml" ^
   --chapter-number <N> --chapter-word <WORD> --title "<Chapter Title>" ^
   --epigraph "<epigraph>" [--attribution "<name>"] ^
-  --figures-dir "<CH_ROOT>/Figures/CMYK" --body-pages <estimate> --first-page-number <first body page>
+  --figures-dir "<CH_ROOT>/Figures/CMYK" --body-pages <estimate> --first-page-number <first body page> ^
+  --manuscript-md "<CH_ROOT>/Manuscript/<ChapterName>_Manuscript.md"
 ```
+
+**`--manuscript-md` is required** (2026-12-02). The eBook page shows each RCF term in violet small caps once in the whole book and plain everywhere else, so a print build from the eBook page alone loses the manuscript's term bold. In Ch8 all 22 term bolds were missing and <AUTHOR> had to bold them by hand. With the flag, the builder bolds an RCF term wherever the manuscript bolds it (the term's first introduction), so print keeps the manuscript's sentence. The list of terms comes from `<Ch>_TermStyling_CONFIRMED.md`, which the builder looks for in `<CH_ROOT>/Governance/`, then `<CH_ROOT>/Manuscript/`; pass `--term-styling` if it is elsewhere. If it finds none, it warns and uses only the eBook's term spans: treat that warning as a stop and find the file. Without `--manuscript-md`, the build still runs but warns that the term bold will be missing.
 
 It prints a JSON report covering:
 - pages;
@@ -205,6 +209,24 @@ It prints a JSON report covering:
 - figures, with their effective ppi;
 - callouts;
 - warnings.
+
+**Bold check (required before hand-off).** Compare the new IDML's bold with the manuscript:
+
+```
+python -I <LOCAL_TOOLS_ROOT>/booktools/print_bold_check.py ^
+  --idml "<CH_ROOT>/InDesign/<NNN>_Chapter<N>_<Title>.idml" ^
+  --md "<CH_ROOT>/Manuscript/<ChapterName>_Manuscript.md" ^
+  --ebook "<EBOOK_DSM_ROOT>/Chapter<N>_eBook.dc.html" ^
+  --term-styling "<CH_ROOT>/Governance/<ChapterName>_TermStyling_CONFIRMED.md" ^
+  --md-out "<CH_ROOT>/InDesign/<ChapterName>_PrintBoldCheck_<YYYYMMDD>.md"
+```
+
+- It is read-only and always exits 0, so read the counts. Expect **0 missing and 0 extra term spots** (marked `TERM`).
+- A spot is tagged `TERM` only from the TermStyling file and the eBook's term spans. Without them nothing is tagged, and "0 TERM" proves nothing. So pass both (use the `Manuscript/` path for `--term-styling` if that is where the file is), and check that the untagged missing spots look plausible.
+- A missing `TERM` spot means the build is wrong: rebuild with `--manuscript-md`. Don't hand the IDML to <AUTHOR> until it shows 0.
+- Bold that the manuscript has on something that isn't an RCF term is reported but not added automatically. List it in the print build note for <AUTHOR> to decide.
+- Run it again after any later IDML patch, and on <AUTHOR>'s finished IDML before PHASE 4 Part 0 syncs print edits back. When print and manuscript bold the same term in different sentences, use the manuscript's sentence (<AUTHOR>, 2026-12-02).
+- Record the result (counts and the report path) in the chapter's print build note, `<CH_ROOT>/InDesign/<ChapterName>_PrintBuild_<YYYYMMDD>.md`: the build's summary for <AUTHOR> (base IDML, JSON report highlights, warnings, page count).
 
 ## 5. Workbook: exercise print IDML (`idml_workbook_build.py`)
 
