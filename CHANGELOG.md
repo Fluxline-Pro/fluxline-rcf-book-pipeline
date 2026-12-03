@@ -5,7 +5,15 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 
 ---
 
-## [Unreleased] — PHASE 3.5B: print keeps the manuscript's term bold (#72)
+## [v1.4.3] — 2026-12-02 (PROD)
+
+**Folder:** `v_1_3_0/` (edited in place, so no new version folder) · **Tag:** `v1_4_3.PROD`. Released with the author's go-ahead after the check was run on Ch8 (it finds the 15 missing and 3 extra term bolds in his pre-fix print IDML, and 0 in the fixed one).
+
+This release includes the PHASE 3.5B term-bold steps (#72, PR #73).
+
+The deployed `instructions/` copy matches this release.
+
+## [v1.4.3] — PHASE 3.5B: print keeps the manuscript's term bold (#72)
 
 Edited in place in `v_1_3_0/`. From the Ch8 final sync (2026-12-02): the print IDML is built from the eBook page, where each RCF term is styled once in the whole book and plain elsewhere, so all 22 of Ch8's term bolds were missing in print and the author bolded them by hand.
 
