@@ -83,7 +83,7 @@ Each eBook page links its system's tokens and components through `dsm_css.py` (P
 
 **Release v1.2 (2026-10-22): eBook-first print build (IDML).**
 - **New PHASE 3.5B.** The eBook is built first. The print documents are then generated as InDesign IDML files that replicate it:
-  - the chapter (7×10), by `idml_chapter_build.py`, starting from <AUTHOR>'s last finished chapter IDML, in the previous chapter's `InDesign/` folder (<AUTHOR>, 2026-11-20);
+  - the chapter (7×10), by `idml_chapter_build.py`, starting from <AUTHOR>'s last finished chapter IDML, in the previous chapter's `InDesign/` folder (<AUTHOR>, 2026-11-20). It also reads the manuscript MD (`--manuscript-md`) so print keeps the manuscript's term bold, and `print_bold_check.py` confirms it before hand-off (#72);
   - the workbook exercise (7×10), by `idml_workbook_build.py`, cloning the previous exercise's IDML.
 - **Placement:** the chapter IDML goes to `<CH_ROOT>/InDesign/`, the exercise IDML to `<CH_ROOT>/Workbook/`. <AUTHOR> finishes them in InDesign (fonts, a final check) and exports the print PDFs as before.
 - **Design rules (<AUTHOR>):**
@@ -262,7 +262,7 @@ PHASES 4, 5, 6, and 6.9 don't change the status; they gate by checklist (`gateSt
 | | <BOOK>_PRINT_BOOK (manual InDesign) | `_BookPublication/<BOOK>_PRINT_BOOK/` |
 | | Exported figure images (PHASE 4 dependency) | `<CH_ROOT>/DesignPacket/figures_export/` |
 | **PHASE 3.5A (per chapter; v1.1.3)** | Styled print import (InDesign tagged text) + build manifest + build report | `<CH_ROOT>/InDesign/<ChapterName>_Import.txt`, `_BuildManifest.json`, `_BuildReport.md` (workbook, if W1b is on: `<CH_ROOT>/Workbook/InDesign/<ChapterName>_Exercise<L.N>_*`) |
-| **PHASE 3.5B (per chapter; v1.2)** | Chapter print IDML (7×10) + exercise print IDML (7×10), built from the eBook; optional structural proofs | `<CH_ROOT>/InDesign/<NNN>_Chapter<N>_<Title>.idml`; `<CH_ROOT>/Workbook/<NN>-<n>_Exercise_<L>_<N>_<Name>.idml`; `InDesign/_Proofs/`, `Workbook/_Proofs/` |
+| **PHASE 3.5B (per chapter; v1.2)** | Chapter print IDML (7×10) + exercise print IDML (7×10), built from the eBook; print bold check (#72); optional structural proofs | `<CH_ROOT>/InDesign/<NNN>_Chapter<N>_<Title>.idml`; `<CH_ROOT>/InDesign/<ChapterName>_PrintBoldCheck_<YYYYMMDD>.md`; `<CH_ROOT>/Workbook/<NN>-<n>_Exercise_<L>_<N>_<Name>.idml`; `InDesign/_Proofs/`, `Workbook/_Proofs/` |
 | **PHASE 3W (per chapter)** | Workbook manuscript: DOCX (canonical) + MD (replica), synced to the eBook PDF in W3 | `<CH_ROOT>/Workbook/<ChapterName>_Exercise<L.N>_Workbook.docx` / `.md` |
 | | Workbook eBook PDF (8.5×11) + full-color print PDF (7×10, if `formats` lists print) (<AUTHOR>, InDesign), in the profile's `location` | `chapter`: `<CH_ROOT>/Workbook/<ChapterName>_Workbook_eBook.pdf` + `_Workbook_Print.pdf`; `book-root`: `<WORKBOOK_BOOK_ROOT>/<section>/<NN>_Ex_<L>_<N>_Chapter<C>.pdf` + `<WORKBOOK_BOOK_ROOT>/InDesign/<eBook stem>_Print7x10.pdf` |
 | | Workbook QA report | `<CH_ROOT>/Governance/<ChapterName>_WorkbookQA_<YYYYMMDD_HHMM>.md` |
@@ -343,7 +343,7 @@ Per-chapter phase records (all at `<CH_ROOT>` root unless noted):
     │   ├── Equations/                                                              [P1]
     │   ├── eBook/                HTML blocks + metadata [P1]; PDF/EPUB exports [P3]; final eBook PDF (required by P4 Part 0)
     │   ├── Kindle/               DOCX, HTML, metadata, figures/                    [P4]
-    │   ├── InDesign/             prep [P1]; _Import.txt, _BuildManifest.json, _BuildReport.md [P3.5A]; chapter print IDML, _Proofs/ [P3.5B]; print PDF <ChapterName>_Print7x10.pdf (<AUTHOR>) [P3 → P4 0P]
+    │   ├── InDesign/             prep [P1]; _Import.txt, _BuildManifest.json, _BuildReport.md [P3.5A]; chapter print IDML, print bold check, _Proofs/ [P3.5B]; print PDF <ChapterName>_Print7x10.pdf (<AUTHOR>) [P3 → P4 0P]
     │   ├── Audiobook/            script, markers [P1]; script from Kindle, Drafts/ (XTTS), final MP3, Trigger/ [P6.9]
     │   ├── RAG/                  PHASE 1 packet; Ingestion, Chunks/, Index/, Trigger/ [P1, P5]
     │   ├── Marketing/            Intake/, Seeds/, Trigger/ [P1]; Generated/        [P6]
@@ -436,7 +436,7 @@ Rules: triggers only fire workflows for chapters whose `automationStatus` is `ac
 | Claude (Cowork) | Book audit, artifact generation, governance fixes, lock audit, Pass 4, **handoff packets and reconciliation of Copilot reports (v1.3.0)**, QA reports, Kindle compile, RAG build, narration script, recommendations | 0.9, 1, 2, 2.5, 3 (A0, A2b), 3.5, 3W (checks), 4, 5, 6.5, 6.9, 7 (Part B) |
 | Local LLM (Ollama) for the audit (optional) | PHASE 0.9 passes run chapter by chapter with a running ledger, so an 8k-context model can run them | 0.9 |
 | Local LLM (Ollama, e.g. phi4 14B) — v1.1 | PHASE 7 Part B recommendations (from the unmet checks only); writing/voice checks; grounded chat over the book | 7 (+ tools) |
-| Deterministic local tools (no LLM) — v1.1 | References check (Crossref), glossary rollup + drift, print vs. eBook QA (v1.1.2), print build to tagged text (`idml_build.py`, v1.1.3), eBook pagination and print (`ebook_paginate.py`, `ebook_print.py`, v1.2), print IDML builds (`idml_chapter_build.py`, `idml_workbook_build.py`, v1.2), DOCX → MD replica sync (`docx_md_sync.py`, v1.2.5), PHASE 7 Part A evidence | 1, 2.5, 3W, 3.5A, 3.5B, 4, 7 |
+| Deterministic local tools (no LLM) — v1.1 | References check (Crossref), glossary rollup + drift, print vs. eBook QA (v1.1.2), print build to tagged text (`idml_build.py`, v1.1.3), eBook pagination and print (`ebook_paginate.py`, `ebook_print.py`, v1.2), print IDML builds (`idml_chapter_build.py`, `idml_workbook_build.py`, v1.2), print bold check (`print_bold_check.py`, #72), DOCX → MD replica sync (`docx_md_sync.py`, v1.2.5), PHASE 7 Part A evidence | 1, 2.5, 3W, 3.5A, 3.5B, 4, 7 |
 | Claude Design | DSM-bound HTML packet, layouts, exports; applies HTML fixes | 3 (and fixes from 3.5 / 6.5) |
 | Microsoft Copilot (Researcher / Chat / Create), personal Microsoft 365 Premium; **human-initiated handoffs only** (v1.3.0) | Independent research verification; independent artifact reviews (design, final eBook, print, Kindle, cross-format); concept image generation. Evidence and drafts only; never edits the manuscript, never certifies, never opens a gate alone | 2.5, 3 (A0), 3.5, 4 (0F, 0P, B), 6.5 |
 | Gemini / Firefly / Photoshop / Illustrator (<AUTHOR>, manual) | Figure generation and finishing (RGB masters, CMYK TIFFs) | 3 (A0) |
