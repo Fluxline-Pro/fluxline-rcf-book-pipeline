@@ -38,7 +38,7 @@ Tick each line. A line is a pass only if it happened with no hand-edited trigger
 
 - [ ] Upload the final eBook PDF: Part 0 starts straight after 0.1 (no Copilot step; 0F retired 2026-12-03, #77). **Deliberately** leave a wording difference in the PDF: Part 0 asks for your decision.
 - [ ] Negative case (#77): re-export a PDF that strengthens one claim ("may help" → "helps"). Part 0 classes it S3 (research), keeps it out of `All S1`, does not apply it even on `Accept PDF`, and leaves `MANUSCRIPT_SYNC_INCOMPLETE.md` ("Waiting: research delta").
-- [ ] 0P closes. Create `LAYOUT_VERIFIED.md` and `RERUN_P4.md`. Test the negative cases: an older `LAYOUT_VERIFIED.md` than the PDF is stale; a superseded `WORKBOOK_READY.md` blocks; the email names each.
+- [ ] 0P closes. Create `LAYOUT_VERIFIED.md` and `RERUN_P4.md`. Test the negative cases: an older `LAYOUT_VERIFIED.md` than the PDF is stale; a Part 0 sync with `layoutNeutral: yes` written after the sign-off does **not** stale it, but one with `layoutNeutral: no` does (#79); a superseded `WORKBOOK_READY.md` blocks; the email names each.
 - [ ] Congruency pass 1 passes; Kindle builds only after that. Optional Copilot print and Kindle reviews are run once each.
 - [ ] Congruency pass 2 passes after the Kindle build, with no recording yet (2026-11-16: the audiobook is PHASE 6.9, below).
 - [ ] **Final lock (#42, freeze chapter):** make one small edit in the print IDML and the eBook before the export; Part 0 syncs it and writes `MANUSCRIPT_SYNCED.md` with `finalLock: yes`. After the Kindle build, re-export the eBook PDF with a deliberate wording change: Part 0 must not accept it (`Keep manuscript` or errata only).

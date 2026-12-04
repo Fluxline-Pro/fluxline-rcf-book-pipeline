@@ -5,6 +5,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 
 ---
 
+## [Unreleased] — Step 0V: an author-decided sync no longer stales the layout sign-off (#79)
+
+Edited in place in `v_1_3_0/`. Before this, when Part 0 confirmed `NO_DIFFERENCES` or applied rows the author had already accepted, it wrote a new `MANUSCRIPT_SYNCED.md` in the same run. That made `LAYOUT_VERIFIED.md` stale, so each chapter needed a second sign-off and run. It hit Ch10 and Ch11 on 2026-12-03.
+
+- **PHASE 4 0.8:** `MANUSCRIPT_SYNCED.md` gets a `layoutNeutral: yes | no` line. It is `yes` only for `NO_DIFFERENCES`, or for a sync that applied nothing but `Accept PDF` rows from `P4_DECISIONS.md` (no research-hold row, no other edit).
+- **PHASE 4 Step 0V:** newer sync files don't stale the sign-off if every one written after it, superseded copies included, says `layoutNeutral: yes`. The sign-off must still be newer than every PDF. Files written before #79 have no such line; they count as `yes` only when their own `syncStatus` is `NO_DIFFERENCES` or their report shows only `Accept PDF` rows.
+- **Updated:** PHASE 7 checklist item, ROLLOUT_TEST_PLAN negative case. The live runner prompt (`run-pipeline.ps1`) needs the same rule at deploy.
+
 ## [Unreleased] — PHASE 4 Step 0F retired (#77)
 
 Edited in place in `v_1_3_0/`. Author decision, 2026-12-03: the Copilot final eBook review no longer gates PHASE 4 for any chapter. The PHASE 3 / 3.5 design QA, the author's layout sign-off (Step 0V) and the congruency passes already cover the final eBook PDF, and every chapter that reached 0F (Ch7, Ch8, Ch9) closed it with a waiver.
