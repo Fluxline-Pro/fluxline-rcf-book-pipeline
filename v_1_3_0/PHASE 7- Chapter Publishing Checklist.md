@@ -197,7 +197,7 @@
 
 ## PHASE 4 — Layout verification before Kindle (v1.3.0)
 
-- [ ] `Manuscript/Trigger/LAYOUT_VERIFIED.md` created by <AUTHOR> and newer than the eBook, print and workbook PDFs (chapters with a lock)
+- [ ] `Manuscript/Trigger/LAYOUT_VERIFIED.md` created by <AUTHOR> and newer than the eBook, print and workbook PDFs, and than `MANUSCRIPT_SYNCED.md` unless every sync file written after it (superseded copies included) says `layoutNeutral: yes` (#79) (chapters with a lock)
 - [ ] eBook and print books (chapter and workbook) checked in InDesign; 0P closed; workbook ready and its print QA closed
 - [ ] Kindle built after the layouts were verified (the audiobook is recorded last, in PHASE 6.9)
 
