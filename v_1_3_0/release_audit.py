@@ -7,7 +7,7 @@ Checks, and exits 1 if any fails:
   1. phase file versions: the table in MASTER_PIPELINE_OVERVIEW.md matches each file's title
   2. no older version-folder paths (v_1_x_x) are used as current paths
   3. every handoff file named anywhere exists in COPILOT_HANDOFFS/ (author-saved outputs are exempt)
-  4. headings cited by other files exist (PHASE 2.5 section 0 / 3.2b, PHASE 3.5 section 15, PHASE 6.5 section 9b, PHASE 4 Step 0V / 0F)
+  4. headings cited by other files exist (PHASE 2.5 section 0 / 3.2b, PHASE 3.5 section 15, PHASE 6.5 section 9b, PHASE 4 Step 0V)
   5. every trigger file named in a phase file or HOW_TO appears in the overview's trigger map or is a documented output
   6. no raw <TOKEN> outside code in COPILOT_HANDOFFS (GitHub would hide it)
   7. old lock wording is gone ("pseudo-locked", "fully locked and ready", "locks the chapter/workbook manuscript", "final eBook PDF locks", "locked to the eBook", "locks the manuscript and glossary", "wording changes go through the eBook instead")
@@ -58,7 +58,7 @@ stale = [f.name for f, t in txt.items() if re.search(r"\bv_?1_(?:[0-2](?:_\d+)?|
 chk("2 no older version-folder paths", not stale, str(stale))
 
 # 3 handoff files
-out = {"COPILOT_RESEARCH_REPORT.md", "COPILOT_RESEARCH_STAGE1.md", "COPILOT_DESIGN_REVIEW.md", "COPILOT_FINAL_EBOOK_REVIEW.md",
+out = {"COPILOT_RESEARCH_REPORT.md", "COPILOT_RESEARCH_STAGE1.md", "COPILOT_DESIGN_REVIEW.md",
        "COPILOT_PUBLICATION_QA.md"}
 allt = "\n".join(txt.values())
 named = set(re.findall(r"COPILOT_[A-Z0-9_]+\.md", allt)) - out
@@ -73,7 +73,6 @@ for label, f, pat in [("PHASE 2.5 section 0", "PHASE 2.5- Manuscript Lock Audit.
                       ("PHASE 2.5 section 3.2b", "PHASE 2.5- Manuscript Lock Audit.md", r"^### 3\.2b"),
                       ("PHASE 3.5 section 15", "PHASE 3.5- Claude QA of Design Artifacts.md", r"^# 15\."),
                       ("PHASE 6.5 section 9b", "PHASE 6.5- Claude Design Publication QA.md", r"^## 9b\."),
-                      ("PHASE 4 Step 0F", "PHASE 4- Kindle DOCX Chapter Compilation.md", r"^## 0F "),
                       ("PHASE 4 Step 0V", "PHASE 4- Kindle DOCX Chapter Compilation.md", r"^## 0V\.")]:
     chk("4 " + label, has(f, pat))
 

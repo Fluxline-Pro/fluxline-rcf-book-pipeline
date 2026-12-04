@@ -6,7 +6,7 @@ Follows `COPILOT_HANDOFF_STANDARD.md`. It checks the content and structure of th
 
 ## When to run it
 
-After `<BOOK>_Kindle.docx` (and the EPUB or KDP package, where built) exists at Part B. This is a book-level review (`chapter: book` in the front matter, with one manuscript hash per chapter, one line each). There is no chapter-level Kindle review: the chapter's Kindle build (Part A) is covered by congruency pass 2 and the final eBook review.
+After `<BOOK>_Kindle.docx` (and the EPUB or KDP package, where built) exists at Part B. This is a book-level review (`chapter: book` in the front matter, with one manuscript hash per chapter, one line each). There is no chapter-level Kindle review: the chapter's Kindle build (Part A) is covered by congruency pass 2.
 
 ## Files to upload (manifest)
 

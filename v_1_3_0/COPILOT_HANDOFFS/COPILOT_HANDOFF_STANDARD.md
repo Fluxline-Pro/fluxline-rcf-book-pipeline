@@ -94,11 +94,11 @@ The research report also carries `stage1Source`, `stage1Claims` and `rowsRuled` 
 | Step | `manuscriptSha256` is | Where to read it |
 |---|---|---|
 | Research review (PHASE 2.5) | The DOCX uploaded (before any fixes), `reviewedSha256` | `DeepResearch/Copilot_Research_Handoff.md` |
-| Design, final eBook, print, Kindle, publication reviews | The DOCX hash in `MANUSCRIPT_SYNCED.md` if it exists (PHASE 4 Part 0 has run), otherwise in `MANUSCRIPT_LOCKED.md` | `Manuscript/Trigger/` |
+| Design, print, Kindle, publication reviews | The DOCX hash in `MANUSCRIPT_SYNCED.md` if it exists (PHASE 4 Part 0 has run), otherwise in `MANUSCRIPT_LOCKED.md` | `Manuscript/Trigger/` |
 | Book-level review (`chapter: book`) | One line per chapter: `<ChapterName>: <hash>` | each chapter's trigger file |
 | Image generation | `n/a` | |
 
-"Stale" is decided by each gate's own invalidation rule, not by a hash difference alone: the research report stays valid after softening-only fixes and the author's human-verified corrections (PHASE 2.5 §3.7 step 5, #62), and the final eBook review stays valid after Part 0 applies the very PDF wording it reviewed.
+"Stale" is decided by each gate's own invalidation rule, not by a hash difference alone: the research report stays valid after softening-only fixes and the author's human-verified corrections (PHASE 2.5 §3.7 step 5, #62).
 
 ## Waivers
 
@@ -111,7 +111,6 @@ To waive only some claims of the research step, use `research-ids: <ID list>: wa
 | Step key | Phase | Required for |
 |---|---|---|
 | `research` | PHASE 2.5 | chapters with `copilotRequired: yes` in their lock |
-| `final-ebook` | PHASE 4 Step 0F | chapters with `copilotRequired: yes` in their lock |
 | `publication-qa` | PHASE 6.5 §9b | chapters with `copilotRequired: yes` in their lock |
 | `human-source-check` | PHASE 2.5 §3.7 | chapters with `humanSourceCheckRequired: yes` in their lock (#62) |
 

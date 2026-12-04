@@ -36,8 +36,8 @@ Tick each line. A line is a pass only if it happened with no hand-edited trigger
 
 ### C. Final wording and the formats (PHASE 4)
 
-- [ ] Upload the final eBook PDF: Step 0F pauses with `MANUSCRIPT_SYNC_INCOMPLETE.md` ("Waiting: Copilot final eBook review"). Give the PDF to Copilot for `COPILOT_PHASE4_FINAL_EBOOK_REVIEW.md`; save the report; `RERUN_P4.md`; Part 0 continues. **Deliberately** leave a wording difference in the PDF: Part 0 asks for your decision.
-- [ ] Re-export the eBook PDF after a fix: Step 0F re-opens for the changed pages.
+- [ ] Upload the final eBook PDF: Part 0 starts straight after 0.1 (no Copilot step; 0F retired 2026-12-03, #77). **Deliberately** leave a wording difference in the PDF: Part 0 asks for your decision.
+- [ ] Negative case (#77): re-export a PDF that strengthens one claim ("may help" → "helps"). Part 0 classes it S3 (research), keeps it out of `All S1`, does not apply it even on `Accept PDF`, and leaves `MANUSCRIPT_SYNC_INCOMPLETE.md` ("Waiting: research delta").
 - [ ] 0P closes. Create `LAYOUT_VERIFIED.md` and `RERUN_P4.md`. Test the negative cases: an older `LAYOUT_VERIFIED.md` than the PDF is stale; a superseded `WORKBOOK_READY.md` blocks; the email names each.
 - [ ] Congruency pass 1 passes; Kindle builds only after that. Optional Copilot print and Kindle reviews are run once each.
 - [ ] Congruency pass 2 passes after the Kindle build, with no recording yet (2026-11-16: the audiobook is PHASE 6.9, below).

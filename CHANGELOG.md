@@ -5,6 +5,15 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 
 ---
 
+## [Unreleased] — PHASE 4 Step 0F retired (#77)
+
+Edited in place in `v_1_3_0/`. Author decision, 2026-12-03: the Copilot final eBook review no longer gates PHASE 4 for any chapter. The PHASE 3 / 3.5 design QA, the author's layout sign-off (Step 0V) and the congruency passes already cover the final eBook PDF, and every chapter that reached 0F (Ch7, Ch8, Ch9) closed it with a waiver.
+
+- **PHASE 4:** the 0F section is gone, and Part 0 starts as soon as 0.1 passes. Its research-clearance safeguard moves into 0.3. Any difference that adds or strengthens an empirical claim, a number, a causal or absolute statement, or changes a citation is classed S3 (research) whatever its size, is never part of an `All S1` decision, and is held (`held: research delta`) until a `MANUSCRIPT_REVISED.md` section and a PHASE 2.5 delta audit re-lock it. For a freeze chapter after its final lock, it goes through errata or to the next-edition log. 0.4 and 0.5 carry the exception, and Part 0 writes `MANUSCRIPT_SYNC_INCOMPLETE.md` ("Waiting: research delta") while a held row remains. The 0V verification list and the re-export steps no longer mention 0F.
+- **Retired:** the `final-ebook` waiver key. `COPILOT_PHASE4_FINAL_EBOOK_REVIEW.md` moved to `archived-versions/retired_handoffs/`. `Final_eBook_Handoff.md`, `COPILOT_FINAL_EBOOK_REVIEW_*` and `Final_eBook_Gate_*` in chapter folders are history only.
+- **Updated:** HOW_TO_RUN_THE_PIPELINE (Part 0 step, trigger table, checkpoint 4 kept as a retired stub, waivers), MASTER_PIPELINE_OVERVIEW (Copilot points six, checkpoint table, sequence, outputs, folder tree, roles), PHASE 2.5 (`copilotRequired` scope), PHASE 6.5 and PHASE 7 (no final-eBook gate item), the COPILOT_HANDOFFS docs, ROLLOUT_TEST_PLAN (a new negative case for the research hold), and `release_audit.py` (no 0F heading check).
+- **Unchanged:** the PHASE 2.5 Copilot research review and the PHASE 6.5 publication review.
+
 ## [v1.4.3] — 2026-12-02 (PROD)
 
 **Folder:** `v_1_3_0/` (edited in place, so no new version folder) · **Tag:** `v1_4_3.PROD`. Released with the author's go-ahead after the check was run on Ch8 (it finds the 15 missing and 3 extra term bolds in his pre-fix print IDML, and 0 in the fixed one).
