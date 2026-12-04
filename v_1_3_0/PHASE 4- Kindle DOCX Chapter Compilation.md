@@ -5,6 +5,8 @@
 
 **2026-11-16 (<AUTHOR>'s decision; unreleased): the audiobook leaves PHASE 4.** Part C (narration script, XTTS draft, recording, audiobook QA) and the book-level audiobook set (B4b) moved to **PHASE 6.9** (`PHASE 6.9- Audiobook (Narration Script + Recording).md`), after PHASE 6.5, so the audio is recorded once, in full, from text that no later check changes. Congruency pass 2 now runs after Part A and no longer includes the narration script or the audio. The release notes below are kept as history.
 
+**2026-12-03 (<AUTHOR>'s decision, #77; unreleased): Step 0F is retired.** The Copilot final eBook review no longer gates Part 0 for any chapter. The PHASE 3 / 3.5 design QA, <AUTHOR>'s layout sign-off (Step 0V) and the congruency passes already cover the final eBook PDF, and every chapter that reached 0F closed it with a waiver. Part 0 starts as soon as 0.1 passes. Its research-clearance safeguard now sits in 0.3. Old `Final_eBook_Handoff.md`, `COPILOT_FINAL_EBOOK_REVIEW_*`, `Final_eBook_Gate_*` and `final-ebook` waiver lines stay in the chapter folders as history. Nothing reads them.
+
 **2026-11-16 (<AUTHOR>'s decision, #42; unreleased): for a freeze chapter, Part 0 is the final lock.** A freeze chapter is one whose `MANUSCRIPT_LOCKED.md` carries a `freezePilot:` line (PHASE 2.5 §5). Its content checks all ran before the lock (PHASE 2.5 §3.1b). Part 0 syncs <AUTHOR>'s small PHASE 3 / 3.5 layout edits back to the manuscript **once**, and writes `MANUSCRIPT_SYNCED.md` with `finalLock: yes` (0.8). Kindle builds from that text. From then on the manuscript is read-only: a Part 0 re-run only confirms (0.8), 0R and B0 findings go to the next-edition log, and only a major error reopens the chapter, through the errata step (PHASE 2.5 §9). Chapters without the line keep the rules below unchanged.
 
 **Release v1.2.6 (2026-10-26): Step 0C, the congruency check.**
@@ -146,19 +148,6 @@ Also stop, and ask, if:
 
 Record in the sync report: the PDF path, file size, modified date, page count, and <AUTHOR>'s confirmation that it is the final eBook export.
 
-## 0F Copilot final eBook review (v1.3.0; required for chapters with `copilotRequired: yes` in their lock, optional for `copilotRequired: no`)
-
-The final eBook PDF is about to become the wording source for the manuscript (0.2 to 0.4). Before that, <AUTHOR> gets an independent read of it from Microsoft Copilot. Nothing here invokes Copilot.
-
-1. 🤖 After 0.1 passes, write `Governance/Copilot/Final_eBook_Handoff.md`: the upload manifest from `COPILOT_HANDOFFS/COPILOT_PHASE4_FINAL_EBOOK_REVIEW.md` with the real paths (the eBook PDF, the manuscript MD/DOCX, the reference list, the figure registry, the terminology lock, the condensed DSM checklist, `RESEARCH_CLEAR.md` and `RESEARCH_RECONCILIATION.md`, and `_Pipeline/P4_DECISIONS.md` if it exists), then stop with `Manuscript/Trigger/MANUSCRIPT_SYNC_INCOMPLETE.md` stating `Waiting: Copilot final eBook review (or a recorded waiver)`.
-2. 🧑 <AUTHOR> runs the prompt in Copilot and saves `Governance/Copilot/COPILOT_FINAL_EBOOK_REVIEW_<YYYYMMDD>.md` (or adds a `final-ebook: waived — <reason> (<initials> <date>)` line to `Governance/Copilot/Copilot_Waivers.md`), then creates `_Pipeline/RERUN_P4.md` (saving the report does not start the runner).
-3. 🤖 Claude validates the report (front matter: the file list names the current PDF, and `manuscriptSha256` equals the DOCX hash of record (PHASE 2.5 section 0); otherwise it is stale). It verifies every finding against the PDF and the manuscript (a finding it can't reproduce is marked `not reproduced`), and writes `Governance/Copilot/Final_eBook_Gate_<YYYYMMDD>.md` with: outcome (`PASS`, `CONDITIONAL PASS`, `FAIL` or `AUTHOR DECISION REQUIRED`), the confirmed findings (blocking or not), and each one's status.
-   - Differences between the PDF and the manuscript go on the Part 0 differences list (0.3), where <AUTHOR> decides S1/S2 as before.
-   - A finding marked "may invalidate research clearance" is checked against `RESEARCH_CLEAR.md`: if the PDF wording adds or strengthens an empirical claim, a number, a causal or absolute statement, or changes a citation, it is **not** applied by Part 0. It goes through `MANUSCRIPT_REVISED.md` and a PHASE 2.5 delta audit (which re-runs the research review on those sections); the PDF is not accepted as final for those pages until then.
-4. **Gate:** 0.2 starts only when the outcome is `PASS`, or `CONDITIONAL PASS` with each non-blocking finding accepted in writing in `_Pipeline/P4_DECISIONS.md`, or a `final-ebook` waiver. `FAIL` and `AUTHOR DECISION REQUIRED` stop the chapter: <AUTHOR> fixes the eBook (and re-uploads the PDF, which makes the review stale for the changed pages) or accepts the findings in writing. Until it opens, the eBook PDF does not become the manuscript's wording source, and the chapter's manuscript is unchanged.
-
-The review does not replace 0.2 to 0.8, 0P or 0C. It does not check preflight, colour, fonts, metadata, tags, EPUB validity or device rendering; those stay with the deterministic tools and <AUTHOR>.
-
 ## 0.2 Extract and normalize
 
 Extract the PDF's reading-order text, then drop layout artifacts **before** comparing, so they never show up as changes:
@@ -186,13 +175,15 @@ Align paragraph by paragraph using headings as anchors, then diff at the word le
 
 Figure captions: compare PDF captions with `Governance/<ChapterName>_FigureRegistry.json`. A caption difference is S3; the FigureRegistry is updated only after <AUTHOR> confirms.
 
+**Research clearance (moved here from the retired Step 0F, #77).** Check **every** difference (S1, S2 and S3) against `DeepResearch/RESEARCH_CLEAR.md`. A difference whose PDF wording adds or strengthens an empirical claim, a number, a causal or absolute statement (for example "may help" → "helps", or an added "always"), or changes a citation is classed **S3 (research)** whatever its size. It is never decided as part of an `All S1` group. Part 0 does **not** apply it, even if <AUTHOR> writes `Accept PDF`; mark the row `held: research delta`. To take that wording, <AUTHOR> writes the `MANUSCRIPT_REVISED.md` section and PHASE 2.5 runs its delta audit (which re-runs the research review on those sections). For a freeze chapter after its final lock (#42), it goes through errata only if it meets the major-error criteria (PHASE 2.5 §9), and to the next-edition log otherwise. Until then the PDF is not the wording source for those pages. Say so in the row's recommendation.
+
 **After the lock (release v1.2.5), every S1 and S2 difference needs <AUTHOR> too.** The manuscript was locked in PHASE 2.5 and the eBook was built from it, so a difference is a post-lock change. Keep the class (S1, S2, S3) in the report, but list every S1 and S2 item in `_Pipeline/P4_DECISIONS.md` alongside the S3 items (0.5), and apply it only when <AUTHOR> writes `Accept PDF`. <AUTHOR> may decide the S1 rows as a group (`All S1: Accept PDF`). The decision file is the approval; Part 0 doesn't write `MANUSCRIPT_REVISED.md` (that would trip the 0.1 stop).
 
 If more than roughly 5% of paragraphs differ, or alignment fails for a whole section, stop and ask <AUTHOR> before applying anything. That usually means the wrong PDF, the wrong manuscript version, or a failed extraction.
 
 ## 0.4 Apply S1 and S2 changes
 
-From release v1.2.5, apply only the S1 and S2 rows <AUTHOR> accepted in `_Pipeline/P4_DECISIONS.md` (0.3).
+From release v1.2.5, apply only the S1 and S2 rows <AUTHOR> accepted in `_Pipeline/P4_DECISIONS.md` (0.3). Never apply a row marked `held: research delta` (0.3, #77).
 
 1. Back up both files to `<CH_ROOT>/Governance/_Backups/<YYYYMMDD_HHMM>/Manuscript/` before the first edit.
 2. **Markdown:** edit the affected text in place. Keep headings, anchors, figure references, and front-matter fields intact.
@@ -216,7 +207,7 @@ Present the S3 list (location, manuscript text, PDF text, why it is flagged, rec
 - `MANUSCRIPT_SYNCED.md` can't be written while a row is blank.
 
 For each item <AUTHOR> chooses:
-- **Accept the PDF wording** → apply it to MD and DOCX (and the Glossary or FigureRegistry, if affected).
+- **Accept the PDF wording** → apply it to MD and DOCX (and the Glossary or FigureRegistry, if affected). **Exception (#77):** a row marked `held: research delta` is not applied. It stays in the decision file, and Part 0 writes `MANUSCRIPT_SYNC_INCOMPLETE.md` with `Waiting: research delta (MANUSCRIPT_REVISED + PHASE 2.5)` until the delta audit re-locks the manuscript with that wording (or <AUTHOR> changes the decision to `Keep manuscript`). A held row counts as decided but not applied, so the file is not renamed while one remains.
 - **Keep the manuscript wording** → the eBook layout is wrong; list it as a layout fix for the eBook InDesign book (and the print book, if it carries the same text). The PDF must be re-exported and Part 0 re-run for the chapter before the gate passes.
 - **Defer** → allowed only for non-substantive items, recorded with <AUTHOR>'s initials. A deferred item blocks nothing, but it is carried into the PHASE 7 release checklist.
 
@@ -374,8 +365,8 @@ Part 0 itself needs only the final eBook PDF and the manuscript (MD and DOCX); i
 **Why:** <AUTHOR> is the graphic designer and checks the eBook and the print book (chapter and workbook) in InDesign for final anomalies before anything is derived from them. The Kindle build (and, in PHASE 6.9, the audiobook) comes from the same words, so it waits until the manuscript (DOCX and MD), the eBook and the print book (and the workbook's) agree and are final. Nothing in this step edits a layout or a manuscript; <AUTHOR> makes any change in InDesign (or in the DOCX, through `MANUSCRIPT_REVISED.md`) and re-exports. For a freeze chapter (#42), a small wording edit is made in the layouts only, and the re-export's Part 0 run syncs it (this is still before Kindle, 0.8); a claim, number or citation problem found now goes through errata if it meets the major-error criteria (PHASE 2.5 §9), and to the next-edition log otherwise.
 
 **What <AUTHOR> does:**
-1. Check the chapter's eBook and print layouts, and the workbook's eBook and print layouts if the chapter has a workbook, and fix what needs fixing. If a Copilot print or final-eBook review was run (optional print review; required final eBook review for `copilotRequired: yes`), use its confirmed findings as a checklist; it is not a substitute for your eye.
-2. Re-export the PDFs (eBook PDF to `eBook/`; print PDF to `InDesign/<ChapterName>_Print7x10.pdf`; workbook PDFs as PHASE 3W W2 says). Part 0 and 0P re-run by themselves. For `copilotRequired: yes`, a new eBook PDF also re-opens Step 0F for the changed pages (a new Copilot review, or a `final-ebook` waiver) before Part 0 re-syncs.
+1. Check the chapter's eBook and print layouts, and the workbook's eBook and print layouts if the chapter has a workbook, and fix what needs fixing. If you ran the optional Copilot print review, use its confirmed findings as a checklist; it is not a substitute for your eye.
+2. Re-export the PDFs (eBook PDF to `eBook/`; print PDF to `InDesign/<ChapterName>_Print7x10.pdf`; workbook PDFs as PHASE 3W W2 says). Part 0 and 0P re-run by themselves.
 3. When you are satisfied, **create `Manuscript/Trigger/LAYOUT_VERIFIED.md` yourself**. Claude never writes it.
 
 ```
@@ -397,8 +388,6 @@ statement: I checked the eBook and print layouts (chapter and workbook) in InDes
 - DOCX = MD (`docx_md_sync.py` dry run: 0 rewritten, 0 dropped).
 - **0P is closed** (latest report newer than both PDFs; 0 text differences to check; 0 layout errors; every minor difference and warning fixed, logged as print-only, or accepted by <AUTHOR>).
 - **The workbook is solid:** `Workbook/Trigger/WORKBOOK_READY.md` is current (not superseded, and the PDF hashes it records match the uploaded workbook PDFs, per PHASE 3W) or `WORKBOOK_NOT_APPLICABLE.md` exists, and the workbook's print QA (PHASE 3W W2b) is closed when the workbook ships print.
-- Any Copilot final eBook review is resolved or waived (Step 0F).
-
 **Then, in order:** Step 0C congruency pass 1 → Part A (Kindle) → congruency pass 2 → PHASE 5. The audiobook comes last of all, in PHASE 6.9, after PHASE 6.5. Protected sections (Ch1 to Ch5) are run with Claude in chat; the runner never processes them.
 
 ---

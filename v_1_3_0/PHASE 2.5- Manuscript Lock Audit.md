@@ -436,7 +436,7 @@ workbook:          # freeze chapters (#42): one indented line per exercise, file
 
 Otherwise write `MANUSCRIPT_LOCK_INCOMPLETE.md` listing what is open: blank decisions, unapplied fixes, a new delta finding, an open impact item, a failed DOCX = MD check, or a HumanSourceCheck that is missing, unsigned, stale or waiting on fixes (§3.6 lists the lines).
 
-**`copilotRequired`** decides whether the Copilot steps (research review here, the final eBook review in PHASE 4 Step 0F, the publication review in PHASE 6.5) are required for the chapter, so every gate reads this one field instead of guessing from dates:
+**`copilotRequired`** decides whether the Copilot steps (research review here and the publication review in PHASE 6.5; the PHASE 4 Step 0F final eBook review was retired on 2026-12-03, #77) are required for the chapter, so every gate reads this one field instead of guessing from dates:
 - the **first** lock written by v1.3.0 files sets `yes`, except a protected chapter's first lock (Ch1 to Ch5), which records `no` (author decision 2026-10-31);
 - a delta re-lock (§7) **carries the previous value forward**, so an ordinary revision of an older chapter does not make the steps mandatory;
 - a "Copilot research retrofit" section in `MANUSCRIPT_REVISED.md` (§7) sets `yes` on the next lock;

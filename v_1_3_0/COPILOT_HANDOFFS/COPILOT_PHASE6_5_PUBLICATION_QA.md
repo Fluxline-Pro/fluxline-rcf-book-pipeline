@@ -22,7 +22,7 @@ Up to 20 files; choose the formats that exist. Give PDF or DOCX forms of anythin
 | 6 | Audiobook narration script (MD) | No: from 2026-11-16 it is rebuilt in PHASE 6.9, after this review |
 | 7 | Metadata file(s); the reference list | **Yes** |
 | 8 | Figure registry; accessibility artifacts (alt-text list, accessibility report) | **Yes** |
-| 9 | Prior reports: `RESEARCH_CLEAR.md` + `RESEARCH_RECONCILIATION.md` (Phase 2.5), `COPILOT_DESIGN_REVIEW*` (3.5), `COPILOT_FINAL_EBOOK_REVIEW*` (4), `COPILOT_PRINT_PDF_REVIEW*`, `COPILOT_KINDLE_REVIEW*`, the latest `*_Congruency.md` | **Yes** |
+| 9 | Prior reports: `RESEARCH_CLEAR.md` + `RESEARCH_RECONCILIATION.md` (Phase 2.5), `COPILOT_DESIGN_REVIEW*` (3.5), `COPILOT_PRINT_PDF_REVIEW*`, `COPILOT_KINDLE_REVIEW*`, the latest `*_Congruency.md` | **Yes** |
 
 ## Prompt (paste everything below this line)
 
@@ -54,7 +54,7 @@ List the files you can see and, for each format, which parts you could read.
 5. Figure numbering and captions across formats, against the registry.
 6. Metadata: title, subtitle, author, edition, ISBN, language, chapter list: mismatches across formats.
 7. References: markers and list consistent across formats.
-8. Earlier findings: for each earlier report supplied (research, design, final eBook, print, Kindle, congruency), list findings still unresolved or contradicted by the current files. Say "resolved", "still open", or "cannot tell" for each.
+8. Earlier findings: for each earlier report supplied (research, design, print, Kindle, congruency), list findings still unresolved or contradicted by the current files. Say "resolved", "still open", or "cannot tell" for each.
 9. Accessibility artifacts: is alt text present for each figure in the registry; is anything obviously missing. Do not certify accessibility.
 10. Differences that need the author to accept (intentional differences, such as format-specific layout).
 
@@ -95,7 +95,7 @@ PHASE 6.5's report gains a **Copilot cross-format review** section. The result *
 2. the required human checks are done (device previews, proofs);
 3. a Copilot review exists and is current (or `<AUTHOR>` has added a `publication-qa` waiver to `Governance/Copilot/Copilot_Waivers.md`);
 4. every blocking finding is resolved, or accepted by `<AUTHOR>` in writing;
-5. unresolved findings from Phase 2.5 (research), 3.5 (design) and 4 (final eBook, print, Kindle) are closed or accepted;
+5. unresolved findings from Phase 2.5 (research), 3.5 (design) and 4 (print, Kindle) are closed or accepted;
 6. `<AUTHOR>`'s sign-off in PHASE 7.
 
 ## What invalidates the result
