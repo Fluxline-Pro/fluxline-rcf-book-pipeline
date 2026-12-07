@@ -31,7 +31,3 @@ Only the **research review in Step 1** gates anything (on by default; `MY_PIPELI
 | Publication review | `COPILOT_HANDOFFS/COPILOT_PHASE6_5_PUBLICATION_QA.md` | before the volume sign-off |
 
 Claude checks any report you save the same way as the research report: front matter, hashes, and every negative finding verified against its source. Confirmed findings become TODO items or format-check items.
-
-## Writing and voice check
-
-Drop any draft into the writing-check folder (using the profile for the kind of writing) to get a review. This is unchanged.

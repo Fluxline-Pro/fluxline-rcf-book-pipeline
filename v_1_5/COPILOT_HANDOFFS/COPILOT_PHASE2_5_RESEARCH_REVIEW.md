@@ -10,7 +10,7 @@ After PHASE 2.5's first (audit) run has written the findings report and the chap
 
 **Deep Researcher and this step.** The local Deep Researcher workflow (search, junk triage, citation verification, quote-accuracy QA) plus the author's claim-by-claim review of its results is the **evidence and review record for Pass 4**. It does not replace this step: this is the second, independent model. For a retrofit of a chapter whose wording was already revised after that review, the full chapter is still reviewed; Copilot should say whether the new wording itself overstates anything.
 
-Not required for chapters with `copilotRequired: no`. They can opt in through `MANUSCRIPT_REVISED.md` (see HOW_TO_RUN).
+In v1.5 the research review is on for every chapter unless `MY_PIPELINE.md` turns it off or a `research` waiver exists.
 
 ## Two stages, one conversation
 

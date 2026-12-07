@@ -67,7 +67,7 @@ The three existing tools it calls are set in `format_check.config.json` (`tools.
 
 **With print off** there is no print PDF, so the format check doesn't run. The eBook review against the manuscript (§2) stands in for it. Where `congruency_check.py` isn't installed, Claude compares the eBook PDF text against the manuscript by reading, before Step 4.
 
-One local tool, `tools/format_check.py`, gives one `PASS` / `HOLD` report per section. It runs when a PDF export lands (the local watcher calls it; see `MIGRATION_FROM_v1_3_0.md` §4) or when <AUTHOR> asks. **Until the watcher calls `format_check.py`, run it by asking Claude: "run the format check on Ch<N>".**
+One local tool, `tools/format_check.py`, gives one `PASS` / `HOLD` report per section. It runs when a PDF export lands (with the optional local watcher; see `MIGRATION_FROM_v1_3_0.md` §4) or when <AUTHOR> says "I've exported" or asks.
 
 ```
 python -I -B format_check.py <Section>                       one section's print PDF, plus the wrapped tools
@@ -111,4 +111,4 @@ The Copilot design review and the Copilot print-PDF review are optional evidence
 
 ## 7. Exit
 
-The step is complete when the eBook, print and workbook PDFs are exported, the format check says PASS (or every open item is accepted), and the FigureRegistry has every figure marked final. `_Pipeline/STATUS.md` gets a line. Then <AUTHOR> says "final" (Step 4).
+The step is complete when the eBook, print and workbook PDFs are exported, the format check says PASS (or every open item is accepted), and every figure in the FigureRegistry has its RGB and CMYK file names and `tool:` filled in. `_Pipeline/STATUS.md` gets a line. Then <AUTHOR> says "final" (Step 4).

@@ -45,7 +45,7 @@
 | PHASE 4 Part B, Kindle (book level) | Chat | `COPILOT_KINDLE_REVIEW.md` | Optional |
 | PHASE 6.5, whole publication | Chat | `COPILOT_PHASE6_5_PUBLICATION_QA.md` | v1.5: optional |
 
-Chapters with `copilotRequired: no` (chapters locked before the setting existed) need none of these. In v1.5 the setting is retired: the research review is required for every chapter (see the README override note).
+The research review is on by default for every chapter in v1.5 (off only in `MY_PIPELINE.md`, or by a waiver). The other reviews are optional (see the README override note).
 
 ## The routine (every Copilot step)
 

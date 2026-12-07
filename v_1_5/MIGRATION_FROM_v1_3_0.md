@@ -10,7 +10,7 @@ v1.3.0 stays intact in `v_1_3_0/`. A chapter that has already finished under it 
 | PHASE 1 (content production) | Step 1 §2 (records only) + OPTIONAL (packet) | the derived artifacts (packet, training, slides, guides, marketing, RAG packet) are on request only |
 | PHASE 1 Editorial Suggestions | Step 1 decisions list | one list instead of two |
 | PHASE 2 (governance) | Step 1 §2–§3 | glossary and records built in Step 1; artifact validation dropped with the artifacts |
-| PHASE 2.5 audit, Pass 4, Copilot research | Step 1 §3–§5 | unchanged checks, one pass; Copilot research still required |
+| PHASE 2.5 audit, Pass 4, Copilot research | Step 1 §3–§5 | unchanged checks, one pass; Copilot research on by default |
 | PHASE 2.5 apply, confirm, lock, HumanSourceCheck | Step 2 | the HumanSourceCheck is Tier 1 only, with common knowledge excluded and one signature |
 | PHASE 3W W0–W3 (workbook manuscript gate, sync, lock) | Steps 1–4 | the exercise is checked, locked, laid out and final-locked with its chapter |
 | PHASE 3 A0 (figure prompts) | Step 3 §1 | unchanged |
@@ -22,7 +22,8 @@ v1.3.0 stays intact in `v_1_3_0/`. A chapter that has already finished under it 
 | PHASE 4 Part 0P (print QA) | Step 3 §5 | part of the format check; running-head noise ignored |
 | PHASE 4 Step 0V (`LAYOUT_VERIFIED.md`) | Step 4 §1 | "final" in chat is the sign-off |
 | PHASE 4 Step 0C, congruency passes 1–3 | Step 3 §5, Step 4 §4 | one format check; audio is checked by the audio check |
-| PHASE 4 0R, 0G | Step 4 §3 | unchanged |
+| PHASE 4 0G | Step 4 §3 | unchanged |
+| PHASE 4 0R (references re-check) | dropped | the copy-back refuses citation changes, and the format check compares the reference count |
 | PHASE 4 Part A (Kindle) | Step 4 §4 | unchanged procedure |
 | PHASE 4 Part B, B0 | Volume §1–§2 | volume EPUB build; reduced cross-chapter check |
 | PHASE 5, PHASE 6 (RAG, automation) | OPTIONAL | off the path |

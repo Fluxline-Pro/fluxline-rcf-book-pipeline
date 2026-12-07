@@ -110,8 +110,8 @@ To waive only some claims of the research step, use `research-ids: <ID list>: wa
 
 | Step key | Phase | Required for |
 |---|---|---|
-| `research` | PHASE 2.5 | chapters with `copilotRequired: yes` in their lock |
-| `publication-qa` | PHASE 6.5 §9b | chapters with `copilotRequired: yes` in their lock |
+| `research` | PHASE 2.5 | every chapter, unless `MY_PIPELINE.md` turns the research review off |
+| `publication-qa` | PHASE 6.5 §9b | optional in v1.5 |
 | `human-source-check` | PHASE 2.5 §3.7 | chapters with `humanSourceCheckRequired: yes` in their lock (#62) |
 
 The optional steps (design, print, Kindle, image generation) need no waiver. Claude copies each waiver into the report that would have used the Copilot output and into the PHASE 7 checklist. A waiver written by anyone but the author, or without a reason, is ignored.
