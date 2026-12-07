@@ -5,6 +5,15 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 
 ---
 
+## [Unreleased] — Generic volume release scripts driven by `volume_config.json` (#84)
+
+- **Folder:** `v_1_5/tools/volume/` (new): `release_sync.py`, `print_interior_build.py`, `ebook_build.py`, `retail_epub_build.py`, `sample_build.py`, `companion_build.py`, `kindle_build.py`, with the shared `volcfg.py` loader and `idml_text.py`.
+- Each script takes `--config <volume_config.json>` and an optional `--out <dir>`; the next volume only writes a new config (`volume_config.example.json` shows every key with placeholder values).
+- `volcfg.py` validates the config: required keys, duplicate section and edition names, and ISBN-13 format and check digit. Unit tests are in `v_1_5/tools/volume/tests/`.
+- `v_1_5/VOLUME- Release.md` §2 and §6 now point to the generic scripts and `release.audioDone`.
+
+---
+
 ## [Unreleased] — v1.5 (BETA): four chapter steps and one volume stage, run in chat (#81)
 
 **BETA** until the first chapter of the next volume has run through it end to end and the `format_check.py` tool exists.

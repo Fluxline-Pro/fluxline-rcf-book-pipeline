@@ -2,7 +2,7 @@
 
 Replaces, for each volume, v1.3.0 PHASE 3 book mode, PHASE 3W W4–W5, PHASE 4 Part B (with B0), PHASE 6.5 (chapter and book mode), PHASE 6.9 book mode and PHASE 7 (per chapter). A book is released one **volume** at a time, in every format. Started in chat ("assemble Volume <N>").
 
-**Release folder:** `<RELEASE_ROOT>` = `<BOOK_ROOT>/_BookPublication/<VOLUME>_RELEASE/`, with `_build/` (the scripts), `Print/`, `PrintInteriors/`, `Kindle/`, `eBook/`, `Samples/`, `Covers/` (+ `Covers/Print/`), `Audiobook/` (+ `Audiobook/Done/`) and `QA/`. The first volume's scripts are the templates for the next. Copy them into the new volume's `_build/` and change only the section list, the ISBNs and the page-count constants.
+**Release folder:** `<RELEASE_ROOT>` = `<BOOK_ROOT>/_BookPublication/<VOLUME>_RELEASE/`, with `_build/` (the volume's `volume_config.json`), `Print/`, `PrintInteriors/`, `Kindle/`, `eBook/`, `Samples/`, `Covers/` (+ `Covers/Print/`), `Audiobook/` (+ `Audiobook/Done/`) and `QA/`. The scripts are generic and shared by every volume (`v_1_5/tools/volume/`, installed once in `<BOOK_ROOT>/_BookPublication/_VolumeTools/`). A new volume only writes its own `<RELEASE_ROOT>/_build/volume_config.json` (copy `volume_config.example.json`): section lists, editions and ISBNs, title and author, `estimatedPages`, the sample's stopping point, the audio done list.
 
 ## 1. Entry
 
@@ -11,17 +11,17 @@ Replaces, for each volume, v1.3.0 PHASE 3 book mode, PHASE 3W W4–W5, PHASE 4 P
 
 ## 2. Builds (each with its own checks)
 
-| Build | Script (first volume's name) | Output | Checks |
+| Build | Script | Output | Checks |
 |---|---|---|---|
 | Release mirror | `release_sync.py` | `Print/` (every section's print PDF in book order), copies of the covers, cover notes, recording plan and companion PDF | sources exist; an index in `README.md` |
-| Print interiors (one per print edition) | `<vol>_print_interior_build.py` | `PrintInteriors/<Book>_Volume<N>_Interior_<Edition>.pdf` | an even page count (a blank last page if needed); every page at trim + bleed; bleed on each page's outside edge; folios continuous; TOC page numbers match; only that edition's ISBN; fonts embedded; **KDP margins**; reference numbering 1..N in every chapter |
-| Kindle EPUB | `<vol>_kindle_build.py` | `Kindle/<Book>_Volume<N>_Kindle.epub` | every section matches its final text; links and ids resolve; well-formed XML; no ISBN; no cover inside |
-| Retail EPUB | `<vol>_ingramspark_epub_build.py` | `eBook/<Book>_Volume<N>_<Retailer>.epub` | the eBook ISBN in the package and on the copyright page; the cover inside (≤ 4 MP); structure checks (the retailer runs EPUBCheck on upload) |
-| Storefront eBook PDF + download copy | `<vol>_ebook_build.py` | `eBook/<Book>_Volume<N>_eBook.pdf` and `_Download.pdf` | no ISBN (storefront PDFs carry none); TOC rows linked; the download copy's images capped at 1700 px on the long side, done in place so pattern fills survive; every page visually equal to the master |
-| Retail sample | `<vol>_sample_build.py` | `Samples/<Book>_Volume<N>_Sample.pdf` | front matter through a natural stopping point in the first chapter (about 10%), then the About the Author spread; trimmed pages; no watermark |
-| Audiobook companion PDF | `<vol>_audiobook_companion_build.py` | `Audiobook/<Book>_Volume<N>_Audiobook_CompanionPDF.pdf` | appendices, glossary, About the Author, in that order; eBook page numbers removed; bookmarks |
+| Print interiors (one per print edition) | `print_interior_build.py` | `PrintInteriors/<Book>_Volume<N>_Interior_<Edition>.pdf` | an even page count (a blank last page if needed); every page at trim + bleed; bleed on each page's outside edge; folios continuous; TOC page numbers match; only that edition's ISBN; fonts embedded; **KDP margins**; reference numbering 1..N in every chapter |
+| Kindle EPUB | `kindle_build.py --write` | `Kindle/<Book>_Volume<N>_Kindle.epub` | every section matches its final text; links and ids resolve; well-formed XML; no ISBN; no cover inside |
+| Retail EPUB | `retail_epub_build.py` | `eBook/<Book>_Volume<N>_<Retailer>.epub` | the eBook ISBN in the package and on the copyright page; the cover inside (≤ 4 MP); structure checks (the retailer runs EPUBCheck on upload) |
+| Storefront eBook PDF + download copy | `ebook_build.py` | `eBook/<Book>_Volume<N>_eBook.pdf` and `_Download.pdf` | no ISBN (storefront PDFs carry none); TOC rows linked; the download copy's images capped at 1700 px on the long side, done in place so pattern fills survive; every page visually equal to the master |
+| Retail sample | `sample_build.py` | `Samples/<Book>_Volume<N>_Sample.pdf` | front matter through a natural stopping point in the first chapter (about 10%), then the About the Author spread; trimmed pages; no watermark |
+| Audiobook companion PDF | `companion_build.py` | `Audiobook/<Book>_Volume<N>_Audiobook_CompanionPDF.pdf` | appendices, glossary, About the Author, in that order; eBook page numbers removed; bookmarks |
 
-After any section is re-exported, run `release_sync.py`, then the affected builds. **Kindle Previewer** is run once, by <AUTHOR>, on the volume EPUB.
+Every script is run as `python -I -B <script>.py --config <RELEASE_ROOT>/_build/volume_config.json [--out <dir>]`; `--out` sends the outputs elsewhere for a trial run. Run order and details: `v_1_5/tools/volume/README.md`. After any section is re-exported, run `release_sync.py`, then the affected builds. **Kindle Previewer** is run once, by <AUTHOR>, on the volume EPUB.
 
 ## 3. Covers
 
@@ -70,5 +70,5 @@ Claude pre-fills `<RELEASE_ROOT>/QA/<Volume>_ReleaseChecklist.md`. Each item Cla
 - The front matter, the Part and Lesson openers, About the Author (ending with the companion-PDF pointer) and the opening and closing credits are recorded as their own files. The glossary and appendices are **not narrated**: they ship in the companion PDF.
 - **Export spec:** mono, 44.1 kHz, MP3 CBR 256 kbps, RMS about −20 dB (ACX: −23 to −18), Hard Limiter at −3.5 dB (peaks ≤ −3 dB), noise floor ≤ −60 dB, 0.5–1 s of room tone at the head and 1–5 s at the tail, 120 minutes at most.
 - **On each export, the audio check runs:** the ACX numbers (`acx_check.py`) and a comparison with the script (`script_check.py`, faster-whisper). Its findings come with timestamps and need a listen, because Whisper can invent repeats in pauses.
-- **Passed files** are listed in `release_sync.py` (`AUDIO_DONE`) and mirrored to `Audiobook/Done/`. `Audiobook/TODO.md` is <AUTHOR>'s recording list (never overwritten).
+- **Passed files** are listed in the config (`release.audioDone`) and mirrored to `Audiobook/Done/`. `Audiobook/TODO.md` is <AUTHOR>'s recording list (never overwritten).
 - **When every file has passed:** the final track list and upload names, a 1–5 minute retail sample, a last check of the whole set, then the upload to ACX (non-exclusive) and Findaway Voices, with the companion PDF and the square cover.
