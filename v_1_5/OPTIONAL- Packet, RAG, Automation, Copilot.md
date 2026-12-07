@@ -20,7 +20,7 @@ The procedures are v1.3.0 PHASE 1 and PHASE 3 Part B (packet DSM, Claude Design)
 
 ## Copilot checkpoints (optional evidence)
 
-Only the **research review in Step 1 is required** (author decision, 2026-12-07). These are second opinions <AUTHOR> may run; a Copilot `PASS` never certifies anything:
+Only the **research review in Step 1** gates anything (on by default; `MY_PIPELINE.md` can turn it off). These are second opinions <AUTHOR> may run; a Copilot `PASS` never certifies anything:
 
 | Review | Handoff | When it's useful |
 |---|---|---|

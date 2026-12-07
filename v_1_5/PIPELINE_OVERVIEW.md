@@ -63,7 +63,7 @@ The author's choices live in `<BOOK_ROOT>/MY_PIPELINE.md`, made by the setup cha
 
 | | Builds / prepares | Independent review | Technical validation | Decides |
 |---|---|---|---|---|
-| Content | Claude (Step 1) | Copilot research review (required) | `references_check.py`, Pass 4 | <AUTHOR> (decisions, HumanSourceCheck) |
+| Content | Claude (Step 1) | research review (on unless `MY_PIPELINE.md` turns it off) | `references_check.py`, Pass 4 | <AUTHOR> (decisions, HumanSourceCheck) |
 | Figures | Claude (prompts), Gemini / Firefly / Copilot (images) | optional Copilot design review | Photoshop (ppi, CMYK) | <AUTHOR> |
 | eBook / print / workbook | Claude (eBook pages, IDMLs), InDesign | optional Copilot print review | the format check | <AUTHOR> ("final") |
 | Kindle | Claude (Step 4) | optional Copilot Kindle review | the format check, Kindle Previewer (volume) | <AUTHOR> |
@@ -96,7 +96,7 @@ A term is defined by the chapter that fully teaches it. Earlier chapters may onl
 
 A house rule about the **manuscript** applies from its date to chapters **not yet locked** on that date. It is never retrofitted unless <AUTHOR> names the chapter. A rule about **how a step builds or checks a format** applies to every run from its date. Step 1 checks a chapter against the rules in force on its lock date. Add new rules here, with the date and where they start.
 
-**These are the rules in force for *<BOOK_TITLE>*.** Several are specific to that book (its term "resonance", its Lesson / Core Value / Meta-Value labels, the chapters where rules start). A new book replaces them with its own and keeps the forward-only principle.
+**These are the rules in force for *<BOOK_TITLE>*.** Several are specific to that book (its term "resonance", its Lesson / Core Value / Meta-Value labels, the chapters where rules start). A new book keeps its own rules in the house-rules table of `MY_PIPELINE.md`, and Step 1 checks against that table instead of this one, with the same forward-only principle.
 
 | Date | Rule | From |
 |---|---|---|

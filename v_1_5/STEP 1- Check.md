@@ -6,6 +6,7 @@ Replaces v1.3.0 PHASE 1 (content production), PHASE 2 (governance) and the audit
 
 ## 1. Entry
 
+- Claude reads `<BOOK_ROOT>/MY_PIPELINE.md` (the author's settings; `PIPELINE_OVERVIEW.md` §1). Switched-off modules are skipped and recorded as `skipped (author setting)`: no workbook rows when the workbook is off, and no research folder when the research review is off. At `checks only` or `by hand`, Claude reports and never edits.
 - `<PASS7_SOURCE>` holds `Ch<N>_<PascalCaseTitle>.docx` and `.md` (same name; the DOCX is canonical, the MD is its replica) and the exercise `Ch<N>_<PascalCaseTitle>_Exercise<L.N>_Workbook.docx` (+ `.md` if present). A chapter with no exercise in the book's workbook profile records `workbook: none` in its decisions-list header.
 - The book-wide audit has run: `_BookGovernance/Audit/Trigger/AUDIT_CLEAR.md` (v1.3.0 PHASE 0.9 Mode F, unchanged; once per book or edition).
 - The previous chapter's lock is in place, or <AUTHOR> says to proceed without it.
@@ -56,9 +57,9 @@ Claude also writes a **review copy** of each DOCX, `Manuscript/<ChapterName>_Man
 
 Then it tells <AUTHOR> how many rows there are and offers to walk through them in chat, one at a time.
 
-## 5. Copilot research review (required)
+## 5. Research review (on unless `MY_PIPELINE.md` turns it off)
 
-The PHASE 2.5 Copilot review stays required, independent review included (author decision, 2026-12-07). Unchanged from v1.3.0 PHASE 2.5 §3.1 step 7 and §3.2b, with the handoff in `COPILOT_HANDOFFS/COPILOT_PHASE2_5_RESEARCH_REVIEW.md`:
+The independent research review is on by default, independent review included. With `Research review: off`, skip this section, and the lock records `research: off (author setting)`. Otherwise it runs unchanged from v1.3.0 PHASE 2.5 §3.1 step 7 and §3.2b, with the handoff in `COPILOT_HANDOFFS/COPILOT_PHASE2_5_RESEARCH_REVIEW.md`:
 
 1. Claude builds `DeepResearch/`: `START_HERE.md`, `PROMPT_PasteIntoCopilot.md`, `Copilot_Research_Handoff.md` (hashes), `1_Upload_First/` (DOCX and glossary snapshots) and `2_Upload_Second/` (ScienceClaims, Deep Researcher evidence, claims registry).
 2. <AUTHOR> runs it in Copilot in two stages. Stage 1 returns Copilot's own claim inventory before it sees anything of Claude's. <AUTHOR> saves `COPILOT_RESEARCH_STAGE1.md` and `COPILOT_RESEARCH_REPORT.md` in `DeepResearch/`.
