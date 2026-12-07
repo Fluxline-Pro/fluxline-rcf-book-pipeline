@@ -8,7 +8,7 @@ Built for *RCF: Resonance Core Framework* by Terence Waters at [Fluxline.pro](ht
 
 **AI is optional.** You can run the pipeline AI-assisted, with AI only for checking, or entirely by hand as a checklist-and-gate system. See [Choosing your path](#choosing-your-path-with-ai-with-less-ai-or-without-it), and [Adopting it for your publishing work](#adopting-it-for-your-publishing-work) for what to tell someone who wants to use it.
 
-**Current version: v1.3.0** (BETA; run `v_1_3_0/ROLLOUT_TEST_PLAN.md` on a sandbox chapter before relying on it) (phase files in [`v_1_3_0/`](./v_1_3_0)). v1.3.0 adds **Microsoft Copilot as a governed second opinion**, always human-initiated: independent research verification in PHASE 2.5 (`RESEARCH_CLEAR.md` before the lock), Copilot image generation as an optional figure source in PHASE 3, and independent reviews of the design, the final eBook PDF (before it becomes the wording source), the print PDF, the Kindle files, and the whole publication. The prompts and upload lists are in [`v_1_3_0/COPILOT_HANDOFFS/`](./v_1_3_0/COPILOT_HANDOFFS). Copilot never edits the manuscript, certifies anything, or replaces a deterministic check, and nothing in the pipeline calls it. The release also adds **Pass 4**, science and source verification (PHASE 0.9 and 2.5), and makes **sidebars an optional per-book setting**. v1.2.6 adds Step 0C in PHASE 4, the **congruency check**: one deterministic report (PASS or HOLD) that the manuscript, eBook, print PDF, narration script and workbook say the same thing and every file is current against the lock; pass 1 gates the Kindle build, pass 2 (after the audiobook) gates PHASE 5 and 6.5. v1.2.5 adds PHASE 2.5, the **manuscript lock audit**: each chapter's full content audit now runs after governance and before design, the author decides every finding, the fixes go into the DOCX, and the manuscript is locked (`MANUSCRIPT_LOCKED.md`). Every design and production phase requires the lock, and the end-of-book audit is reduced to a cross-chapter consistency check. v1.2.4 sets the workbook eBook's page numbering and final PDFs, makes write-in questions Montserrat, adds numbered badge circles, styles in-text figure references in print, and starts every chapter on a right-hand page. v1.2.3 refined print and the workbook: print callouts are separate frames copied from the template, and the workbook's how-to steps are roman with italic parentheticals. v1.2.2 made three Design System artifacts the source for every export: the book eBook, the workbook eBook, and the design packet. It also adds the workbook's numbered "How to work this exercise" steps. v1.2 added PHASE 3.5B, the **eBook-first print build**: the eBook is built first, then the print documents are generated as ready-to-open InDesign **IDML** files that replicate it, for both the chapter and its workbook exercise. v1.2.1 added:
+**Current version: v1.5 (BETA** until a first chapter has run through it end to end, and the `format_check.py` tool exists) (phase files in [`v_1_5/`](./v_1_5); start with [`v_1_5/HOW_TO_RUN.md`](./v_1_5/HOW_TO_RUN.md)). v1.5 is the simplified pipeline: **four steps per chapter (Check, Lock, Layout, Final) and one Release stage per volume**, run by asking Claude in chat instead of creating trigger files. Every content check runs once, in one pass, into one decisions list. The Copilot research review stays required, and the author's HumanSourceCheck covers Tier 1 claims only, with common knowledge excluded and one signature. One **format check** replaces the print QA, the congruency passes and the bold check, and adds KDP margin rules and reference-numbering checks. Release work (print interiors, Kindle, retail EPUB, storefront PDF, sample, audiobook companion, the one release checklist) happens per volume. The design packet, RAG, automation and the other Copilot reviews are optional. [`v_1_5/MIGRATION_FROM_v1_3_0.md`](./v_1_5/MIGRATION_FROM_v1_3_0.md) maps every phase and file. **Previous version: v1.3.0** (phase files in [`v_1_3_0/`](./v_1_3_0)), kept for books already in progress. (It was BETA; `v_1_3_0/ROLLOUT_TEST_PLAN.md` tests it on a sandbox chapter.) v1.3.0 adds **Microsoft Copilot as a governed second opinion**, always human-initiated: independent research verification in PHASE 2.5 (`RESEARCH_CLEAR.md` before the lock), Copilot image generation as an optional figure source in PHASE 3, and independent reviews of the design, the final eBook PDF (before it becomes the wording source), the print PDF, the Kindle files, and the whole publication. The prompts and upload lists are in [`v_1_3_0/COPILOT_HANDOFFS/`](./v_1_3_0/COPILOT_HANDOFFS). Copilot never edits the manuscript, certifies anything, or replaces a deterministic check, and nothing in the pipeline calls it. The release also adds **Pass 4**, science and source verification (PHASE 0.9 and 2.5), and makes **sidebars an optional per-book setting**. v1.2.6 adds Step 0C in PHASE 4, the **congruency check**: one deterministic report (PASS or HOLD) that the manuscript, eBook, print PDF, narration script and workbook say the same thing and every file is current against the lock; pass 1 gates the Kindle build, pass 2 (after the audiobook) gates PHASE 5 and 6.5. v1.2.5 adds PHASE 2.5, the **manuscript lock audit**: each chapter's full content audit now runs after governance and before design, the author decides every finding, the fixes go into the DOCX, and the manuscript is locked (`MANUSCRIPT_LOCKED.md`). Every design and production phase requires the lock, and the end-of-book audit is reduced to a cross-chapter consistency check. v1.2.4 sets the workbook eBook's page numbering and final PDFs, makes write-in questions Montserrat, adds numbered badge circles, styles in-text figure references in print, and starts every chapter on a right-hand page. v1.2.3 refined print and the workbook: print callouts are separate frames copied from the template, and the workbook's how-to steps are roman with italic parentheticals. v1.2.2 made three Design System artifacts the source for every export: the book eBook, the workbook eBook, and the design packet. It also adds the workbook's numbered "How to work this exercise" steps. v1.2 added PHASE 3.5B, the **eBook-first print build**: the eBook is built first, then the print documents are generated as ready-to-open InDesign **IDML** files that replicate it, for both the chapter and its workbook exercise. v1.2.1 added:
 - print pagination and spacing rules;
 - an automatic PHASE 3 start once governance passes: Gemini figure prompts, a checklist of RGB and CMYK files to make, and the design packet built as Claude artifacts.
 
@@ -48,6 +48,8 @@ You don't need seven passes, or these names. What matters is that the draft reac
 
 ## The eleven phases, plus the workbook track
 
+> This section describes v1.3.0. v1.5 condenses it into four chapter steps and one volume stage (see [`v_1_5/MIGRATION_FROM_v1_3_0.md`](./v_1_5/MIGRATION_FROM_v1_3_0.md)).
+
 | Phase | What it does | Ends with |
 |---|---|---|
 | **0.9 — Book audit** | Audits the whole draft for drift (terms, definitions, acronyms, equations, thresholds, lists, figures, cross-references) **before PASS 7**. Its passes run again per chapter in PHASE 2.5, and at the end it checks the book for conflicts between chapters and for changes since each lock. Report-only; you resolve the canonical decisions | `AUDIT_CLEAR.md`, then `AUDIT_FINAL_CLEAR.md` |
@@ -75,6 +77,8 @@ PHASE 0.9 is the exception: it audits the whole book at once, first on the draft
 
 ## Principles the phases enforce
 
+> This section describes v1.3.0. v1.5 condenses it into four chapter steps and one volume stage (see [`v_1_5/MIGRATION_FROM_v1_3_0.md`](./v_1_5/MIGRATION_FROM_v1_3_0.md)).
+
 - **The manuscript is locked before design.** No phase edits it on its own. Suggested changes go into a proposals file or a decisions log that you accept or reject, with a backup, a change log, and a version bump. PHASE 2.5 locks the chapter once you've decided every content finding, and every design and production phase checks the lock. After it, a change needs your written approval and a re-lock; PHASE 4 Part 0 only confirms the final eBook PDF still matches, and asks you about any difference.
 - **One source of truth, ranked.** Manuscript → normalized glossary → learning metadata and figure registry → everything derived. Conflicts always resolve downward.
 - **One vocabulary for "locked" (v1.3.0).** PASS 7 is *semi-locked*; PHASE 1 and 2 make the chapter *governed*; PHASE 2.5 makes it *research-cleared and locked* (references finished) before any build; PHASE 3 onward works from that *production source*; PHASE 4 Part 0 makes it *final-wording synced*. The eBook upload never creates the lock.
@@ -89,7 +93,8 @@ PHASE 0.9 is the exception: it audits the whole book at once, first on the draft
 ## Repository layout
 
 ```
-v_1_3_0/                   current release (Microsoft Copilot handoffs: research clearance, image generation, final-artifact reviews; Pass 4; optional sidebars)
+v_1_5/                     current release (4 chapter steps + 1 volume stage, chat-driven)
+v_1_3_0/                   previous release (Microsoft Copilot handoffs: research clearance, image generation, final-artifact reviews; Pass 4; optional sidebars)
   COPILOT_HANDOFFS/             the Copilot standard, prompts, upload lists, and return formats
 v_1_2_6/                   previous release (PHASE 4 Step 0C congruency check; gates Part A and PHASE 5/6.5), kept for books mid-flight
 v_1_2_5/                   previous release (PHASE 2.5 manuscript lock audit; the lock gates design and production; B0 reduced), kept for books mid-flight
@@ -119,18 +124,18 @@ CHANGELOG.md               what changed in each version, and why
 LICENSE                    GPL-3.0
 ```
 
-Start with **`v_1_3_0/MASTER_PIPELINE_OVERVIEW.md`** for the design, and **`v_1_3_0/HOW_TO_RUN_THE_PIPELINE.md`** for the day-to-day steps. It carries the phase table, the status ladder, the folder map, the deliverable map, and the trigger map, and it is the tie-breaker whenever a phase file and the overview disagree.
+Start with **`v_1_5/HOW_TO_RUN.md`** for the day-to-day steps and **`v_1_5/PIPELINE_OVERVIEW.md`** for the records, folders and house rules. (For a book still on v1.3.0: `v_1_3_0/MASTER_PIPELINE_OVERVIEW.md` and `v_1_3_0/HOW_TO_RUN_THE_PIPELINE.md`.) The v1.3.0 overview carries the phase table, the status ladder, the folder map, the deliverable map, and the trigger map, and it is the tie-breaker whenever a phase file and the overview disagree.
 
 ## Getting started
 
 1. **Read the overview.** Ten minutes there saves an afternoon later.
-2. **Fill in the placeholders.** The phase files ship with tokens like `<BOOK_ROOT>`, `<BOOK>`, and `<AUTHOR>`. [`v_1_3_0/PLACEHOLDERS.md`](./v_1_3_0/PLACEHOLDERS.md) lists every one, with a find-and-replace script for PowerShell and bash, and says which concrete values (print trim, model names, "PASS 7") are examples rather than requirements.
+2. **Fill in the placeholders.** The phase files ship with tokens like `<BOOK_ROOT>`, `<BOOK>`, and `<AUTHOR>`. [`v_1_5/PLACEHOLDERS.md`](./v_1_5/PLACEHOLDERS.md) lists every one, with a find-and-replace script for PowerShell and bash, and says which concrete values (print trim, model names, "PASS 7") are examples rather than requirements.
 3. **Create the folder skeleton** from the overview's folder map — per chapter and at the book root.
-4. **Run PHASE 1 on one chapter.** Paste the phase, give it the locked manuscript, let it generate.
-5. **Run PHASE 2 on that same chapter** before generating a second one. It will find naming, metadata, and terminology problems while they are cheap to fix. Then run **PHASE 2.5** and lock the chapter before any design work.
+4. **Run Step 1 (Check) on one chapter.** Give it the manuscript; you get one decisions list and the Copilot research handoff.
+5. **Lock that same chapter (Step 2)** before checking a second one. It will find naming, metadata and terminology problems while they are cheap to fix. Then lay it out (Step 3) and make it final (Step 4). (v1.3.0 users: PHASE 1, 2 and 2.5.)
 6. **Keep going one chapter at a time** until you trust the output, then batch.
 
-You do not need every phase. A pipeline that stops at PHASE 3.5 still gives you governed, design-consistent chapter assets.
+You do not need every step. A pipeline that stops after Step 3 still gives you checked, locked, design-consistent chapter assets.
 
 **Print from the eBook (v1.2).** If you lay out print in InDesign, PHASE 3.5B needs three things in your print design folder (`_PrintDSM`):
 - the print templates;
@@ -150,8 +155,8 @@ An AI assistant drafts the derived material, and you review and approve every pi
 1. Fill in the placeholders and set up the folders ([Getting started](#getting-started)).
 2. For each chapter, paste the phase file into your assistant (Claude was the reference), attach the locked manuscript, and let it produce the phase's outputs.
 3. Read what it produced. Accept, reject, or edit; nothing in the manuscript changes without your say-so.
-4. Let the gate decide: the next phase starts only when its trigger file exists (`GOVERNANCE_READY.md`, `DESIGN_READY.md`, and so on).
-5. Optionally automate the hand-offs (n8n, a local runner), as described in `HOW_TO_RUN_THE_PIPELINE.md`. Automation only drafts; you still approve.
+4. Let the gate decide: in v1.5 the next step starts only when its record exists (the decisions list, `MANUSCRIPT_LOCKED.md`, a passing format check). In v1.3.0 the gates were trigger files (`GOVERNANCE_READY.md`, `DESIGN_READY.md`, and so on).
+5. Optionally automate the hand-offs (n8n, a local runner), as described in `v_1_5/HOW_TO_RUN.md` (watchers only) or `v_1_3_0/HOW_TO_RUN_THE_PIPELINE.md` (the full runner). Automation only drafts; you still approve.
 
 **Good for:** authors with many chapters, many formats, or a workbook and training materials to keep in sync.
 
@@ -173,7 +178,7 @@ Everything still works as a **checklist and gate system**, run by you (or your e
 2. **Keep the same files and folders.** The folder map, file names, and trigger files still tell you, and anyone helping you, exactly where a chapter stands.
 3. **Do the governance check as a review.** PHASE 2's checklist (terminology, quotes, figures, metadata) becomes your editor's review sheet.
 4. **Leave out what assumes a model:** PHASE 5 (the RAG knowledge base) and PHASE 6 (automated drafting) are optional; mark them N/A in the chapter checklist rather than leaving them blank.
-5. **Keep the human sign-off.** PHASE 7's checklist and signature work the same way without AI.
+5. **Keep the human sign-off.** The volume release checklist (v1.5; PHASE 7 in v1.3.0) and its signature work the same way without AI.
 
 **Good for:** authors, small presses, or publishers whose policies don't allow generative AI, or who simply want a disciplined, repeatable production process.
 
@@ -192,9 +197,9 @@ If someone asks you how to use this for their own books, here is the short versi
 2. **Get your manuscript to a stage you won't rewrite.** The pipeline starts after editing; it doesn't replace an editor ([the editing passes](#before-the-phases-the-editing-passes-pass-07) show one way to get there).
 3. **Choose your path above** (AI-assisted, AI for checks, or no AI), and write it down.
 4. **Replace the placeholders** with your folders, title, and author name using `PLACEHOLDERS.md`; swap in your own terms, design system, and templates.
-5. **Keep only the formats you need.** eBook only? Stop at PHASE 3.5 and PHASE 4's Kindle step. No workbook or audiobook? Mark them N/A.
+5. **Keep only the formats you need.** eBook only? Stop after Step 4's Kindle build (v1.3.0: PHASE 3.5 and PHASE 4's Kindle step). No workbook or audiobook? Mark them N/A.
 6. **Respect the gates.** The value is in never moving a chapter on until its checks pass, whoever does the work.
-7. **Use the latest version folder** (`v_1_3_0/` today) for new books; older folders are kept only so books already in progress can finish on the version they started with.
+7. **Use the latest version folder** (`v_1_5/` today) for new books; older folders are kept only so books already in progress can finish on the version they started with.
 8. **Mind the license.** The pipeline is GPL-3.0: free to use and adapt, and changes you share keep the same license. Your book's content stays yours.
 9. **Share what you learn.** If you adapt it for a different kind of book or toolchain, a pull request helps the next author ([Contributing](#contributing)).
 

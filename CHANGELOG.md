@@ -5,6 +5,33 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 
 ---
 
+## [Unreleased] — v1.5 (BETA): four chapter steps and one volume stage, run in chat (#81)
+
+**BETA** until the first chapter of the next volume has run through it end to end and the `format_check.py` tool exists.
+
+**Folder:** `v_1_5/` (new; `v_1_3_0/` is unchanged). The author asked to simplify the pipeline as much as possible before the next volume. The evidence came from the first volume's 12 chapters:
+- no chapter reached a signed PHASE 7 checklist;
+- protected chapters ran every phase in chat;
+- 10 of 12 went through the `MANUSCRIPT_REVISED` → `RERUN_P1/P2/P2.5` chain;
+- the defects that would have blocked publishing (the KDP bleed setting, the gutter, reference numbering, duplicate footers, wrong folios from the book file) were caught at volume assembly.
+
+**Author decisions (2026-12-07):**
+- chat-driven;
+- the HumanSourceCheck stays, Tier 1 only, with common knowledge excluded and one signature;
+- the PHASE 2.5 Copilot research review stays required, independent review included, and every other Copilot checkpoint is optional;
+- the workbook exercise moves inside the chapter flow.
+
+- **Steps:** Check (every content check in one pass, one decisions list, the Copilot research review) → Lock (decisions, the HumanSourceCheck, one lock covering the chapter and exercise) → Layout (figures, eBook pass, print IDMLs, the format check) → Final (the final lock, Kindle, the narration script). Then **Volume Release** (print interiors, Kindle EPUB, retail EPUB, storefront PDF and download copy, sample, audiobook companion, covers, platform settings, one signed release checklist). The audiobook gates nothing.
+- **Format check:** one report replacing Part 0's comparison, Part 0P print QA, congruency passes 1–3 and the bold check. It adds KDP margins by page count, reference numbering 1..N, duplicate running heads and folios, folio continuity, and running-head colour.
+- **Retired:**
+  - PHASE 3.5A, and the per-chapter PHASE 6.5 and PHASE 7;
+  - `APPROVE_EDITORIAL`, `WORKBOOK_SELECTION`, `GOVERNANCE_READY`, `RESEARCH_CLEAR` (now the lock's `research:` line), `WORKBOOK_MANUSCRIPT_READY`, `WORKBOOK_READY`, `DESIGN_READY`, `LAYOUT_VERIFIED`, `RUN_CONGRUENCY`, `P4_DECISIONS`, `P3W_DECISIONS`, `AUDIOBOOK_READY` and `AUDIT_FINAL_CLEAR`;
+  - every `*_INCOMPLETE` file and every `RERUN_P<n>` file.
+  - Mapping in `v_1_5/MIGRATION_FROM_v1_3_0.md`.
+- **Optional:** the design packet, RAG and automation (old PHASE 5 and 6), and the Copilot image, design, print, Kindle and publication reviews.
+- **House rules** carried forward, with the rules adopted since v1.3.0 added (2026-12-02 to 2026-12-07).
+- **Not yet deployed:** the live instructions copy, the runner and n8n changes, the `format_check.py` tool, generic volume scripts, and the GitHub backup exclusions (MIGRATION §4; each needs the author's approval).
+
 ## [Unreleased] — Step 0V: an author-decided sync no longer stales the layout sign-off (#79)
 
 Edited in place in `v_1_3_0/`. Before this, when Part 0 confirmed `NO_DIFFERENCES` or applied rows the author had already accepted, it wrote a new `MANUSCRIPT_SYNCED.md` in the same run. That made `LAYOUT_VERIFIED.md` stale, so each chapter needed a second sign-off and run. It hit Ch10 and Ch11 on 2026-12-03.
