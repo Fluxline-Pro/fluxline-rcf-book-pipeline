@@ -8,16 +8,16 @@ Replaces v1.3.0 PHASE 4 Step 0V (`LAYOUT_VERIFIED.md`), Part 0 (manuscript sync 
 - Run §4 whenever Kindle, EPUB or an audiobook is wanted: the retail EPUB is built from the Kindle EPUB (Volume stage), and the narration script from the Kindle-ready text. With Kindle off, §4 still makes them, but no Kindle file is shipped. Kindle, EPUB and audiobook all off (`none`): skip §4–§5. Audiobook `none`: skip §5.
 - **AI note.** With `AI note in the book: yes`, the copyright or front matter section carries a short AI-use note. When this step runs on that section, Claude drafts the note for <AUTHOR> to approve and adds it only once approved. If it isn't there by release, the Volume stage drafts it (`VOLUME- Release.md` §1).
 - The hash of record is current (Step 2 §5): `MANUSCRIPT_LOCKED.md` before the final lock, or `MANUSCRIPT_SYNCED.md` on a re-run.
-- The format check (Step 3 §5) says PASS, or every open HOLD item is accepted. `layout edit` items don't count; they are what this step copies back.
-- The format check ran on the current exports. Its report records each PDF's SHA-256, and those hashes match the files now in place. File dates don't decide this (#48). If the format check hasn't run on these exact PDFs, Claude runs it now rather than stopping.
+- The format check (Step 3 §5) says PASS, or with print off or no `congruency_check.py`, the reading comparison (Step 3 §5) has no open HOLD; or every open HOLD item is accepted. `layout edit` items don't count; they are what this step copies back.
+- The format check ran on the current exports. Its report records each PDF's SHA-256, and those hashes match the files now in place. File dates don't decide this (#48). If the format check (or the reading comparison) hasn't run on these exact PDFs, Claude runs it now rather than stopping.
 - Any print wording edit has been carried into the eBook (Step 3 §3).
 
 If something is open, Claude lists it in chat and in `_Pipeline/STATUS.md`, and adds any hands-on items to `<AUTHOR>_TODO.md`. Nothing is built until it's closed.
 
 ## 2. Copy the layout edits back (the final lock)
 
-The procedure is v1.3.0 PHASE 4 Part 0 (§0.2–§0.6 and §0.8; skip §0.7). The manuscript is compared against the final eBook PDF:
-1. **Layout edits** (the format check's `layout edit` items: wording <AUTHOR> changed in the layouts after the lock) are applied to the DOCX, run by run, and the MD is brought in line with `docx_md_sync.py`, following the same three-run rule as Step 2.
+The procedure is v1.3.0 PHASE 4 Part 0 (§0.2–§0.8). The manuscript is compared against the final eBook PDF:
+1. **Layout edits** (the `layout edit` items from the format check or the reading comparison: wording <AUTHOR> changed in the layouts after the lock) are applied to the DOCX, run by run, and the MD is brought in line with `docx_md_sync.py`, following the same three-run rule as Step 2.
 2. A difference that adds or strengthens a claim, changes a number or changes a citation is **not** copied. It goes to <AUTHOR> as a decision: reopen (Step 2 §6), or put the layout back.
 3. Bump `chapterVersion` (patch) with a `majorChanges` line. Write `Manuscript/Trigger/MANUSCRIPT_SYNCED.md` with the new hashes, the edits applied, and **`finalLock: yes`**. Do the same for the workbook exercise (its lines in the same file).
 
@@ -86,6 +86,6 @@ The step is complete when the following exist, as applicable to your `MY_PIPELIN
 - `MANUSCRIPT_SYNCED.md` with `finalLock: yes`;
 - `KINDLE_BUILT.md`;
 - the narration script;
-- a congruency pass 2 that passes with the Kindle text included, and a format check that still passes.
+- a congruency pass 2 that passes with the Kindle text included (or, without `congruency_check.py`, a reading comparison of the Kindle text against the manuscript), and a format check or reading comparison that still passes.
 
 The chapter is **Final**. It is released with its volume (`VOLUME- Release.md`), and there is no per-chapter release checklist.

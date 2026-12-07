@@ -7,7 +7,6 @@ Replaces the apply, confirm and lock half of v1.3.0 PHASE 2.5, the PHASE 3W work
 ## 0. Entry
 
 - **AI-use level** (`MY_PIPELINE.md`). At `checks only`, Claude lists the edits for <AUTHOR> and makes no DOCX change; <AUTHOR> applies every row, and Claude runs only the re-check and the lock. At `by hand`, Claude acts only when asked.
-- **AI-use level** (`MY_PIPELINE.md`). At `checks only`, Claude lists the edits for <AUTHOR> and makes no DOCX change; <AUTHOR> applies every row, and Claude runs only the re-check and the lock. At `by hand`, Claude acts only when asked.
 - Step 1's exit is met: every finding is in the decisions list, and the research report is **reconciled** (or the research step is waived, or off in `MY_PIPELINE.md`).
 - **No report, no fixes** (v1.3.0 PHASE 2.5 §3.2b step 4): Claude applies nothing to the DOCX, and <AUTHOR> is asked not to start the voice edits, until the report is reconciled. That way the report always describes the text it reviewed.
 

@@ -38,7 +38,7 @@
 
 | When | Mode | Prompt file | Required? |
 |---|---|---|---|
-| PHASE 2.5, research | **Researcher** | `COPILOT_PHASE2_5_RESEARCH_REVIEW.md` | Yes (v1.5: every chapter) |
+| PHASE 2.5, research | **Researcher** | `COPILOT_PHASE2_5_RESEARCH_REVIEW.md` | On by default (off in `MY_PIPELINE.md`) |
 | PHASE 3, a figure | **Create** | `Figures/Copilot/<FigureID>_CopilotHandoff.md` (built from `COPILOT_PHASE3_IMAGE_GENERATION.md`) | Optional |
 | PHASE 3.5, design | Chat | `COPILOT_PHASE3_5_DESIGN_REVIEW.md` | Optional |
 | PHASE 4 0P, print PDF | Chat | `COPILOT_PRINT_PDF_REVIEW.md` | Optional |
@@ -91,7 +91,7 @@ When unsure, tell Claude; it re-runs only the changed parts.
 
 ## Chapters locked before the research review existed
 
-Each chapter has its own **`DeepResearch\`** folder (reference only): open `START_HERE.md`, drag `1_Upload_First`, then `2_Upload_Second`, and save the results in the same folder. In one Researcher conversation, for each chapter: Stage 1 uploads → paste the prompt → read Copilot's claim list → Stage 2 uploads → write `STAGE 2 FILES ATTACHED` → save the report → tell Claude. Before any wording changes, add a "Copilot research retrofit" section (with your approval line) to the chapter's `MANUSCRIPT_REVISED.md`. No image handoffs are needed for these chapters.
+Each chapter has its own **`DeepResearch\`** folder (reference only): open `START_HERE.md`, drag `1_Upload_First`, then `2_Upload_Second`, and save the results in the same folder. In one Researcher conversation, for each chapter: Stage 1 uploads → paste the prompt → read Copilot's claim list → Stage 2 uploads → write `STAGE 2 FILES ATTACHED` → save the report → tell Claude. Before any wording changes, add a one-line reopen note (date, sections, reason) to the chapter's `MANUSCRIPT_REVISED.md`. No image handoffs are needed for these chapters.
 
 ## If Copilot behaves oddly
 

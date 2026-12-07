@@ -1,7 +1,7 @@
 # COPILOT_HANDOFFS (copied from v1.3.0 into v1.5)
 
 > **v1.5 changes, which override this folder where they differ:**
-> - **Only the research review gates anything** (STEP 1 §5). It is on by default and can be turned off in `MY_PIPELINE.md`. Image generation and the design, print, Kindle and publication reviews are **optional evidence** and gate nothing, including the publication QA that the table below lists as required.
+> - **Only the research review gates anything** (STEP 1 §5). It is on by default and can be turned off in `MY_PIPELINE.md`. Image generation and the design, print, Kindle and publication reviews are **optional evidence** and gate nothing.
 > - Phase names map to v1.5 steps: PHASE 2.5 → Step 1 (the review) and Step 2 (the lock); PHASE 3 A0, 3.5 and 4 0P → Step 3; PHASE 4 Part B and 6.5 → the Volume stage.
 > - `RESEARCH_CLEAR.md` is no longer a separate file: the result is the `research:` line in `MANUSCRIPT_LOCKED.md`.
 > - **The old per-chapter Copilot setting is retired.** The research review runs for **every** v1.5 chapter, with or without it in an old lock, unless `MY_PIPELINE.md` turns it off or a `research: waived` line is in `Copilot_Waivers.md`.
@@ -68,8 +68,8 @@ Claude consumes the saved report ◀── you save it where it says ◀── C
 6. A report whose manuscript hash or file list does not match is stale and rejected.
 7. Do not upload secrets or unrelated data (see the standard, part K).
 
-## Optional or required?
+## What's optional
 
-**Required:** the research review (Step 1 §5), unless `MY_PIPELINE.md` turns it off or a waiver line exists. Everything else is optional.
+**On by default:** the research review (Step 1 §5), unless `MY_PIPELINE.md` turns it off or a waiver line exists. Everything else is optional.
 
 A waiver is a line in `Governance/Copilot/Copilot_Waivers.md` (see the standard) with your initials, a date and a reason. It is recorded in the report; it is never silent.

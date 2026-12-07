@@ -58,7 +58,7 @@ Marketing images: the front and back panels at trim, high-res (300 dpi) and low-
 Claude pre-fills `<RELEASE_ROOT>/QA/<Volume>_ReleaseChecklist.md`. Each item Claude can prove from the files is ticked with its evidence; judgment items are marked 👤 for <AUTHOR>:
 
 - [ ] Every section Final (a list with each section's `finalLock` date)
-- [ ] Format check PASS for every section; cross-chapter check done
+- [ ] Format check PASS (or reading comparison with no open HOLD) for every section; cross-chapter check done
 - [ ] Every build above ran clean (each build report linked)
 - [ ] Covers: dimensions, spine and barcodes verified for every file 👤 (proofs)
 - [ ] ISBNs: one per print edition, plus the retail eBook; metadata (title, subtitle, page count, trim, binding, list price) matches the ISBN agency record 👤
