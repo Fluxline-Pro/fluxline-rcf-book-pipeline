@@ -7,7 +7,6 @@ Replaces the apply, confirm and lock half of v1.3.0 PHASE 2.5, the PHASE 3W work
 ## 0. Entry
 
 - **AI-use level** (`MY_PIPELINE.md`). At `checks only`, Claude lists the edits for <AUTHOR> and makes no DOCX change; <AUTHOR> applies every row, and Claude runs only the re-check and the lock. At `by hand`, Claude acts only when asked.
-- **AI-use level** (`MY_PIPELINE.md`). At `checks only`, Claude lists the edits for <AUTHOR> and makes no DOCX change; <AUTHOR> applies every row, and Claude runs only the re-check and the lock. At `by hand`, Claude acts only when asked.
 - Step 1's exit is met: every finding is in the decisions list, and the research report is **reconciled** (or the research step is waived, or off in `MY_PIPELINE.md`).
 - **No report, no fixes** (v1.3.0 PHASE 2.5 §3.2b step 4): Claude applies nothing to the DOCX, and <AUTHOR> is asked not to start the voice edits, until the report is reconciled. That way the report always describes the text it reviewed.
 
@@ -118,4 +117,4 @@ A record is **stale** when its hashes no longer match the files. File dates neve
 
 There are two ways:
 - **A small wording edit** goes into the eBook or print layout during Step 3. Step 4 copies it back once.
-- **A change to a claim, number or citation**, or a larger rewrite: <AUTHOR> says "reopen Ch<N>: <sections>, <reason>". Claude records it in `Manuscript/Trigger/MANUSCRIPT_REVISED.md` with <AUTHOR>'s approval line. It then runs Step 1's checks on those sections, **including a scoped Copilot re-review** (Step 1 §5) of any sentence whose claim, number or citation changed. Their decisions go through Step 2, any new Tier 1 content becomes HumanSourceCheck addendum items (§4 step 5), and Claude writes a new lock. Layouts already built from the old text get the change carried in by hand (a TODO item). This one request replaces v1.3.0's `RERUN_P1` → `RERUN_P2` → `RERUN_P2.5` chain.
+- **A change to a claim, number or citation**, or a larger rewrite: <AUTHOR> says "reopen Ch<N>: <sections>, <reason>". Claude adds one line to `Manuscript/Trigger/MANUSCRIPT_REVISED.md`: date, sections, reason. The chat request is the approval, so there is no approval line. It then runs Step 1's checks on those sections, **including a scoped Copilot re-review** (Step 1 §5) of any sentence whose claim, number or citation changed. Their decisions go through Step 2, any new Tier 1 content becomes HumanSourceCheck addendum items (§4 step 5), and Claude writes a new lock. Layouts already built from the old text get the change carried in by hand (a TODO item). This one request replaces v1.3.0's `RERUN_P1` → `RERUN_P2` → `RERUN_P2.5` chain.

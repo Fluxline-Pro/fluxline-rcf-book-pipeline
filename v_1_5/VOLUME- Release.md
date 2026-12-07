@@ -7,6 +7,7 @@ Replaces, for each volume, v1.3.0 PHASE 3 book mode, PHASE 3W W4–W5, PHASE 4 P
 ## 1. Entry
 
 - Claude reads `MY_PIPELINE.md` and builds only the editions it lists: print off drops the interiors, print covers and sample; eBook PDF off drops the storefront PDF and download copy; Kindle off drops the Kindle EPUB from what ships; EPUB off drops the retail EPUB; audiobook `none` drops the companion PDF and §6. The checklist (§5) records each as `skipped (author setting)`.
+- **Front matter, Parts and back matter** use the same four steps, trimmed: no research review or source check unless the text makes Tier 1 claims (Step 2 §4); Kindle and narration only where the section is in that format.
 - **Kindle off, EPUB on:** the retail EPUB is built from the Kindle EPUB, so Claude still runs `kindle_build.py` as an intermediate. That Kindle EPUB is not shipped, uploaded or listed on the checklist as an edition.
 - **AI-use level.** At `checks only`, Claude lists the edits for <AUTHOR>, makes no DOCX change, writes no Kindle files or narration script, builds no editions, and runs only the checks. At `by hand`, Claude acts only when asked.
 - **AI note.** With `AI note in the book: yes`, Claude drafts a short AI-use note for the copyright or front matter (what AI helped with, and that <AUTHOR> approved every change). It checks that the note is in the copyright or front matter of every edition (Step 4 adds it when that section is finalised). <AUTHOR> approves the wording first; nothing is added without that.
@@ -57,7 +58,7 @@ Marketing images: the front and back panels at trim, high-res (300 dpi) and low-
 Claude pre-fills `<RELEASE_ROOT>/QA/<Volume>_ReleaseChecklist.md`. Each item Claude can prove from the files is ticked with its evidence; judgment items are marked 👤 for <AUTHOR>:
 
 - [ ] Every section Final (a list with each section's `finalLock` date)
-- [ ] Format check PASS for every section; cross-chapter check done
+- [ ] Format check PASS (or reading comparison with no open HOLD) for every section; cross-chapter check done
 - [ ] Every build above ran clean (each build report linked)
 - [ ] Covers: dimensions, spine and barcodes verified for every file 👤 (proofs)
 - [ ] ISBNs: one per print edition, plus the retail eBook; metadata (title, subtitle, page count, trim, binding, list price) matches the ISBN agency record 👤

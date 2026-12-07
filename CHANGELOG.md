@@ -5,6 +5,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 
 ---
 
+## [Unreleased] — v1.5 light improvement pass: bug fixes and three step cuts (#90)
+
+- **Fixes:** the steps say the scripts they name (`references_check.py`, `docx_md_sync.py`, `congruency_check.py`, `ebook_paginate.py`, `ebook_print.py`, `acx_check.py`, `script_check.py`) aren't shipped, and that Claude checks by reading ("checked by reading, no script"); the book-audit gate now lets a new author run the audit or "proceed without it" (`audit: skipped`, canonical files start empty); HOW_TO_RUN's "Watchers" became "Checks that run when you export" (with or without the optional watcher), and Step 4 runs the format check itself if it hasn't run on the exact PDFs; the migration-only note left HOW_TO_RUN; `COPILOT_HANDOFFS/README.md` no longer builds on `copilotRequired` (the research review is on by default and can be switched off or waived; everything else is optional); MIGRATION says Copilot research is "on by default"; Step 3's exit asks for RGB and CMYK file names and `tool:` on every figure; the volume stage has a trimmed path for front matter, Parts and back matter.
+- **Clarity:** `Audiobook/TODO.md` is append-only; Step 4 cites Part A steps 1–9 and Part 0 §0.2–§0.6 and §0.8, and its exit list follows the author's settings; the duplicate `<LOCAL_AI>` placeholder is gone (`<LOCAL_TOOLS_ROOT>` covers it); the dangling "writing-check folder" section left the optional file.
+- **Three cuts:** the Step 4 references re-check (the copy-back refuses citation changes, and the format check compares the reference count); the Pass 3 evaluation set in Step 1 (optional RAG work: steps 1–4 only); the `MANUSCRIPT_REVISED.md` approval ceremony (one line per reopen or erratum: date, sections, reason; the chat request is the approval).
 ## [Unreleased] — Author-friendly README, setup prompt and customization how-to (#87)
 
 - **README** rewritten in plain language for indie authors: the manuscript is king, four steps and one release stage, what you need, how to start. The old README, with its full version history, is in `archived-versions/README_through_v1_5_BETA.md`.

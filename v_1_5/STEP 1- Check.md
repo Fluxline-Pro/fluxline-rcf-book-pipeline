@@ -7,8 +7,8 @@ Replaces v1.3.0 PHASE 1 (content production), PHASE 2 (governance) and the audit
 ## 1. Entry
 
 - Claude reads `<BOOK_ROOT>/MY_PIPELINE.md` (the author's settings; `PIPELINE_OVERVIEW.md` §1). Switched-off modules are skipped and recorded as `skipped (author setting)`: no workbook rows when the workbook is off, and no research folder when the research review is off. At `checks only` or `by hand`, Claude reports and never edits.
-- `<PASS7_SOURCE>` holds `Ch<N>_<PascalCaseTitle>.docx` and the exercise `Ch<N>_<PascalCaseTitle>_Exercise<L.N>_Workbook.docx`. <AUTHOR> supplies only the Word files. The DOCX is canonical. Claude makes each `.md` replica from its DOCX (same name), with `docx_md_sync.py` if installed or otherwise by reading the DOCX (`SETUP.md` part 5). Making the MD never changes the DOCX. A chapter with no exercise in the book's workbook profile records `workbook: none` in its decisions-list header.
-- The book-wide audit has run: `_BookGovernance/Audit/Trigger/AUDIT_CLEAR.md` (v1.3.0 PHASE 0.9 Mode F, unchanged; once per book or edition).
+- `<PASS7_SOURCE>` holds `Ch<N>_<PascalCaseTitle>.docx` and the exercise `Ch<N>_<PascalCaseTitle>_Exercise<L.N>_Workbook.docx`. <AUTHOR> supplies only the Word files. The DOCX is canonical. Claude makes each `.md` replica from its DOCX (same name), with `docx_md_sync.py` if you have it, otherwise by reading the DOCX (`SETUP.md` part 5). Making the MD never changes the DOCX. A chapter with no exercise in the book's workbook profile records `workbook: none` in its decisions-list header.
+- The book-wide audit has run: `_BookGovernance/Audit/Trigger/AUDIT_CLEAR.md` (v1.3.0 PHASE 0.9 Mode F, unchanged; once per book or edition). If it hasn't, Claude offers to run it now, or <AUTHOR> says "proceed without it". The two canonical files (`Audit_CanonicalTerms.json` and `Glossary_Canonical.json`) then start empty, and `audit: skipped` is recorded in `_Pipeline/STATUS.md` (`SETUP.md` part 4).
 - The previous chapter's lock is in place, or <AUTHOR> says to proceed without it.
 
 ## 2. Set up the chapter (records later steps read)
@@ -27,7 +27,7 @@ Run on the manuscript and, the same way, on the workbook exercise.
 
 | Check | What it covers | How (unchanged tool or procedure) |
 |---|---|---|
-| Lock audit | DEFINITION_CONFLICT, CROSS_REF, TERM_DRIFT, LIST_COUNT, GLOSSARY_GAP, ACRONYM, HEADING_ANCHOR, FIGURE, SUMMARY_FORMAT, EQUATION, THRESHOLD, KNOWN_CORRECTION | v1.3.0 PHASE 2.5 §3.1 steps 1–5 and §4 (categories, severities, what is not a finding) |
+| Lock audit | DEFINITION_CONFLICT, CROSS_REF, TERM_DRIFT, LIST_COUNT, GLOSSARY_GAP, ACRONYM, HEADING_ANCHOR, FIGURE, SUMMARY_FORMAT, EQUATION, THRESHOLD, KNOWN_CORRECTION | v1.3.0 PHASE 2.5 §3.1 steps 1–4 (step 5, the Pass 3 evaluation set, is optional RAG work) and §4 (categories, severities, what is not a finding) |
 | Science (Pass 4) | Science-type claims rated Low / Medium / High; every cited source exists and says what the sentence says → category SCIENCE | v1.3.0 PHASE 2.5 §3.1 step 6 (PHASE 0.9 Pass 4); writes `_BookGovernance/References/ScienceClaims/<ChapterName>_ScienceClaims.md` |
 | Editorial | Clarity, flow, structure, repetition, the chapter's promise kept. Voice and style are **not** findings | read-through; replaces PHASE 1's Editorial Suggestions file |
 | Hedges | Outcome promises and absolutes in empirical claims are softened; framework definitions keep their claim and are not hedged twice | read-through |
@@ -39,6 +39,8 @@ Run on the manuscript and, the same way, on the workbook exercise.
 | Figures | Every figure referenced and captioned; figure suggestions offered | read-through |
 | Typos and grammar | Spelling, agreement, doubled words, dangling clauses | read-through |
 | Workbook selection | Extra exercise candidates, each flagged if it belongs to a later chapter | listed as rows with Decision `Include` / `Skip` |
+
+Scripts named in this table that you don't have: Claude does the check by reading, and the report says "checked by reading, no script" (`PIPELINE_OVERVIEW.md` §4).
 
 **Confirm before reporting.** Open the other chapter for every cross-chapter finding. A finding that rests on a chapter that isn't locked yet is marked `needs_author_review` and names that chapter.
 

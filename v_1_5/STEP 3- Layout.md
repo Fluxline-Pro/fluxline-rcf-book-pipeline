@@ -65,9 +65,14 @@ Keep one current export per section. Re-saving over the old file is fine; an old
 
 The three existing tools it calls are set in `format_check.config.json` (`tools.printCheck`, `tools.congruencyCheck`, `tools.printBoldCheck`). The example file ships with all three empty: fill a path in (for example `<LOCAL_TOOLS_ROOT>/print_check.py`) **only if you have that tool**. A tool left empty is reported as `not installed` (INFO, never a HOLD) and that part is skipped, so the format check's own PDF checks still run for a book without them. A tool that is set but fails HOLDs.
 
-**With print off** there is no print PDF, so the format check doesn't run. The eBook review against the manuscript (§2) stands in for it. Where `congruency_check.py` isn't installed, Claude compares the eBook PDF text against the manuscript by reading, before Step 4.
+**The reading comparison.** With print off there is no print PDF, so the format check doesn't run. Where `congruency_check.py` isn't installed, the format check can't compare the text. In either case Claude does a **reading comparison** before Step 4 and writes it to `_BookGovernance/FormatCheck/<ChapterName>_ReadingComparison.md`:
+- every wording difference between the eBook PDF and the manuscript, sorted the same way as the format check: `layout edit` (wording the author changed in the layout), `claim` (a number, citation or added or strengthened claim: HOLD) or `eBook wrong` (HOLD);
+- the reference count in the eBook against the manuscript (HOLD on a mismatch);
+- each PDF's SHA-256.
 
-One local tool, `tools/format_check.py`, gives one `PASS` / `HOLD` report per section. It runs when a PDF export lands (the local watcher calls it; see `MIGRATION_FROM_v1_3_0.md` §4) or when <AUTHOR> asks. **Until the watcher calls `format_check.py`, run it by asking Claude: "run the format check on Ch<N>".**
+Wherever a later step asks for a format check PASS, a reading comparison with no open HOLD counts too, and its `layout edit` items are what Step 4 copies back.
+
+One local tool, `tools/format_check.py`, gives one `PASS` / `HOLD` report per section. It runs when a PDF export lands (with the optional local watcher; see `MIGRATION_FROM_v1_3_0.md` §4) or when <AUTHOR> says "I've exported" or asks.
 
 ```
 python -I -B format_check.py <Section>                       one section's print PDF, plus the wrapped tools
@@ -111,4 +116,4 @@ The Copilot design review and the Copilot print-PDF review are optional evidence
 
 ## 7. Exit
 
-The step is complete when the eBook, print and workbook PDFs are exported, the format check says PASS (or every open item is accepted), and the FigureRegistry has every figure marked final. `_Pipeline/STATUS.md` gets a line. Then <AUTHOR> says "final" (Step 4).
+The step is complete when the PDFs your `MY_PIPELINE.md` calls for (eBook always; print and workbook if on) are exported, the format check says PASS, or the reading comparison (§5) has no open HOLD (or every open item is accepted), and every figure in the FigureRegistry has its RGB and CMYK file names and `tool:` filled in. `_Pipeline/STATUS.md` gets a line. Then <AUTHOR> says "final" (Step 4).

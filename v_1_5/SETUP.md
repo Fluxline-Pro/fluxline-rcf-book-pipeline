@@ -38,7 +38,7 @@ You can also say **"proceed without it."** Claude then writes `audit: skipped` i
 
 ## 5. Your Word file is all you supply
 
-You give Claude each chapter as a Word file (`.docx`). The Word file is the canonical one. Claude makes the matching `.md` copy from it: with `docx_md_sync.py` if that script is installed, otherwise by reading the Word file and writing the text out itself. Making the copy never changes your Word file.
+You give Claude each chapter as a Word file (`.docx`). The Word file is the canonical one. Claude makes the matching `.md` copy from it: with `docx_md_sync.py` if you have it, otherwise by reading the Word file and writing the text out itself (`PIPELINE_OVERVIEW.md` §4). Making the copy never changes your Word file.
 
 ## When it's done
 

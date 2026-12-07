@@ -6,7 +6,7 @@ v1.5 is the v1.3.0 pipeline with everything that didn't earn its place removed. 
 
 - **Four steps per chapter:** Check → Lock → Layout → Final.
 - **One stage per volume:** Release.
-- **You run it in chat.** You tell Claude what you want next ("check Ch13", "build the eBook", "it's final"). There are no RERUN files and no trigger files to create. A few watchers still run on their own (below), and they only report.
+- **You run it in chat.** You tell Claude what you want next ("check Ch13", "build the eBook", "it's final"). There are no RERUN files and no trigger files to create. A few checks run when you export (below), and they only report.
 
 The step files hold the rules: `STEP 1- Check.md`, `STEP 2- Lock.md`, `STEP 3- Layout.md`, `STEP 4- Final.md`, `VOLUME- Release.md`. `PIPELINE_OVERVIEW.md` holds paths, records and the house rules, and wins if anything here disagrees.
 
@@ -21,13 +21,15 @@ The step files hold the rules: `STEP 1- Check.md`, `STEP 2- Lock.md`, `STEP 3- L
 5. **Hands-on work goes in `<AUTHOR>_TODO.md`** (InDesign fixes, re-exports, page checks, proofs), batched by chapter. One Command Center card points to it.
 6. **Old copies go to the chapter's archive** (`Chapters/<ChapterName>/ARCHIVE/<YYYYMMDD>/`), never deleted.
 
-## Watchers (automatic, report-only)
+## Checks that run when you export
 
 | When you… | It runs | You get |
 |---|---|---|
-| export an eBook, print or workbook PDF | the **format check** (Step 3). *Until the watcher calls `format_check.py`, run it by asking Claude: "run the format check on Ch<N>".* | `_BookGovernance/FormatCheck/<ChapterName>_FormatCheck.md` (one verdict, one findings table) |
-| export a narration MP3 | the **audio check** (ACX specs + script comparison) | a report beside the MP3 and an email |
+| export an eBook, print or workbook PDF | the **format check** (Step 3) | `_BookGovernance/FormatCheck/<ChapterName>_FormatCheck.md` (one verdict, one findings table) |
+| export a narration MP3 | the **audio check** (ACX specs + script comparison) | a report beside the MP3 (and an email, with the watcher) |
 | (nightly) | the RAG refresh, if you use it (`OPTIONAL- Packet, RAG, Automation, Copilot.md`) | nothing unless it fails |
+
+With the optional watcher installed, these run by themselves and only report. Without it, say "I've exported" and Claude runs them.
 
 ---
 
@@ -35,7 +37,7 @@ The step files hold the rules: `STEP 1- Check.md`, `STEP 2- Lock.md`, `STEP 3- L
 
 ### Step 1 — Check (say: "check Ch<N>")
 
-🧑 *(Until the v1.3.0 runner is paused or changed, see `MIGRATION_FROM_v1_3_0.md` §4 step 0 before dropping anything.)* Drop the chapter's Word file (`Ch<N>_<Title>.docx`) and its workbook exercise (`..._Exercise<L.N>_Workbook.docx`) in `<PASS7_SOURCE>`, with the finished figures if you have them. Then tell Claude. You supply only the Word files: Claude makes the `.md` copies.
+🧑 Drop the chapter's Word file (`Ch<N>_<Title>.docx`) and its workbook exercise (`..._Exercise<L.N>_Workbook.docx`) in `<PASS7_SOURCE>`, with the finished figures if you have them. Then tell Claude. You supply only the Word files: Claude makes the `.md` copies.
 
 🤖 Claude runs **every content check in one pass** (editorial, references, Pass 4 science verification, the lock audit, house rules, the workbook exercise) and writes **one decisions list**. It also builds the Copilot research folder, `DeepResearch/`.
 
@@ -61,7 +63,7 @@ The step files hold the rules: `STEP 1- Check.md`, `STEP 2- Lock.md`, `STEP 3- L
 🧑 Make the figures (RGB + CMYK), review the eBook, and give your notes. Small wording edits go straight into the layout; Step 4 copies them back once.
 🤖 Claude builds the print IDMLs (chapter and exercise) from the reviewed eBook.
 🧑 Finish them in InDesign and export the eBook, print and workbook PDFs.
-🤖 Each export runs the **format check**: one report, one verdict.
+🤖 Each export gets the **format check** (by itself with the optional watcher, or when you say "I've exported"): one report, one verdict.
 
 ✅ The format check says **PASS** (or every open item is accepted by you).
 
@@ -107,4 +109,4 @@ Each build runs its checks, KDP's margin rules included. Then Claude fills in th
 | 4 | Say "final" |
 | Volume | Covers · sign the checklist · upload · proofs · record the audiobook |
 
-No `APPROVE_EDITORIAL.md`, `RERUN_P*.md`, `LAYOUT_VERIFIED.md`, `RUN_CONGRUENCY.md` or `MANUSCRIPT_REVISED.md` chains. The decisions list, the HumanSourceCheck signature and your word in chat are the only inputs.
+No `APPROVE_EDITORIAL.md`, `RERUN_P*.md`, `LAYOUT_VERIFIED.md` or `RUN_CONGRUENCY.md` chains, and `MANUSCRIPT_REVISED.md` survives only as a one-line reopen note. The decisions list, the HumanSourceCheck signature and your word in chat are the only inputs.
