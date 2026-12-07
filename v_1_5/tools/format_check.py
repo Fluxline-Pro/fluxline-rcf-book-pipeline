@@ -511,6 +511,13 @@ def tail(s: str, n: int = 300) -> str:
     return s[-n:]
 
 
+def tool_unset(cfg: dict, key: str, check: str, tool: str) -> dict | None:
+    """A tool left empty in the config is not installed: one INFO, never a HOLD. (A path that is set but wrong still HOLDs.)"""
+    if (cfg.get("tools") or {}).get(key):
+        return None
+    return finding(check, "INFO", None, f"{tool} not installed (set tools.{key} in the config to use it), so this part was skipped", key_for(check, "not-installed"))
+
+
 def tool_failed(tool: str, check: str, why: str) -> dict:
     """A wrapped tool that did not produce a result means part of the check did not run: HOLD, never a clean pass.
     The key is stable (check|failed) so the author can accept it."""
@@ -544,6 +551,8 @@ def short_line_diff(t: dict) -> bool:
 
 def wrap_print_check(cfg: dict, section: str) -> tuple[list[dict], dict, dict]:
     """-> (findings, info, json). info carries the print PDF and the eBook PDFs the tool compared."""
+    if (u := tool_unset(cfg, "printCheck", "print-check", "print_check.py")):
+        return [u], {}, {}
     script = cfg["tools"]["printCheck"]
     started = dt.datetime.now().timestamp()
     try:
@@ -620,6 +629,8 @@ CLASS_SEVERITY = {"claim": "HOLD", "layout": "INFO", "layout-wording": "WARN"}
 
 def wrap_congruency(cfg: dict, section: str, after_final_lock: bool) -> tuple[list[dict], list[str]]:
     """-> (findings, PDFs the tool compared)."""
+    if (u := tool_unset(cfg, "congruencyCheck", "congruency", "congruency_check.py")):
+        return [u], []
     script = cfg["tools"]["congruencyCheck"]
     started = dt.datetime.now().timestamp()
     try:
@@ -673,6 +684,8 @@ def find_bold_inputs(book: pathlib.Path, section: str) -> tuple[pathlib.Path | N
 
 
 def wrap_bold(cfg: dict, section: str) -> list[dict]:
+    if (u := tool_unset(cfg, "printBoldCheck", "bold-terms", "print_bold_check.py")):
+        return [u]
     idml, md, terms = find_bold_inputs(pathlib.Path(cfg["bookRoot"]), section)
     if not idml or not md:
         return [finding("bold-terms", "INFO", None, "bold check skipped (inputs not found: needs the chapter's print IDML and manuscript MD)", key_for("bold-skip", section))]

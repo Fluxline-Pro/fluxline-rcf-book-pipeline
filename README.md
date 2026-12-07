@@ -4,7 +4,7 @@
 
 It was built to publish *The Resonance Core Framework™* by Terence Waters ([Fluxline.pro](https://fluxline.pro)). It's shared for indie authors who want a reliable process without hiring a production team or learning to code.
 
-> **Current version: v1.5 (BETA).** It works, and it has already taken a full-length book volume to print. "BETA" means it's still being refined as new chapters run through it. Some helper scripts the steps use (the manuscript sync and the reference and audio checks) aren't published in this repository yet. Without them, Claude does those checks by reading the files, which is slower.
+> **Current version: v1.5 (BETA).** It works, and it has already taken a full-length book volume to print. "BETA" means it's still being refined as new chapters run through it. The format check and the volume release scripts are in `v_1_5/tools/`. Some other helper scripts the steps use (the manuscript sync, the text comparisons, and the reference and audio checks) aren't published in this repository yet. Without them, the format check still checks your PDFs, and Claude does the other checks by reading the files, which is slower.
 
 ## The one idea behind it: your manuscript is king
 

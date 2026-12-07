@@ -63,6 +63,8 @@ Keep one current export per section. Re-saving over the old file is fine; an old
 
 ## 5. The format check (one report)
 
+The three existing tools it calls are set in `format_check.config.json` (`tools.printCheck`, `tools.congruencyCheck`, `tools.printBoldCheck`). A tool left empty is reported as `not installed` (INFO) and that part is skipped, so the tool's own PDF checks still run for a book without them. A tool that is set but fails HOLDs.
+
 One local tool, `tools/format_check.py`, gives one `PASS` / `HOLD` report per section. It runs when a PDF export lands (the local watcher calls it; see `MIGRATION_FROM_v1_3_0.md` §4) or when <AUTHOR> asks. **Until the watcher calls `format_check.py`, run it by asking Claude: "run the format check on Ch<N>".**
 
 ```

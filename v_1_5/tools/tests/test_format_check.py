@@ -443,3 +443,11 @@ def test_accepted_findings_pass_through_the_report(tmp_path, vol, monkeypatch):
     assert keys
     assert fc.main(["B", "--config", str(cp), "--accept", ",".join(keys), "--reason", "tools down, checked by hand"]) == 0
     assert fc.main(argv) == 0
+
+
+def test_an_unset_tool_is_an_info_not_installed():
+    cfg = {"tools": {"printCheck": "", "congruencyCheck": None}}
+    for key, check, tool in (("printCheck", "print-check", "print_check.py"), ("congruencyCheck", "congruency", "congruency_check.py"), ("printBoldCheck", "bold-terms", "print_bold_check.py")):
+        f = fc.tool_unset(cfg, key, check, tool)
+        assert f and f["severity"] == "INFO" and "not installed" in f["detail"]
+    assert fc.tool_unset({"tools": {"printCheck": "x.py"}}, "printCheck", "print-check", "print_check.py") is None
