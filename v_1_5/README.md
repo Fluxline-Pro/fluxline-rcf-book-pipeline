@@ -7,6 +7,7 @@ v1.5 is a simplified pipeline: 4 steps per chapter and 1 stage per volume, run i
 | Read | For |
 |---|---|
 | `../START_HERE.md`, `../CUSTOMIZE.md` | the author setup chat and every setting explained (new authors start here) |
+| `SETUP.md` | what Claude does the first time: folders, placeholders, format check settings, the book audit |
 | `HOW_TO_RUN.md` | what to do, step by step |
 | `PIPELINE_OVERVIEW.md` | records, roles, folders, house rules (wins if anything disagrees) |
 | `STEP 1- Check.md` | every content check, one decisions list, the Copilot research review |
@@ -17,7 +18,7 @@ v1.5 is a simplified pipeline: 4 steps per chapter and 1 stage per volume, run i
 | `OPTIONAL- Packet, RAG, Automation, Copilot.md` | work that never gates anything |
 | `MIGRATION_FROM_v1_3_0.md` | the phase and file map, chapters in progress, deploy steps |
 | `PLACEHOLDERS.md` | the tokens and how to replace them |
-| `COPILOT_HANDOFFS/` | the Copilot prompts (only the research review is required) |
+| `COPILOT_HANDOFFS/` | the Copilot prompts (the research review is on by default and the rest are optional) |
 | `templates/` | `MY_PIPELINE_TEMPLATE.md` (the author's settings), the HumanSourceCheck template, the print style-map example |
 | `tools/` | `format_check.py` (the format check) and `volume/` (the volume release scripts) |
 

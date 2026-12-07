@@ -9,18 +9,18 @@ The reference for v1.5: steps, records, roles, folders and house rules. `HOW_TO_
 | Step | File | Who | Ends with |
 |---|---|---|---|
 | Book audit (once per book or edition) | v1.3.0 PHASE 0.9 Mode F (unchanged) | Claude + <AUTHOR> | `AUDIT_CLEAR.md` |
-| 1 Check | `STEP 1- Check.md` | Claude runs every content check in one pass; <AUTHOR> runs the Copilot research review | one decisions list |
+| 1 Check | `STEP 1- Check.md` | Claude runs every content check in one pass; <AUTHOR> runs the Copilot research review (on by default; off in `MY_PIPELINE.md`) | one decisions list |
 | 2 Lock | `STEP 2- Lock.md` | <AUTHOR> decides and edits; Claude applies, re-checks, builds the HumanSourceCheck; <AUTHOR> signs | `MANUSCRIPT_LOCKED.md` |
 | 3 Layout | `STEP 3- Layout.md` | Claude builds the eBook pages and print IDMLs; <AUTHOR> makes figures, finishes InDesign, exports | format check PASS |
 | 4 Final | `STEP 4- Final.md` | <AUTHOR> says "final"; Claude copies layout edits back and builds the Kindle files and narration script | `MANUSCRIPT_SYNCED.md` `finalLock: yes` |
 | Volume Release | `VOLUME- Release.md` | Claude assembles and checks every edition; <AUTHOR> makes covers, signs, uploads, records | signed volume checklist |
 | Optional | `OPTIONAL- Packet, RAG, Automation, Copilot.md` | on request | (no gate) |
 
-**Gates per chapter:** three. They are research (the Copilot review plus the HumanSourceCheck), the lock, and the format check. The final lock is a step, not a gate: it runs when the format check passes and <AUTHOR> says "final".
+**Gates per chapter:** three. They are research (the Copilot review plus the HumanSourceCheck; on by default, and recorded as `off (author setting)` when switched off in `MY_PIPELINE.md`), the lock, and the format check. The final lock is a step, not a gate: it runs when the format check passes and <AUTHOR> says "final".
 
 ### Author settings: `MY_PIPELINE.md`
 
-The author's choices live in `<BOOK_ROOT>/MY_PIPELINE.md`, made by the setup chat (`START_HERE.md` at the repository root; template `templates/MY_PIPELINE_TEMPLATE.md`; every choice explained in `CUSTOMIZE.md`). **Claude reads it at the start of every step.** Then:
+The author's choices live in `<BOOK_ROOT>/MY_PIPELINE.md`, made by the setup chat (`START_HERE.md` at the repository root; template `templates/MY_PIPELINE_TEMPLATE.md`; every choice explained in `CUSTOMIZE.md`). **Claude reads it at the start of every step.** Either layout works: the setup prompt's two-column table or the template's three-column one (with the options listed). The first time, Claude follows `SETUP.md`. Then:
 
 - A module that is switched off (research review, source check, workbook, a format, audiobook, AI images, automation) is skipped. Claude records it as `skipped (author setting)` in the chapter's `_Pipeline/STATUS.md` and the volume checklist, never as missing.
 - **AI-use level.** At `checks only`, Claude never edits the manuscript and never builds layouts; every decisions-list row is the author's to make, and Claude still runs the checks and the format check. At `by hand`, the step files are the author's checklist, and Claude acts only when asked.

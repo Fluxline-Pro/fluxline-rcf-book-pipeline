@@ -7,13 +7,13 @@ Replaces v1.3.0 PHASE 1 (content production), PHASE 2 (governance) and the audit
 ## 1. Entry
 
 - Claude reads `<BOOK_ROOT>/MY_PIPELINE.md` (the author's settings; `PIPELINE_OVERVIEW.md` §1). Switched-off modules are skipped and recorded as `skipped (author setting)`: no workbook rows when the workbook is off, and no research folder when the research review is off. At `checks only` or `by hand`, Claude reports and never edits.
-- `<PASS7_SOURCE>` holds `Ch<N>_<PascalCaseTitle>.docx` and `.md` (same name; the DOCX is canonical, the MD is its replica) and the exercise `Ch<N>_<PascalCaseTitle>_Exercise<L.N>_Workbook.docx` (+ `.md` if present). A chapter with no exercise in the book's workbook profile records `workbook: none` in its decisions-list header.
+- `<PASS7_SOURCE>` holds `Ch<N>_<PascalCaseTitle>.docx` and the exercise `Ch<N>_<PascalCaseTitle>_Exercise<L.N>_Workbook.docx`. <AUTHOR> supplies only the Word files. The DOCX is canonical. Claude makes each `.md` replica from its DOCX (same name), with `docx_md_sync.py` if installed or otherwise by reading the DOCX (`SETUP.md` part 5). Making the MD never changes the DOCX. A chapter with no exercise in the book's workbook profile records `workbook: none` in its decisions-list header.
 - The book-wide audit has run: `_BookGovernance/Audit/Trigger/AUDIT_CLEAR.md` (v1.3.0 PHASE 0.9 Mode F, unchanged; once per book or edition).
 - The previous chapter's lock is in place, or <AUTHOR> says to proceed without it.
 
 ## 2. Set up the chapter (records later steps read)
 
-1. Copy the manuscript and exercise into `<CH_ROOT>/Manuscript/` and `<CH_ROOT>/Workbook/`.
+1. Copy the manuscript and exercise DOCX into `<CH_ROOT>/Manuscript/` and `<CH_ROOT>/Workbook/`, with the MD replica Claude made beside each (§1).
 2. Write `Governance/<ChapterName>_VersionMetadata.json` (`chapterVersion` 1.0.0, `revisionDate`).
 3. Write `Governance/<ChapterName>_FigureRegistry.json` from the figures the text references (number, caption, RGB and CMYK file names, `tool:` blank).
 4. Build the chapter glossary, `Governance/<ChapterName>_GlossaryNormalized.json`, following the defining-chapter rule (`PIPELINE_OVERVIEW.md` §6) and `_BookGovernance/Glossary/Glossary_Canonical.json`.

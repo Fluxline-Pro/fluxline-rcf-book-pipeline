@@ -51,8 +51,7 @@ Ask these, in order. Skip any that don't apply because of an earlier answer.
 11. Audiobook: none, my own voice, a hired narrator, or an AI voice.
     Explain that audiobook stores have their own rules about AI voices, and
     I must check them before recording. (Default: none for now.)
-12. Images: none, my own, or AI-made (noted in the book). (Default: none or
-    my own.)
+12. Images: none, my own, or AI-made (noted in the book). (Default: none.)
 13. A short note in the book about how AI helped. (Default: yes.)
 14. Automation: programs that run in the background on my computer and check
     files as I save them. Explain that most authors don't need it.
@@ -108,8 +107,8 @@ Copy the five rules exactly. They aren't options. Leave the house rules
 table empty.
 
 Show me the finished file in one code block so I can save it. If you can
-save files yourself, ask me first where my book folder is, then save it
-there as MY_PIPELINE.md.
+save files yourself, save it as MY_PIPELINE.md in the book folder I gave you
+in question 2 (don't ask me for it again).
 
 Finish with three short lines: what I chose, what gets skipped because of
 my choices, and my next step: "Open Claude Code in your book folder and say:

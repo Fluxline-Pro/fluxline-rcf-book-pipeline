@@ -4,7 +4,9 @@ Replaces v1.3.0 PHASE 4 Step 0V (`LAYOUT_VERIFIED.md`), Part 0 (manuscript sync 
 
 ## 1. Entry (Claude checks, then says what's open)
 
-- Claude reads `MY_PIPELINE.md`. Kindle off and audiobook `none`: skip §4–§5. Kindle off but an audiobook wanted: §4 still makes the Kindle-ready text (no Kindle file is shipped), because §5 builds the narration script from it. Audiobook `none`: skip §5.
+- Claude reads `MY_PIPELINE.md`. **AI-use level:** at `checks only`, Claude lists the edits for <AUTHOR>, makes no DOCX change, writes no Kindle files or narration script, builds no editions, and runs only the checks. At `by hand`, Claude acts only when asked.
+- Run §4 whenever Kindle, EPUB or an audiobook is wanted: the retail EPUB is built from the Kindle EPUB (Volume stage), and the narration script from the Kindle-ready text. With Kindle off, §4 still makes them, but no Kindle file is shipped. Kindle, EPUB and audiobook all off (`none`): skip §4–§5. Audiobook `none`: skip §5.
+- **AI note.** With `AI note in the book: yes`, the copyright or front matter section carries a short AI-use note. When this step runs on that section, Claude drafts the note for <AUTHOR> to approve and adds it only once approved. If it isn't there by release, the Volume stage drafts it (`VOLUME- Release.md` §1).
 - The hash of record is current (Step 2 §5): `MANUSCRIPT_LOCKED.md` before the final lock, or `MANUSCRIPT_SYNCED.md` on a re-run.
 - The format check (Step 3 §5) says PASS, or every open HOLD item is accepted. `layout edit` items don't count; they are what this step copies back.
 - The format check ran on the current exports. Its report records each PDF's SHA-256, and those hashes match the files now in place. File dates don't decide this (#48).

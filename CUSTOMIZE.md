@@ -35,12 +35,12 @@ Whatever you choose, these five rules hold. They are what keeps the book yours.
 | **Print book** | Step 3 skips the print layout and the print checks. The release has no print editions or print covers |
 | **Print layout tool: not InDesign** | Claude can't build the layout files. You lay out the book in your own tool (Affinity Publisher, Vellum, Atticus, Word and so on), export a PDF, and Claude runs the format check on it: margins, page numbers, references, and whether the text still matches your manuscript |
 | **eBook PDF for your own website** | No eBook PDF to sell yourself. Claude still builds the eBook pages, because every other format is checked against them |
-| **Kindle** | Step 4 skips the Kindle file. If you want an audiobook, Claude still makes the Kindle-ready text the narration script is built from |
+| **Kindle** | Step 4 skips the Kindle file. If you want an audiobook, Claude still makes the Kindle-ready text the narration script is built from. If you want the EPUB for other stores, Claude still builds a Kindle EPUB at release as a stepping stone, because the EPUB is made from it; it just isn't shipped |
 | **EPUB for other stores** | The release skips the EPUB, the eBook file stores such as Apple Books and Kobo use |
 | **Workbook** | Steps 1–3 skip the workbook exercise that otherwise travels with each chapter |
 | **Audiobook** | Step 4 skips the narration script, and the release skips the audio checks and the audiobook companion PDF. Planning an **AI voice**? Audiobook stores have their own rules about AI narration, so check them before you record |
 | **Images** | *None* or *my own*: Claude only checks that each figure is placed and labelled. *AI-made*: Claude also writes the prompts for the image tool at Step 3, and the book's AI note mentions them |
-| **AI note in the book** | Off means no note. Many stores and readers expect one, so we recommend keeping it |
+| **AI note in the book** | Off means no note. On, Claude drafts a short AI-use note for your copyright or front matter page, and you approve the wording before it goes in. Many stores and readers expect one, so we recommend keeping it |
 | **Automation** | No background programs. Claude runs the checks when you ask. This is the right choice for most authors |
 
 ### Volumes
@@ -55,6 +55,7 @@ Over time you'll make style decisions, such as "numbered footnotes, not in-text 
 
 You don't need to read these to use the pipeline, since Claude does. They're here if you're curious, or want to change how a step works.
 
+- [`v_1_5/SETUP.md`](./v_1_5/SETUP.md): what Claude does when you say "Read MY_PIPELINE.md and set up my book"
 - [`v_1_5/HOW_TO_RUN.md`](./v_1_5/HOW_TO_RUN.md): the steps, in order
 - [`v_1_5/PIPELINE_OVERVIEW.md`](./v_1_5/PIPELINE_OVERVIEW.md): folders, records and roles
 - `v_1_5/STEP 1- Check.md` to `STEP 4- Final.md`, and `VOLUME- Release.md`: the full rules for each step

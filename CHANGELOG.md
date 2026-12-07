@@ -11,6 +11,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 - **`START_HERE.md`**: one prompt to paste into any Claude chat. Claude asks the author's choices one at a time and writes `MY_PIPELINE.md`.
 - **`CUSTOMIZE.md`**: every choice and what it changes (AI-use level: assisted, checks only or by hand; research review and source check, on by default; print, eBook, Kindle and EPUB; workbook; audiobook; AI images; disclosure; automation, off by default).
 - **`v_1_5/templates/MY_PIPELINE_TEMPLATE.md`**, and `PIPELINE_OVERVIEW.md` says Claude reads it at every step and skips what is switched off. The manuscript rules are not settings.
+- **`format_check.py`:** a wrapped tool left unset in the config is now "not installed" (INFO, never a HOLD), so an author without `print_check.py`, `congruency_check.py` or `print_bold_check.py` can still run the format check. The example config ships with all three empty. A test runs the whole command with every tool unset and expects exit 0, three INFO findings and no HOLD.
+- **Steps 1–4 and the volume stage** read `MY_PIPELINE.md`: switched-off modules are skipped and recorded as `skipped (author setting)`. Each of Step 2, Step 4 and the volume stage now says what `checks only` and `by hand` mean there. The research review is "on by default; off in `MY_PIPELINE.md`", and the research gate records `off (author setting)` when switched off.
+- **`v_1_5/SETUP.md`** (new): what Claude does when told "Read MY_PIPELINE.md and set up my book": the folders, the placeholders, the format check config, the one-time book audit (or "proceed without it", recorded as `audit: skipped`), and making the `.md` from the author's Word file. The author supplies only the DOCX.
+- **Kindle off, EPUB on:** the retail EPUB is built from the Kindle EPUB, so Step 4 runs the Kindle build and the volume stage runs `kindle_build.py` as an intermediate; the Kindle EPUB just isn't shipped.
+- **Print off:** the format check doesn't run (no print PDF); the eBook review against the manuscript stands in for it.
+- **AI note:** with `AI note in the book: yes`, Claude drafts a short AI-use note for the copyright or front matter for the author to approve.
 ## [Unreleased] — Generic volume release scripts driven by `volume_config.json` (#84)
 
 - **Folder:** `v_1_5/tools/volume/` (new): `release_sync.py`, `print_interior_build.py`, `ebook_build.py`, `retail_epub_build.py`, `sample_build.py`, `companion_build.py`, `kindle_build.py`, with the shared `volcfg.py` loader and `idml_text.py`.
