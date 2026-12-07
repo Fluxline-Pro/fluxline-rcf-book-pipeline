@@ -5,6 +5,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 
 ---
 
+## [Unreleased] — Author-friendly README, setup prompt and customization how-to (#87)
+
+- **README** rewritten in plain language for indie authors: the manuscript is king, four steps and one release stage, what you need, how to start. The old README, with its full version history, is in `archived-versions/README_through_v1_5_BETA.md`.
+- **`START_HERE.md`**: one prompt to paste into any Claude chat. Claude asks the author's choices one at a time and writes `MY_PIPELINE.md`.
+- **`CUSTOMIZE.md`**: every choice and what it changes (AI-use level: assisted, checks only or by hand; research review and source check, on by default; print, eBook, Kindle and EPUB; workbook; audiobook; AI images; disclosure; automation, off by default).
+- **`v_1_5/templates/MY_PIPELINE_TEMPLATE.md`**, and `PIPELINE_OVERVIEW.md` says Claude reads it at every step and skips what is switched off. The manuscript rules are not settings.
+
 ## [Unreleased] — v1.5 (BETA): four chapter steps and one volume stage, run in chat (#81)
 
 **BETA** until the first chapter of the next volume has run through it end to end and the `format_check.py` tool exists.

@@ -18,6 +18,16 @@ The reference for v1.5: steps, records, roles, folders and house rules. `HOW_TO_
 
 **Gates per chapter:** three. They are research (the Copilot review plus the HumanSourceCheck), the lock, and the format check. The final lock is a step, not a gate: it runs when the format check passes and <AUTHOR> says "final".
 
+### Author settings: `MY_PIPELINE.md`
+
+The author's choices live in `<BOOK_ROOT>/MY_PIPELINE.md`, made by the setup chat (`START_HERE.md` at the repository root; template `templates/MY_PIPELINE_TEMPLATE.md`; every choice explained in `CUSTOMIZE.md`). **Claude reads it at the start of every step.** Then:
+
+- A module that is switched off (research review, source check, workbook, a format, audiobook, AI images, automation) is skipped. Claude records it as `skipped (author setting)` in the chapter's `_Pipeline/STATUS.md` and the volume checklist, never as missing.
+- **AI-use level.** At `checks only`, Claude never edits the manuscript and never builds layouts; every decisions-list row is the author's to make, and Claude still runs the checks and the format check. At `by hand`, the step files are the author's checklist, and Claude acts only when asked.
+- The research review and the source check are on unless the file says otherwise. The source check can be off only when the research review is off. The lock records both settings.
+- The five "Rules that never change" in the template are not settings. If the file contradicts one of them, the rule wins, and Claude says so.
+- Changing a setting applies from the next step. Locked chapters keep the settings they were locked with, unless <AUTHOR> names them.
+
 ## 2. Records and control files
 
 **Kept** (written by Claude unless noted):
