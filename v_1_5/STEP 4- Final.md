@@ -33,13 +33,33 @@ Build the chapter's Kindle files from the final text. This is v1.3.0 PHASE 4 Par
 - **linked footnotes**: each citation links to its reference and back, and each lettered note to its note and back, with chapter-prefixed ids;
 - `Kindle/Trigger/KINDLE_BUILT.md` with the Kindle DOCX hash.
 
+**What v1.5 changes in the cited procedure:**
+- **Part A §0 (the dependency check) is replaced by §1 of this step.** It no longer requires `DESIGN_READY.md`, congruency pass 1, `LAYOUT_VERIFIED.md`, the 0P report or LearningMetadata.
+- **Inputs (Part A §1):**
+
+| Input | v1.5 source |
+|---|---|
+| Text | the manuscript at its hash of record |
+| Structure (headings, anchors, TOC entries) | the chapter's eBook page, `<EBOOK_DSM_ROOT>/Chapter<N>_eBook.dc.html` |
+| Figures | `Figures/RGB/`, numbered and captioned from the FigureRegistry, not `DesignPacket/figures_export/` |
+| Pull quotes | the callouts placed in the eBook page |
+| Practice section | the locked workbook exercise |
+| Glossary and version | `Governance/` (Step 1 §2) |
+
+- **Build profile:** `includeConceptCards` and `includeFurtherExploration` are **off** unless the optional packet was built from the final text. `includeInstructorNotes` stays off.
+
 The format check then adds the Kindle text to its comparison (the old congruency pass 2). It must match the manuscript.
 
 Kindle Previewer is checked once, on the assembled volume EPUB (Volume stage), not per chapter.
 
 ## 5. Narration script
 
-Build the narration script from the Kindle output, as in v1.3.0 PHASE 6.9 step 1. The rules are unchanged:
+Build the narration script from the Kindle output, as in v1.3.0 PHASE 6.9 step 1. **What v1.5 changes in the cited procedure:**
+- PHASE 6.9 §0 (the entry check) is replaced by this step's §1 and §4. There is no PHASE 6.5 report, and none is needed.
+- There is no PHASE 1 narration prep. Claude writes the pronunciation guide, segment markers and pacing notes in this step, from the final text.
+- The rest of 6.9 (recording, audiobook QA, its congruency pass, `AUDIOBOOK_READY.md`, book mode) is replaced by the volume stage's audio check (`VOLUME- Release.md` §6).
+
+The narration rules are unchanged:
 - **narration follows the Kindle text**, so audio = Kindle = manuscript (Whispersync);
 - print-only boxes and quotes are never read;
 - short spoken figure descriptions stay;

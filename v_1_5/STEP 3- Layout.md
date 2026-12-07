@@ -33,6 +33,11 @@ When the eBook notes are in (or there are none), Claude builds the print IDMLs f
 - the chapter, built on the last finished chapter IDML: `InDesign/<NNN>_Chapter<N>_<Title>.idml`. The print bold check (`print_bold_check.py`) must show 0 missing terms before <AUTHOR> gets it;
 - the exercise, cloned from the previous exercise IDML: `Workbook/<NN>-<n>_Exercise_<L>_<N>_<Name>.idml`.
 
+**What v1.5 changes in 3.5B §1 (the entry gate):**
+- `WORKBOOK_MANUSCRIPT_READY.md` is replaced by the workbook hashes in the lock.
+- "Request it with `RERUN_P3.5B.md` / `idml`" is replaced by <AUTHOR> saying "build print" once the eBook is reviewed.
+- Everything else in §1 stands: the lock is current, the figures are finished, the print sources exist, and the eBook has been reviewed first.
+
 The design rules are v1.3.0 PHASE 3.5B §2, unchanged: one column, black and white with gold, the template's print callouts, CMYK TIFFs for print only, no widows or orphans, and every chapter starting on a right-hand page.
 
 <AUTHOR> opens each IDML in InDesign, re-applies fonts where needed, finishes the layout and passes it off. **<AUTHOR> is the final print authority.**

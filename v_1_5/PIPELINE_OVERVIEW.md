@@ -115,7 +115,7 @@ A house rule about the **manuscript** applies from its date to chapters **not ye
 | 2026-12-02 | Workbook colour number circles on Reflective Questions only; step questions plain | exercises laid out from the date |
 | 2026-12-02 | eBook only: framework terms styled once, at their defining sentence; print keeps the manuscript's term bold | eBook builds from the date |
 | 2026-12-03 | A volume-closing chapter states the framework's and the author's claims with ownership, not hedges; evidence still governs empirical and outcome claims, and no guarantee is made through attribution | volume-closing chapters |
-| 2026-12-04 | Every format ships per volume (print, eBook, Kindle, audiobook); the volume glossary and appendices go in the audiobook companion PDF, not narrated | every volume |
+| 2026-12-04 | When a book releases in volumes, each volume ships in every format it has; the volume glossary and appendices go in the audiobook companion PDF, not narrated | every volume |
 | 2026-12-05 | The framework's name carries ™, not ®, in print and digital until registration covers both | every build from the date |
 | 2026-12-06 | Print running heads, chapter eyebrows and folios use the template's running-head swatch (dark enough to read in the B&W edition) | every print export from the date |
 | 2026-12-06 | Reference numbers and anything else near the binding stay ≥ the KDP gutter + 0.05 in (Step 3 §5) | every print export from the date |

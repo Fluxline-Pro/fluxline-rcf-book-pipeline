@@ -69,9 +69,13 @@ Protected chapters stay protected. Report-only checks still cover them.
 
 ## 4. Deploy steps (each needs <AUTHOR>'s approval)
 
+0. **Before the first v1.5 chapter is dropped:** the live v1.3.0 runner watches `<PASS7_SOURCE>` and would start its PHASE 1 on any new chapter. Do one of these:
+   - pause the Chapter Pipeline workflow in n8n (the watchers keep running);
+   - or give the manuscript to Claude in chat, and Claude copies it straight into the chapter folder. Add that folder to `protectedChapterFolders` before anything else touches it.
+
 1. **Live instructions.** After this PR is merged, copy `v_1_5/` into `<BOOK_ROOT>/_ClaudeInstructions/`. The v1.3.0 files there move to `_ClaudeInstructions/_Superseded/v1_3_0/`.
 2. **Runner.** Until the n8n workflows are changed, add every v1.5 chapter folder to the runner's `protectedChapterFolders`, so the v1.3.0 phase triggers never fire on it.
 3. **n8n.** Retire the Chapter Pipeline phase triggers. Keep the watchers: print QA becomes the format check, plus audiobook QA, the nightly RAG refresh and error alerts. Re-import only with approval.
-4. **Format check tool** (follow-up issue): one local tool, `format_check.py`, that runs `print_check.py`, `congruency_check.py` (text passes only), `print_bold_check.py` and the new checks (KDP margins by page count, reference numbering 1..N, duplicate running heads and folios, folio continuity, running-head colour), and writes the one report. Until it exists, Claude runs the parts in chat and writes the report by hand. The existing tools stay as they are.
-5. **Volume scripts** (follow-up issue): make the first volume's `_build` scripts read a small volume config (sections, ISBNs, page-count constants) instead of having them written in.
-6. **GitHub backup** (separate item): exclude `ARCHIVE/` folders and runner logs from the nightly book sync (`_ToolChain/github-sync/config.json`).
+4. **Format check tool** (#83): one local tool, `format_check.py`, that runs `print_check.py`, `congruency_check.py` (text passes only), `print_bold_check.py` and the new checks (KDP margins by page count, reference numbering 1..N, duplicate running heads and folios, folio continuity, running-head colour), and writes the one report. Until it exists, Claude runs the parts in chat and writes the report by hand. The existing tools stay as they are.
+5. **Volume scripts** (#84): make the first volume's `_build` scripts read a small volume config (sections, ISBNs, page-count constants) instead of having them written in.
+6. **GitHub backup** (#85): exclude `ARCHIVE/` folders and runner logs from the nightly book sync (`_ToolChain/github-sync/config.json`).

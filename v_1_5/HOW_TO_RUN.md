@@ -35,7 +35,7 @@ Until the combined `format_check.py` tool exists (`MIGRATION_FROM_v1_3_0.md` §4
 
 ### Step 1 — Check (say: "check Ch<N>")
 
-🧑 Drop the chapter's manuscript (`Ch<N>_<Title>.docx` + `.md`, same name) and its workbook exercise (`..._Exercise<L.N>_Workbook.docx`) in `<PASS7_SOURCE>`, with the finished figures if you have them. Then tell Claude.
+🧑 *(Until the v1.3.0 runner is paused or changed, see `MIGRATION_FROM_v1_3_0.md` §4 step 0 before dropping anything.)* Drop the chapter's manuscript (`Ch<N>_<Title>.docx` + `.md`, same name) and its workbook exercise (`..._Exercise<L.N>_Workbook.docx`) in `<PASS7_SOURCE>`, with the finished figures if you have them. Then tell Claude.
 
 🤖 Claude runs **every content check in one pass** (editorial, references, Pass 4 science verification, the lock audit, house rules, the workbook exercise) and writes **one decisions list**. It also builds the Copilot research folder, `DeepResearch/`.
 

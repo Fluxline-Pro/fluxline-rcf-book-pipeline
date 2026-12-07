@@ -46,7 +46,7 @@ Marketing images: the front and back panels at trim, high-res (300 dpi) and low-
 - **KDP colour:** over 600 pages, colour paperbacks must be **premium colour**. Hardcovers stop at 550 pages, so a longer hardcover goes through the full-distribution printer only.
 - **KDP paperbacks:** each KDP title holds one paperback. A second paperback edition (B&W next to colour) is a **separate KDP title** with its own ISBN, matching title and author; Amazon groups the editions. Leave Expanded Distribution off when the full-distribution printer serves bookstores.
 - **Full-distribution printer:** choose bleed and the same trim; upload the edition's interior and cover; enter the eBook ISBN for the retail EPUB.
-- Hold the live release until launch day, following the book's pre-order policy.
+- Set each edition's release date to match the book's launch plan.
 
 ## 5. The volume release checklist (the one sign-off)
 
@@ -60,7 +60,7 @@ Claude pre-fills `<RELEASE_ROOT>/QA/<Volume>_ReleaseChecklist.md`. Each item Cla
 - [ ] Kindle Previewer pass on the volume EPUB 👤
 - [ ] B&W interior reviewed for colour turning to grey 👤
 - [ ] Uploads done; proofs ordered; proofs approved 👤
-- [ ] Release date set to the launch policy 👤
+- [ ] Release dates set to match the launch plan 👤
 
 <AUTHOR> signs the last line (`Signed: <initials> <YYYY-MM-DD>`). A copy goes to `_FinalizedReleases/<Volume>_ReleaseChecklist.md`, and each section in the volume is recorded as **Published** (`_Pipeline/STATUS.md`, plus a `Published/` copy of its final files). Working drafts move to the archive.
 

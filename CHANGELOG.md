@@ -5,7 +5,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 
 ---
 
-## [Unreleased] — v1.5: four chapter steps and one volume stage, run in chat (#81)
+## [Unreleased] — v1.5 (BETA): four chapter steps and one volume stage, run in chat (#81)
+
+**BETA** until the first chapter of the next volume has run through it end to end and the `format_check.py` tool exists.
 
 **Folder:** `v_1_5/` (new; `v_1_3_0/` is unchanged). The author asked to simplify the pipeline as much as possible before the next volume. The evidence came from the first volume's 12 chapters:
 - no chapter reached a signed PHASE 7 checklist;

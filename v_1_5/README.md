@@ -1,4 +1,6 @@
-# Pipeline v1.5
+# Pipeline v1.5 (BETA)
+
+**BETA** until a first chapter has run through it end to end and `format_check.py` exists (`MIGRATION_FROM_v1_3_0.md` §4).
 
 v1.5 is a simplified pipeline: 4 steps per chapter and 1 stage per volume, run in chat (#81).
 
