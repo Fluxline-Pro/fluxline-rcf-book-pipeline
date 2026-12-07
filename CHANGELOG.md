@@ -38,6 +38,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 - **Docs:** `MIGRATION_FROM_v1_3_0.md` §4 step 4 is marked done and the README BETA line no longer waits for the tool. `STEP 3` §5 and `HOW_TO_RUN.md` keep a one-line interim note (until the watcher calls `format_check.py`, ask Claude to run it).
 
 ---
+## [Unreleased] — Book backup skips ARCHIVE folders and runner logs (#85)
+
+- The nightly GitHub sync config now excludes `ARCHIVE/`, `_archived/` and `_review_copies_archived/` folders and the runner log folders (about 5,700 files in a dry run against the repo's file list; archive manifests inside those folders stay local too). MIGRATION §4 step 6 records it as done.
 
 ## [Unreleased] — v1.5 (BETA): four chapter steps and one volume stage, run in chat (#81)
 
