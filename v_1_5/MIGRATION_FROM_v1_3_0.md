@@ -48,7 +48,7 @@ v1.3.0 stays intact in `v_1_3_0/`. A chapter that has already finished under it 
 | `LAYOUT_VERIFIED.md`, `LAYOUT_VERIFY_INCOMPLETE.md` | "final" in chat (Step 4 §1) |
 | `RUN_CONGRUENCY.md`, `CongruencyQA/` reports | the format check (`FormatCheck/`) |
 | `PrintQA/` reports | the format check |
-| `AUDIOBOOK_READY.md`, `AUDIOBOOK_INCOMPLETE.md` | the audio check report; the `AUDIO_DONE` list in the volume's `release_sync.py` |
+| `AUDIOBOOK_READY.md`, `AUDIOBOOK_INCOMPLETE.md` | the audio check report; the `release.audioDone` list in the volume's `volume_config.json` |
 | `AUDIT_FINAL_CLEAR.md` | the cross-chapter line on the volume checklist |
 | `RAG_*_READY.md`, `MARKETING_READY.md` | optional work only |
 | `<ChapterName>_PHASE7_ReleaseChecklist.md` | `<Volume>_ReleaseChecklist.md` |
