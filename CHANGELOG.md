@@ -5,12 +5,27 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 
 ---
 
-## [Unreleased] — v1.5 light improvement pass: bug fixes and three step cuts (#90)
+## [v1.5.0] — 2026-12-07 (BETA)
+
+**Folder:** `v_1_5/` (new) · **Tag:** `v1_5_0.BETA`, on `develop`. Released with the author's go-ahead. It stays BETA until a first chapter has run through it end to end.
+
+This release includes:
+- the simplified pipeline: four chapter steps and one volume stage, run in chat (#81, PR #82);
+- `format_check.py` (#83, PR #89);
+- config-driven volume release scripts (#84, PR #88);
+- the book-backup exclusions (#85, PR #86);
+- the author-friendly README, the `START_HERE` setup prompt, `CUSTOMIZE.md`, `SETUP.md` and settings-driven steps (#87, PR #91);
+- the light improvement pass (#90, PR #92);
+- two v1.3.0 fixes made since v1.4.3: Step 0V (#79) and the retired Step 0F (#77).
+
+v1.3.0 (`v_1_3_0/`) is unchanged for books already in progress on it. v1.5 is not yet installed in the live instructions; that waits on the author confirming his `MY_PIPELINE.md`.
+
+## [v1.5.0] — v1.5 light improvement pass: bug fixes and three step cuts (#90)
 
 - **Fixes:** the steps say the scripts they name (`references_check.py`, `docx_md_sync.py`, `congruency_check.py`, `ebook_paginate.py`, `ebook_print.py`, `acx_check.py`, `script_check.py`) aren't shipped, and that Claude checks by reading ("checked by reading, no script"); the book-audit gate now lets a new author run the audit or "proceed without it" (`audit: skipped`, canonical files start empty); HOW_TO_RUN's "Watchers" became "Checks that run when you export" (with or without the optional watcher), and Step 4 runs the format check itself if it hasn't run on the exact PDFs; the migration-only note left HOW_TO_RUN; `COPILOT_HANDOFFS/README.md` no longer builds on `copilotRequired` (the research review is on by default and can be switched off or waived; everything else is optional); MIGRATION says Copilot research is "on by default"; Step 3's exit asks for RGB and CMYK file names and `tool:` on every figure; the volume stage has a trimmed path for front matter, Parts and back matter.
 - **Clarity:** `Audiobook/TODO.md` is append-only; Step 4 cites Part A steps 1–9 and Part 0 §0.2–§0.6 and §0.8, and its exit list follows the author's settings; the duplicate `<LOCAL_AI>` placeholder is gone (`<LOCAL_TOOLS_ROOT>` covers it); the dangling "writing-check folder" section left the optional file.
 - **Three cuts:** the Step 4 references re-check (the copy-back refuses citation changes, and the format check compares the reference count); the Pass 3 evaluation set in Step 1 (optional RAG work: steps 1–4 only); the `MANUSCRIPT_REVISED.md` approval ceremony (one line per reopen or erratum: date, sections, reason; the chat request is the approval).
-## [Unreleased] — Author-friendly README, setup prompt and customization how-to (#87)
+## [v1.5.0] — Author-friendly README, setup prompt and customization how-to (#87)
 
 - **README** rewritten in plain language for indie authors: the manuscript is king, four steps and one release stage, what you need, how to start. The old README, with its full version history, is in `archived-versions/README_through_v1_5_BETA.md`.
 - **`START_HERE.md`**: one prompt to paste into any Claude chat. Claude asks the author's choices one at a time and writes `MY_PIPELINE.md`.
@@ -22,13 +37,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 - **Kindle off, EPUB on:** the retail EPUB is built from the Kindle EPUB, so Step 4 runs the Kindle build and the volume stage runs `kindle_build.py` as an intermediate; the Kindle EPUB just isn't shipped.
 - **Print off:** the format check doesn't run (no print PDF); the eBook review against the manuscript stands in for it.
 - **AI note:** with `AI note in the book: yes`, Claude drafts a short AI-use note for the copyright or front matter for the author to approve.
-## [Unreleased] — Generic volume release scripts driven by `volume_config.json` (#84)
+## [v1.5.0] — Generic volume release scripts driven by `volume_config.json` (#84)
 
 - **Folder:** `v_1_5/tools/volume/` (new): `release_sync.py`, `print_interior_build.py`, `ebook_build.py`, `retail_epub_build.py`, `sample_build.py`, `companion_build.py`, `kindle_build.py`, with the shared `volcfg.py` loader and `idml_text.py`.
 - Each script takes `--config <volume_config.json>` and an optional `--out <dir>`; the next volume only writes a new config (`volume_config.example.json` shows every key with placeholder values).
 - `volcfg.py` validates the config: required keys, duplicate section and edition names, and ISBN-13 format and check digit. Unit tests are in `v_1_5/tools/volume/tests/`.
 - `v_1_5/VOLUME- Release.md` §2 and §6 now point to the generic scripts and `release.audioDone`.
-## [Unreleased] — v1.5: `format_check.py`, the one format check (#83)
+## [v1.5.0] — v1.5: `format_check.py`, the one format check (#83)
 
 - **New tool:** `v_1_5/tools/format_check.py` (config example `format_check.config.example.json`, tests in `tools/tests/`). One PASS/HOLD report per section, `_BookGovernance/FormatCheck/<Section>_FormatCheck.md` (+ `.json`), with the SHA-256 of every input PDF. It calls `print_check.py`, `congruency_check.py` (pass 1) and `print_bold_check.py` as separate processes, and adds PDF checks (PyMuPDF): KDP margins, reference numbering 1..N, duplicate running heads and folios, folio continuity, and running-head colour. `--interior` runs those checks over a whole assembled interior; `--accept KEY --reason TEXT` records an accepted item in `<Section>_Accepted.json` (never automatic).
 - **Position-aware margins:** the binding edge comes from the section's place in the volume config (`volume_config.json`).
@@ -38,11 +53,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 - **Docs:** `MIGRATION_FROM_v1_3_0.md` §4 step 4 is marked done and the README BETA line no longer waits for the tool. `STEP 3` §5 and `HOW_TO_RUN.md` keep a one-line interim note (until the watcher calls `format_check.py`, ask Claude to run it).
 
 ---
-## [Unreleased] — Book backup skips ARCHIVE folders and runner logs (#85)
+## [v1.5.0] — Book backup skips ARCHIVE folders and runner logs (#85)
 
 - The nightly GitHub sync config now excludes `ARCHIVE/`, `_archived/` and `_review_copies_archived/` folders and the runner log folders (about 5,700 files in a dry run against the repo's file list; archive manifests inside those folders stay local too). MIGRATION §4 step 6 records it as done.
 
-## [Unreleased] — v1.5 (BETA): four chapter steps and one volume stage, run in chat (#81)
+## [v1.5.0] — v1.5 (BETA): four chapter steps and one volume stage, run in chat (#81)
 
 **BETA** until the first chapter of the next volume has run through it end to end.
 
@@ -69,7 +84,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 - **House rules** carried forward, with the rules adopted since v1.3.0 added (2026-12-02 to 2026-12-07).
 - **Not yet deployed:** the live instructions copy, the runner and n8n changes, the `format_check.py` tool, generic volume scripts, and the GitHub backup exclusions (MIGRATION §4; each needs the author's approval).
 
-## [Unreleased] — Step 0V: an author-decided sync no longer stales the layout sign-off (#79)
+## [v1.5.0] — Step 0V: an author-decided sync no longer stales the layout sign-off (#79)
 
 Edited in place in `v_1_3_0/`. Before this, when Part 0 confirmed `NO_DIFFERENCES` or applied rows the author had already accepted, it wrote a new `MANUSCRIPT_SYNCED.md` in the same run. That made `LAYOUT_VERIFIED.md` stale, so each chapter needed a second sign-off and run. It hit Ch10 and Ch11 on 2026-12-03.
 
@@ -77,7 +92,7 @@ Edited in place in `v_1_3_0/`. Before this, when Part 0 confirmed `NO_DIFFERENCE
 - **PHASE 4 Step 0V:** newer sync files don't stale the sign-off if every one written after it, superseded copies included, says `layoutNeutral: yes`. The sign-off must still be newer than every PDF. Files written before #79 have no such line; they count as `yes` only when their own `syncStatus` is `NO_DIFFERENCES` or their report shows only `Accept PDF` rows.
 - **Updated:** PHASE 7 checklist item, ROLLOUT_TEST_PLAN negative case. The live runner prompt (`run-pipeline.ps1`) needs the same rule at deploy.
 
-## [Unreleased] — PHASE 4 Step 0F retired (#77)
+## [v1.5.0] — PHASE 4 Step 0F retired (#77)
 
 Edited in place in `v_1_3_0/`. Author decision, 2026-12-03: the Copilot final eBook review no longer gates PHASE 4 for any chapter. The PHASE 3 / 3.5 design QA, the author's layout sign-off (Step 0V) and the congruency passes already cover the final eBook PDF, and every chapter that reached 0F (Ch7, Ch8, Ch9) closed it with a waiver.
 
