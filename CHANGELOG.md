@@ -5,9 +5,20 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 
 ---
 
+## [Unreleased] — v1.5: `format_check.py`, the one format check (#83)
+
+- **New tool:** `v_1_5/tools/format_check.py` (config example `format_check.config.example.json`, tests in `tools/tests/`). One PASS/HOLD report per section, `_BookGovernance/FormatCheck/<Section>_FormatCheck.md` (+ `.json`), with the SHA-256 of every input PDF. It calls `print_check.py`, `congruency_check.py` (pass 1) and `print_bold_check.py` as separate processes, and adds PDF checks (PyMuPDF): KDP margins, reference numbering 1..N, duplicate running heads and folios, folio continuity, and running-head colour. `--interior` runs those checks over a whole assembled interior; `--accept KEY --reason TEXT` records an accepted item in `<Section>_Accepted.json` (never automatic).
+- **Position-aware margins:** the binding edge comes from the section's place in the volume config (`volume_config.json`).
+- **Spec change (STEP 3 §5):** the hard "gutter + 0.05 in" rule became a band, because KDP accepted headings at 0.78 in and rejected 0.751 in against a 0.75 in minimum. Gutter below the minimum + 0.01 in is a HOLD; the next 0.05 in is a WARN. Print text drift is a WARN, and a difference that changes digits or a citation is a HOLD. The both-ways short-line pass stays (1–2 word print-only or eBook-only lines are listed one by one as WARN); congruency is pass 1 only; the exercise ↔ workbook comparison is out of scope.
+- **Fail closed:** a wrapped tool that crashes, times out, exits non-zero or leaves no result is a HOLD (key `<check>|failed`, acceptable). Only "Unknown section" is an INFO skip. Congruency file problems and missing or errored legs HOLD; a number-tagged difference is a claim; a change that adds or removes a negation or swaps a modal is a WARN. An uncaught error writes an ERROR report with verdict HOLD and exits 2.
+- **More checks:** the section starts on a right-hand page (WARN); the PDF reference count equals the manuscript's (HOLD); a listed section whose position can't be computed is a WARN.
+- **Docs:** `MIGRATION_FROM_v1_3_0.md` §4 step 4 is marked done and the README BETA line no longer waits for the tool. `STEP 3` §5 and `HOW_TO_RUN.md` keep a one-line interim note (until the watcher calls `format_check.py`, ask Claude to run it).
+
+---
+
 ## [Unreleased] — v1.5 (BETA): four chapter steps and one volume stage, run in chat (#81)
 
-**BETA** until the first chapter of the next volume has run through it end to end and the `format_check.py` tool exists.
+**BETA** until the first chapter of the next volume has run through it end to end.
 
 **Folder:** `v_1_5/` (new; `v_1_3_0/` is unchanged). The author asked to simplify the pipeline as much as possible before the next volume. The evidence came from the first volume's 12 chapters:
 - no chapter reached a signed PHASE 7 checklist;
