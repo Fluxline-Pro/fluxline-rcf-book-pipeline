@@ -1,0 +1,116 @@
+{
+ "_note": "Placeholder values only. Copy to <RELEASE_ROOT>/_build/volume_config.json and replace every value. Paths under paths.bookRoot are relative to it; editions[].covers and the retail cover are relative to the release root. The lists below are shortened; a real volume lists every section.",
+ "schema": 1,
+ "paths": {
+  "bookRoot": "<BOOK_ROOT>",
+  "releaseRoot": "<BOOK_ROOT>/_BookPublication/<VOLUME>_RELEASE"
+ },
+ "estimatedPages": 400,
+ "trim": {"widthIn": 7.0, "heightIn": 10.0, "bleedIn": 0.125},
+ "kdp": {"gutterIn": 0.75, "outsideIn": 0.25},
+ "book": {
+  "title": "<BOOK TITLE>",
+  "titlePlain": "<BOOK TITLE>",
+  "subtitle": "<SUBTITLE>",
+  "volumeLine": "<VOLUME LINE>",
+  "author": "<AUTHOR>",
+  "publisher": "<PUBLISHER>",
+  "noRegisteredMarkPattern": "<BOOK TITLE>\\s*®"
+ },
+ "print": {
+  "titleBundlePages": 5,
+  "interiorName": "<STEM>_Interior_{edition}.pdf",
+  "sections": [
+   {"file": "02_Acknowledgments.pdf", "source": "FrontMatter/Final/Acknowledgments/InDesign/002_Acknowledgments.pdf", "section": "Acknowledgments"},
+   {"file": "03_Table_of_Contents.pdf", "source": "FrontMatter/Final/Table_of_Contents/InDesign/003_Table_of_Contents.pdf", "section": "Table_of_Contents"},
+   {"file": "04_Chapter1.pdf", "source": "Chapters/Ch1_<Name>/Final/InDesign/010_Chapter1.pdf", "section": "Ch1_<Name>"}
+  ],
+  "folio": {"romanStartPage": 9, "romanOffset": 8, "arabicStartPage": 41, "arabicOffset": 40}
+ },
+ "editions": [
+  {"key": "Hardcover", "label": "Hardcover", "titlePage": "FrontMatter/Final/Title_Page/InDesign/001a_Title_Page_Hardcover.pdf",
+   "file": "01a_TitlePage_Copyright_Hardcover.pdf", "isbn": "000-0-0000000-1-7", "covers": ["Covers/Print/<Hardcover cover>.pdf"], "uploadWith": "<PRINTER>: <Hardcover cover>.pdf"},
+  {"key": "SoftcoverColor", "label": "Softcover, full color", "titlePage": "FrontMatter/Final/Title_Page/InDesign/001b_Title_Page_Softcover.pdf",
+   "file": "01b_TitlePage_Copyright_Softcover_Color.pdf", "isbn": "000-0-0000000-2-4", "covers": ["Covers/Print/<Softcover color cover>.pdf"], "uploadWith": "<PRINTER>: <Softcover color cover>.pdf"}
+ ],
+ "release": {
+  "keep": ["Covers", "Audiobook"],
+  "sets": {
+   "Covers": [{"name": "<Volume>_CoverDimensions.md", "source": "BookCover/<Volume>_CoverDimensions.md"}],
+   "Covers/Print": [{"name": "<Softcover color cover>.pdf", "source": "BookCover/Print/<Softcover color cover>.pdf"}],
+   "Audiobook": [{"name": "<STEM>_Audiobook_CompanionPDF.pdf", "source": "BackMatter/Audiobook/<STEM>_Audiobook_CompanionPDF.pdf"}],
+   "QA": [{"name": "<Volume>_PrintQA_Summary.md", "source": "_BookGovernance/PrintQA/<Volume>_PrintQA_Summary.md"}]
+  },
+  "audioDone": ["FrontMatter/Final/Title_Page/Audiobook/01_TitlePage_OpeningCredits.mp3"]
+ },
+ "ebook": {
+  "outputName": "<STEM>_eBook.pdf",
+  "tocJson": "FrontMatter/Final/Table_of_Contents/_build/toc_entries.json",
+  "metaTitle": "<BOOK TITLE>: <VOLUME LINE>",
+  "metaSubject": "<SUBTITLE>",
+  "metaKeywords": "<KEYWORDS>",
+  "metaCreator": "ebook_build.py",
+  "pieces": [
+   {"key": "front", "title": "Cover, Title Page, Copyright", "source": "FrontMatter/Final/Title_Page/eBook/<front>.pdf"},
+   {"key": "toc", "title": "Contents", "source": "FrontMatter/Final/Table_of_Contents/eBook/<toc>.pdf"},
+   {"key": "l1", "title": "Lesson 1: <Title>", "source": "Parts/01_Lesson1/eBook/<lesson>.pdf", "tocLabel": "LESSON1"},
+   {"key": "ch1", "title": "Chapter 1: {toc}", "source": "Chapters/Ch1_<Name>/Final/eBook/<chapter>.pdf"}
+  ],
+  "storefrontIsbnRemoval": {"piece": "front", "pageInPiece": 4},
+  "downloadCopy": {"suffix": "_Download", "longSidePx": 1700, "jpegQuality": 90}
+ },
+ "retailEpub": {
+  "outputName": "<STEM>_Retail.epub",
+  "isbn": "000-0-0000000-3-1",
+  "subtitle": "<VOLUME LINE>",
+  "cover": "Covers/<eBook front cover>.jpg",
+  "coverWidthPx": 1600,
+  "coverAlt": "Cover: <BOOK TITLE>, <VOLUME LINE>, by <AUTHOR>"
+ },
+ "sample": {
+  "outputName": "<STEM>_Sample.pdf",
+  "interiorEdition": "SoftcoverColor",
+  "cover": "Covers/Print/<Softcover color cover>.pdf",
+  "spineIn": 1.0,
+  "lastBodyFolio": 21,
+  "stopAfterText": "<last words of the stopping paragraph>",
+  "nextHeading": "<NEXT HEADING AFTER THE STOP>",
+  "aboutFolio": 380,
+  "metaSubject": "Sample: front matter and the opening of Chapter 1",
+  "bookmarks": [
+   {"title": "Cover", "page": 1},
+   {"title": "Chapter 1 (excerpt)", "page": 48},
+   {"title": "About the Author", "page": "about"},
+   {"title": "Back Cover", "page": "last"}
+  ]
+ },
+ "companion": {
+  "outputName": "<STEM>_Audiobook_CompanionPDF.pdf",
+  "output": "BackMatter/Audiobook",
+  "metaSubject": "Appendices, Glossary, About the Author",
+  "pieces": [
+   {"title": "Appendix A", "source": "BackMatter/Appendices/eBook/AppendixA_eBook.pdf"},
+   {"title": "About the Author", "source": "BackMatter/AboutTheAuthor/eBook/AboutTheAuthor_eBook.pdf"}
+  ]
+ },
+ "kindle": {
+  "stem": "<STEM>_Kindle",
+  "uuidSeed": "<any stable string unique to this volume>",
+  "package": "_BookPublication/<KINDLE_PACKAGE>/<front-matter package>.html",
+  "startSection": "intro",
+  "contentsAfter": "ack",
+  "glossaryTitle": "Glossary",
+  "registeredMarkPatterns": ["<BOOK TITLE>®"],
+  "sections": [
+   {"key": "title", "kind": "title", "epubType": "titlepage"},
+   {"key": "copyright", "kind": "front", "package": "sec-copyright", "epubType": "copyright-page"},
+   {"key": "ack", "kind": "front", "html": "FrontMatter/Final/Acknowledgments/Kindle/<ack>_Kindle.html", "epubType": "acknowledgments"},
+   {"key": "contents", "kind": "toc", "epubType": "toc"},
+   {"key": "intro", "kind": "front", "html": "FrontMatter/Final/Introduction/Kindle/<intro>_Kindle.html", "epubType": "introduction"},
+   {"key": "ch1", "kind": "chapter", "html": "Chapters/Ch1_<Name>/Final/Kindle/Ch1_<Name>_Kindle.html", "figdir": "Chapters/Ch1_<Name>/Final/Kindle/figures"},
+   {"key": "glossary", "kind": "glossary", "idml": "BackMatter/Glossary/<Volume>/InDesign/<glossary>.idml", "epubType": "glossary"},
+   {"key": "appa", "kind": "md", "prefix": "appa", "md": "BackMatter/Appendices/<Appendix A>.md", "idml": "BackMatter/Appendices/InDesign/<appendices>.idml", "epubType": "appendix"},
+   {"key": "about", "kind": "md", "prefix": "about", "md": "BackMatter/AboutTheAuthor/AboutTheAuthor.md", "photo": "_eBookDSM/figures/backmatter/<author photo>.jpg", "epubType": "colophon"}
+  ]
+ }
+}

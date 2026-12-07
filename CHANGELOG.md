@@ -11,6 +11,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 - **`START_HERE.md`**: one prompt to paste into any Claude chat. Claude asks the author's choices one at a time and writes `MY_PIPELINE.md`.
 - **`CUSTOMIZE.md`**: every choice and what it changes (AI-use level: assisted, checks only or by hand; research review and source check, on by default; print, eBook, Kindle and EPUB; workbook; audiobook; AI images; disclosure; automation, off by default).
 - **`v_1_5/templates/MY_PIPELINE_TEMPLATE.md`**, and `PIPELINE_OVERVIEW.md` says Claude reads it at every step and skips what is switched off. The manuscript rules are not settings.
+## [Unreleased] — Generic volume release scripts driven by `volume_config.json` (#84)
+
+- **Folder:** `v_1_5/tools/volume/` (new): `release_sync.py`, `print_interior_build.py`, `ebook_build.py`, `retail_epub_build.py`, `sample_build.py`, `companion_build.py`, `kindle_build.py`, with the shared `volcfg.py` loader and `idml_text.py`.
+- Each script takes `--config <volume_config.json>` and an optional `--out <dir>`; the next volume only writes a new config (`volume_config.example.json` shows every key with placeholder values).
+- `volcfg.py` validates the config: required keys, duplicate section and edition names, and ISBN-13 format and check digit. Unit tests are in `v_1_5/tools/volume/tests/`.
+- `v_1_5/VOLUME- Release.md` §2 and §6 now point to the generic scripts and `release.audioDone`.
+
+---
 
 ## [Unreleased] — v1.5 (BETA): four chapter steps and one volume stage, run in chat (#81)
 
