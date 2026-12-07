@@ -15,6 +15,17 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 - **Docs:** `MIGRATION_FROM_v1_3_0.md` §4 step 4 is marked done and the README BETA line no longer waits for the tool. `STEP 3` §5 and `HOW_TO_RUN.md` keep a one-line interim note (until the watcher calls `format_check.py`, ask Claude to run it).
 
 ---
+## [Unreleased] — Generic volume release scripts driven by `volume_config.json` (#84)
+
+- **Folder:** `v_1_5/tools/volume/` (new): `release_sync.py`, `print_interior_build.py`, `ebook_build.py`, `retail_epub_build.py`, `sample_build.py`, `companion_build.py`, `kindle_build.py`, with the shared `volcfg.py` loader and `idml_text.py`.
+- Each script takes `--config <volume_config.json>` and an optional `--out <dir>`; the next volume only writes a new config (`volume_config.example.json` shows every key with placeholder values).
+- `volcfg.py` validates the config: required keys, duplicate section and edition names, and ISBN-13 format and check digit. Unit tests are in `v_1_5/tools/volume/tests/`.
+- `v_1_5/VOLUME- Release.md` §2 and §6 now point to the generic scripts and `release.audioDone`.
+
+---
+## [Unreleased] — Book backup skips ARCHIVE folders and runner logs (#85)
+
+- The nightly GitHub sync config now excludes `ARCHIVE/`, `_archived/` and `_review_copies_archived/` folders and the runner log folders (about 5,700 files in a dry run against the repo's file list; archive manifests inside those folders stay local too). MIGRATION §4 step 6 records it as done.
 
 ## [Unreleased] — v1.5 (BETA): four chapter steps and one volume stage, run in chat (#81)
 

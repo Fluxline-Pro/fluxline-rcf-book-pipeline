@@ -48,7 +48,7 @@ v1.3.0 stays intact in `v_1_3_0/`. A chapter that has already finished under it 
 | `LAYOUT_VERIFIED.md`, `LAYOUT_VERIFY_INCOMPLETE.md` | "final" in chat (Step 4 §1) |
 | `RUN_CONGRUENCY.md`, `CongruencyQA/` reports | the format check (`FormatCheck/`) |
 | `PrintQA/` reports | the format check |
-| `AUDIOBOOK_READY.md`, `AUDIOBOOK_INCOMPLETE.md` | the audio check report; the `AUDIO_DONE` list in the volume's `release_sync.py` |
+| `AUDIOBOOK_READY.md`, `AUDIOBOOK_INCOMPLETE.md` | the audio check report; the `release.audioDone` list in the volume's `volume_config.json` |
 | `AUDIT_FINAL_CLEAR.md` | the cross-chapter line on the volume checklist |
 | `RAG_*_READY.md`, `MARKETING_READY.md` | optional work only |
 | `<ChapterName>_PHASE7_ReleaseChecklist.md` | `<Volume>_ReleaseChecklist.md` |
@@ -78,4 +78,4 @@ Protected chapters stay protected. Report-only checks still cover them.
 3. **n8n.** Retire the Chapter Pipeline phase triggers. Keep the watchers: print QA becomes the format check, plus audiobook QA, the nightly RAG refresh and error alerts. Re-import only with approval.
 4. ~~**Format check tool** (#83)~~ **Done:** `tools/format_check.py` runs `print_check.py`, `congruency_check.py` (pass 1), `print_bold_check.py` and the new checks (KDP margins by section position, reference numbering 1..N, duplicate running heads and folios, folio continuity, running-head colour), and writes the one report to `_BookGovernance/FormatCheck/`. The existing tools stay as they are. To deploy it, copy `tools/format_check.py` to `<BOOK_ROOT>/_BookAutomation/phase4_tools/` and write a `format_check.config.json` beside it (see `format_check.config.example.json`). Pointing the print-QA watcher at it is part of step 3.
 5. **Volume scripts** (#84): make the first volume's `_build` scripts read a small volume config (sections, ISBNs, page-count constants) instead of having them written in.
-6. **GitHub backup** (#85): exclude `ARCHIVE/` folders and runner logs from the nightly book sync (`_ToolChain/github-sync/config.json`).
+6. **GitHub backup** (#85, done): the nightly book sync skips `ARCHIVE/`, `_archived/` and `_review_copies_archived/` folders (any case) and the runner log folders. In `_ToolChain/github-sync/config.json` these are `excludeDirNames` entries plus the log paths in `excludeAlwaysRelative`. Archive manifests sit inside those folders, so they stay local too. The first run after the change removes the excluded files from the repo in its first sync PRs (one for the book, one for the workbook). The sync scripts have no deletion limit, so the PRs merge as usual. The files stay on the local drive.
