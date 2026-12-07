@@ -4,6 +4,7 @@ Replaces v1.3.0 PHASE 4 Step 0V (`LAYOUT_VERIFIED.md`), Part 0 (manuscript sync 
 
 ## 1. Entry (Claude checks, then says what's open)
 
+- Claude reads `MY_PIPELINE.md`. Kindle off and audiobook `none`: skip §4–§5. Kindle off but an audiobook wanted: §4 still makes the Kindle-ready text (no Kindle file is shipped), because §5 builds the narration script from it. Audiobook `none`: skip §5.
 - The hash of record is current (Step 2 §5): `MANUSCRIPT_LOCKED.md` before the final lock, or `MANUSCRIPT_SYNCED.md` on a re-run.
 - The format check (Step 3 §5) says PASS, or every open HOLD item is accepted. `layout edit` items don't count; they are what this step copies back.
 - The format check ran on the current exports. Its report records each PDF's SHA-256, and those hashes match the files now in place. File dates don't decide this (#48).

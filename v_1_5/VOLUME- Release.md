@@ -6,6 +6,7 @@ Replaces, for each volume, v1.3.0 PHASE 3 book mode, PHASE 3W W4–W5, PHASE 4 P
 
 ## 1. Entry
 
+- Claude reads `MY_PIPELINE.md` and builds only the editions it lists: print off drops the interiors, print covers and sample; eBook PDF off drops the storefront PDF and download copy; Kindle and EPUB off drop those builds; audiobook `none` drops the companion PDF and §6. The checklist (§5) records each as `skipped (author setting)`.
 - Every section in the volume is **Final** (Step 4): chapters, Parts and Lessons, front matter (title and copyright bundles, one per print edition; acknowledgments; contents; introduction; prologue) and back matter (interlude, appendices, the volume glossary, About the Author).
 - **Cross-chapter consistency check** (v1.3.0 PHASE 0.9 Mode D, reduced): conflicts *between* chapters only. A final-locked chapter is never reopened for one. It goes to the next-edition log, unless it's a major error (Step 4 §6).
 

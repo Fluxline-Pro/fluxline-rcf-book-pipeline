@@ -10,6 +10,8 @@ v1.5 is the v1.3.0 pipeline with everything that didn't earn its place removed. 
 
 The step files hold the rules: `STEP 1- Check.md`, `STEP 2- Lock.md`, `STEP 3- Layout.md`, `STEP 4- Final.md`, `VOLUME- Release.md`. `PIPELINE_OVERVIEW.md` holds paths, records and the house rules, and wins if anything here disagrees.
 
+**Your settings.** `MY_PIPELINE.md` in your book folder holds your choices: how much AI, the research review, which formats, workbook, audiobook and so on. The setup chat in `START_HERE.md` (repository root) makes it, and `CUSTOMIZE.md` explains each choice. Claude reads it at every step and skips what you switched off. The steps below show everything switched on.
+
 ## The golden rules
 
 1. **The lock comes before design.** Nothing is laid out from text that isn't locked (Step 2).
