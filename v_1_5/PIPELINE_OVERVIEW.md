@@ -9,14 +9,24 @@ The reference for v1.5: steps, records, roles, folders and house rules. `HOW_TO_
 | Step | File | Who | Ends with |
 |---|---|---|---|
 | Book audit (once per book or edition) | v1.3.0 PHASE 0.9 Mode F (unchanged) | Claude + <AUTHOR> | `AUDIT_CLEAR.md` |
-| 1 Check | `STEP 1- Check.md` | Claude runs every content check in one pass; <AUTHOR> runs the Copilot research review | one decisions list |
+| 1 Check | `STEP 1- Check.md` | Claude runs every content check in one pass; <AUTHOR> runs the Copilot research review (on by default; off in `MY_PIPELINE.md`) | one decisions list |
 | 2 Lock | `STEP 2- Lock.md` | <AUTHOR> decides and edits; Claude applies, re-checks, builds the HumanSourceCheck; <AUTHOR> signs | `MANUSCRIPT_LOCKED.md` |
 | 3 Layout | `STEP 3- Layout.md` | Claude builds the eBook pages and print IDMLs; <AUTHOR> makes figures, finishes InDesign, exports | format check PASS |
 | 4 Final | `STEP 4- Final.md` | <AUTHOR> says "final"; Claude copies layout edits back and builds the Kindle files and narration script | `MANUSCRIPT_SYNCED.md` `finalLock: yes` |
 | Volume Release | `VOLUME- Release.md` | Claude assembles and checks every edition; <AUTHOR> makes covers, signs, uploads, records | signed volume checklist |
 | Optional | `OPTIONAL- Packet, RAG, Automation, Copilot.md` | on request | (no gate) |
 
-**Gates per chapter:** three. They are research (the Copilot review plus the HumanSourceCheck), the lock, and the format check. The final lock is a step, not a gate: it runs when the format check passes and <AUTHOR> says "final".
+**Gates per chapter:** three. They are research (the Copilot review plus the HumanSourceCheck; on by default, and recorded as `off (author setting)` when switched off in `MY_PIPELINE.md`), the lock, and the format check. The final lock is a step, not a gate: it runs when the format check passes and <AUTHOR> says "final".
+
+### Author settings: `MY_PIPELINE.md`
+
+The author's choices live in `<BOOK_ROOT>/MY_PIPELINE.md`, made by the setup chat (`START_HERE.md` at the repository root; template `templates/MY_PIPELINE_TEMPLATE.md`; every choice explained in `CUSTOMIZE.md`). **Claude reads it at the start of every step.** Either layout works: the setup prompt's two-column table or the template's three-column one (with the options listed). The first time, Claude follows `SETUP.md`. Then:
+
+- A module that is switched off (research review, source check, workbook, a format, audiobook, AI images, automation) is skipped. Claude records it as `skipped (author setting)` in the chapter's `_Pipeline/STATUS.md` and the volume checklist, never as missing.
+- **AI-use level.** At `checks only`, Claude never edits the manuscript and never builds layouts; every decisions-list row is the author's to make, and Claude still runs the checks and the format check. At `by hand`, the step files are the author's checklist, and Claude acts only when asked.
+- The research review and the source check are on unless the file says otherwise. The source check can be off only when the research review is off. The lock records both settings.
+- The five "Rules that never change" in the template are not settings. If the file contradicts one of them, the rule wins, and Claude says so.
+- Changing a setting applies from the next step. Locked chapters keep the settings they were locked with, unless <AUTHOR> names them.
 
 ## 2. Records and control files
 
@@ -53,7 +63,7 @@ The reference for v1.5: steps, records, roles, folders and house rules. `HOW_TO_
 
 | | Builds / prepares | Independent review | Technical validation | Decides |
 |---|---|---|---|---|
-| Content | Claude (Step 1) | Copilot research review (required) | `references_check.py`, Pass 4 | <AUTHOR> (decisions, HumanSourceCheck) |
+| Content | Claude (Step 1) | research review (on unless `MY_PIPELINE.md` turns it off) | `references_check.py`, Pass 4 | <AUTHOR> (decisions, HumanSourceCheck) |
 | Figures | Claude (prompts), Gemini / Firefly / Copilot (images) | optional Copilot design review | Photoshop (ppi, CMYK) | <AUTHOR> |
 | eBook / print / workbook | Claude (eBook pages, IDMLs), InDesign | optional Copilot print review | the format check | <AUTHOR> ("final") |
 | Kindle | Claude (Step 4) | optional Copilot Kindle review | the format check, Kindle Previewer (volume) | <AUTHOR> |
@@ -86,7 +96,7 @@ A term is defined by the chapter that fully teaches it. Earlier chapters may onl
 
 A house rule about the **manuscript** applies from its date to chapters **not yet locked** on that date. It is never retrofitted unless <AUTHOR> names the chapter. A rule about **how a step builds or checks a format** applies to every run from its date. Step 1 checks a chapter against the rules in force on its lock date. Add new rules here, with the date and where they start.
 
-**These are the rules in force for *<BOOK_TITLE>*.** Several are specific to that book (its term "resonance", its Lesson / Core Value / Meta-Value labels, the chapters where rules start). A new book replaces them with its own and keeps the forward-only principle.
+**These are the rules in force for *<BOOK_TITLE>*.** Several are specific to that book (its term "resonance", its Lesson / Core Value / Meta-Value labels, the chapters where rules start). A new book keeps its own rules in the house-rules table of `MY_PIPELINE.md`, and Step 1 checks against that table instead of this one, with the same forward-only principle.
 
 | Date | Rule | From |
 |---|---|---|

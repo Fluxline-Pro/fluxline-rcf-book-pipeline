@@ -6,7 +6,9 @@ Replaces the apply, confirm and lock half of v1.3.0 PHASE 2.5, the PHASE 3W work
 
 ## 0. Entry
 
-- Step 1's exit is met: every finding is in the decisions list, and the Copilot research report is **reconciled** (or the research step is waived).
+- **AI-use level** (`MY_PIPELINE.md`). At `checks only`, Claude lists the edits for <AUTHOR> and makes no DOCX change; <AUTHOR> applies every row, and Claude runs only the re-check and the lock. At `by hand`, Claude acts only when asked.
+- **AI-use level** (`MY_PIPELINE.md`). At `checks only`, Claude lists the edits for <AUTHOR> and makes no DOCX change; <AUTHOR> applies every row, and Claude runs only the re-check and the lock. At `by hand`, Claude acts only when asked.
+- Step 1's exit is met: every finding is in the decisions list, and the research report is **reconciled** (or the research step is waived, or off in `MY_PIPELINE.md`).
 - **No report, no fixes** (v1.3.0 PHASE 2.5 §3.2b step 4): Claude applies nothing to the DOCX, and <AUTHOR> is asked not to start the voice edits, until the report is reconciled. That way the report always describes the text it reviewed.
 
 ## 1. Decisions
@@ -45,7 +47,7 @@ Search the chapter's records for any **verbatim** quotation of old wording (pull
 
 ## 4. The HumanSourceCheck (simplified)
 
-Built after every decision is applied and DOCX = MD, from `templates/HUMAN_SOURCE_CHECK_TEMPLATE.md`, as `DeepResearch/<ChapterName>_HumanSourceCheck.md`.
+Skipped when `My own source check: off` in `MY_PIPELINE.md` (allowed only when the research review is off too); the lock records `humanSourceCheck: off (author setting)`. Otherwise it is built after every decision is applied and DOCX = MD, from `templates/HUMAN_SOURCE_CHECK_TEMPLATE.md`, as `DeepResearch/<ChapterName>_HumanSourceCheck.md`.
 
 **Tier 1 only, with common knowledge excluded** (author decision, 2026-12-07). An item goes on the sheet when the sentence:
 - quotes a person or work (the epigraph included; its book is reference 1);
@@ -94,8 +96,8 @@ mdSha256: <hash>
 workbookDocxSha256: <hash or none>
 workbookMdSha256: <hash or none>
 decisions: <n> rows (<f> fixed, <k> kept, <d> deferred)
-research: clear (report <file>, reconciled <n>, human-verified <n>) | waived — <line>
-humanSourceCheck: signed <initials> <date> (<n> items, <c> corrected) | waived — <line>
+research: clear (report <file>, reconciled <n>, human-verified <n>) | waived — <line> | off (author setting)
+humanSourceCheck: signed <initials> <date> (<n> items, <c> corrected) | waived — <line> | off (author setting)
 houseRules: as of <lock date>
 finalLock: no
 ```

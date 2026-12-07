@@ -2,15 +2,19 @@
 
 Replaces v1.3.0 PHASE 3 A0 (figure prompts), PHASE 3.5B (eBook pass and print IDMLs), PHASE 3.5 design QA, the PHASE 3W layout and sync, PHASE 4 Part 0P (print QA) and congruency pass 1. PHASE 3.5A (tagged-text import) is retired; v1.3.0 keeps it if it's ever needed. Started in chat ("build the eBook", "build print"). Needs a current hash of record: `MANUSCRIPT_LOCKED.md`, or after the final lock `MANUSCRIPT_SYNCED.md` (Step 2 §5).
 
+**Author settings** (`MY_PIPELINE.md`, `PIPELINE_OVERVIEW.md` §1). The eBook pass (§2) always runs, because every other format is checked against it. Print off: skip §3–§4's print parts and the print checks. Print layout tool other than InDesign: skip §3. <AUTHOR> lays out the print book in their own tool from the reviewed eBook, exports a print PDF with bleed, and the format check (§5) runs on that PDF (the KDP margins, references, folios and duplicate heads all work on any PDF; the bold check needs an IDML and is skipped). Workbook off: skip the exercise. At `checks only` or `by hand`, <AUTHOR> builds the layouts, and Claude runs the format check when asked.
+
 ## 1. Figures
 
-Claude writes `Figures/<ChapterName>_FigurePrompts.md` as in v1.3.0 PHASE 3 A0, unchanged: a checklist of what to make in RGB and CMYK, a prompt for each figure (with a no-text fallback) and figure suggestions. An out-of-date figure gets an updated prompt.
+With `Images: AI-made`, Claude writes `Figures/<ChapterName>_FigurePrompts.md` as in v1.3.0 PHASE 3 A0, unchanged: a checklist of what to make in RGB and CMYK, a prompt for each figure (with a no-text fallback) and figure suggestions. An out-of-date figure gets an updated prompt.
 
-<AUTHOR> makes each figure (Gemini, Firefly or Copilot Create), finishes it in Photoshop, and saves:
+<AUTHOR> makes each figure (from the prompts with Gemini, Firefly or Copilot Create, or as their own art), finishes it, and saves:
 - the RGB master to `Figures/RGB/` (PNG for illustrations, JPG for photos);
 - the CMYK TIFF to `Figures/CMYK/`.
 
 The FigureRegistry records the tool. Figure checks look at labels, text in the image, watermarks and garbled text. **Background colour is not a check item.**
+
+With `Images: none` or `my own`, Claude writes no prompts and only checks that each figure the manuscript mentions is placed, numbered and captioned.
 
 ## 2. eBook pass
 
@@ -58,6 +62,10 @@ The design rules are v1.3.0 PHASE 3.5B §2, unchanged: one column, black and whi
 Keep one current export per section. Re-saving over the old file is fine; an older copy you want to keep goes to the archive.
 
 ## 5. The format check (one report)
+
+The three existing tools it calls are set in `format_check.config.json` (`tools.printCheck`, `tools.congruencyCheck`, `tools.printBoldCheck`). The example file ships with all three empty: fill a path in (for example `<LOCAL_TOOLS_ROOT>/print_check.py`) **only if you have that tool**. A tool left empty is reported as `not installed` (INFO, never a HOLD) and that part is skipped, so the format check's own PDF checks still run for a book without them. A tool that is set but fails HOLDs.
+
+**With print off** there is no print PDF, so the format check doesn't run. The eBook review against the manuscript (§2) stands in for it. Where `congruency_check.py` isn't installed, Claude compares the eBook PDF text against the manuscript by reading, before Step 4.
 
 One local tool, `tools/format_check.py`, gives one `PASS` / `HOLD` report per section. It runs when a PDF export lands (the local watcher calls it; see `MIGRATION_FROM_v1_3_0.md` §4) or when <AUTHOR> asks. **Until the watcher calls `format_check.py`, run it by asking Claude: "run the format check on Ch<N>".**
 

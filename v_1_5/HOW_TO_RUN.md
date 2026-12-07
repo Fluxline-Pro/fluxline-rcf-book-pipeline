@@ -10,6 +10,8 @@ v1.5 is the v1.3.0 pipeline with everything that didn't earn its place removed. 
 
 The step files hold the rules: `STEP 1- Check.md`, `STEP 2- Lock.md`, `STEP 3- Layout.md`, `STEP 4- Final.md`, `VOLUME- Release.md`. `PIPELINE_OVERVIEW.md` holds paths, records and the house rules, and wins if anything here disagrees.
 
+**Your settings.** `MY_PIPELINE.md` in your book folder holds your choices: how much AI, the research review, which formats, workbook, audiobook and so on. The setup chat in `START_HERE.md` (repository root) makes it, `SETUP.md` is what Claude follows to set up your book folder from it, and `CUSTOMIZE.md` explains each choice. Claude reads it at every step and skips what you switched off. The steps below show everything switched on.
+
 ## The golden rules
 
 1. **The lock comes before design.** Nothing is laid out from text that isn't locked (Step 2).
@@ -33,11 +35,11 @@ The step files hold the rules: `STEP 1- Check.md`, `STEP 2- Lock.md`, `STEP 3- L
 
 ### Step 1 — Check (say: "check Ch<N>")
 
-🧑 *(Until the v1.3.0 runner is paused or changed, see `MIGRATION_FROM_v1_3_0.md` §4 step 0 before dropping anything.)* Drop the chapter's manuscript (`Ch<N>_<Title>.docx` + `.md`, same name) and its workbook exercise (`..._Exercise<L.N>_Workbook.docx`) in `<PASS7_SOURCE>`, with the finished figures if you have them. Then tell Claude.
+🧑 *(Until the v1.3.0 runner is paused or changed, see `MIGRATION_FROM_v1_3_0.md` §4 step 0 before dropping anything.)* Drop the chapter's Word file (`Ch<N>_<Title>.docx`) and its workbook exercise (`..._Exercise<L.N>_Workbook.docx`) in `<PASS7_SOURCE>`, with the finished figures if you have them. Then tell Claude. You supply only the Word files: Claude makes the `.md` copies.
 
 🤖 Claude runs **every content check in one pass** (editorial, references, Pass 4 science verification, the lock audit, house rules, the workbook exercise) and writes **one decisions list**. It also builds the Copilot research folder, `DeepResearch/`.
 
-🧑 **Copilot research review (required).** Open Microsoft Copilot, follow `DeepResearch/START_HERE.md` (two stages), and save the report there. Claude reconciles it and adds any research rows to the decisions list.
+🧑 **Copilot research review (on by default; off in `MY_PIPELINE.md`).** Open Microsoft Copilot, follow `DeepResearch/START_HERE.md` (two stages), and save the report there. Claude reconciles it and adds any research rows to the decisions list.
 
 ✅ The decisions list is complete, including the research rows.
 
@@ -99,7 +101,7 @@ Each build runs its checks, KDP's margin rules included. Then Claude fills in th
 
 | Step | You |
 |---|---|
-| 1 | Drop the files · run the Copilot research review |
+| 1 | Drop the Word files · run the Copilot research review (unless it's off) |
 | 2 | Answer the decisions · edit in Word · do the HumanSourceCheck and sign once |
 | 3 | Make the figures · give eBook notes · finish the IDMLs in InDesign · export the PDFs · fix or accept format-check items |
 | 4 | Say "final" |

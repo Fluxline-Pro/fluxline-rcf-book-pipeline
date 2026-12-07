@@ -2,9 +2,9 @@
   "python": "python",
   "bookRoot": "<BOOK_ROOT>",
   "tools": {
-    "printCheck": "<LOCAL_AI>/print_check.py",
-    "congruencyCheck": "<BOOK_ROOT>/_BookAutomation/phase4_tools/congruency_check.py",
-    "printBoldCheck": "<LOCAL_AI>/booktools/print_bold_check.py"
+    "printCheck": "",
+    "congruencyCheck": "",
+    "printBoldCheck": ""
   },
   "outputDir": "<BOOK_ROOT>/_BookGovernance/FormatCheck",
   "printQaDir": "<BOOK_ROOT>/_BookGovernance/PrintQA",

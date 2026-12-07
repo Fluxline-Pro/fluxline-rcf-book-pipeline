@@ -1,10 +1,10 @@
 # COPILOT_HANDOFFS (copied from v1.3.0 into v1.5)
 
 > **v1.5 changes, which override this folder where they differ:**
-> - **Only the research review is required** (STEP 1 §5, author decision 2026-12-07). Image generation and the design, print, Kindle and publication reviews are **optional evidence** and gate nothing, including the publication QA that the table below lists as required.
+> - **Only the research review gates anything** (STEP 1 §5). It is on by default and can be turned off in `MY_PIPELINE.md`. Image generation and the design, print, Kindle and publication reviews are **optional evidence** and gate nothing, including the publication QA that the table below lists as required.
 > - Phase names map to v1.5 steps: PHASE 2.5 → Step 1 (the review) and Step 2 (the lock); PHASE 3 A0, 3.5 and 4 0P → Step 3; PHASE 4 Part B and 6.5 → the Volume stage.
 > - `RESEARCH_CLEAR.md` is no longer a separate file: the result is the `research:` line in `MANUSCRIPT_LOCKED.md`.
-> - **`copilotRequired` is retired.** The research review is required for **every** v1.5 chapter, with or without that line, unless a `research: waived` line is in `Copilot_Waivers.md`.
+> - **`copilotRequired` is retired.** The research review runs for **every** v1.5 chapter, with or without that line, unless `MY_PIPELINE.md` turns it off or a `research: waived` line is in `Copilot_Waivers.md`.
 > - Retired gates the handoffs still name map to v1.5 like this: `DESIGN_READY` → the eBook export plus the format check (Step 3); `LAYOUT_VERIFIED` → "final" in chat (Step 4 §1); `RESEARCH_CLEAR` → the lock's `research:` line; PHASE 7 → the volume release checklist (`VOLUME- Release.md` §5).
 > - Wherever a handoff says to create a `RERUN_P<n>.md` file after saving a report, tell Claude in chat instead.
 > - The handoff prompts, the two-stage research procedure and the rules below are unchanged.
