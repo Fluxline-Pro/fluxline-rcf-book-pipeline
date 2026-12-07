@@ -5,6 +5,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 
 ---
 
+## [Unreleased] — Book backup skips ARCHIVE folders and runner logs (#85)
+
+- The nightly GitHub sync config now excludes `ARCHIVE/`, `_archived/` and `_review_copies_archived/` folders and the runner log folders (about 5,700 files in a dry run against the repo's file list; archive manifests inside those folders stay local too). MIGRATION §4 step 6 records it as done.
+
 ## [Unreleased] — v1.5 (BETA): four chapter steps and one volume stage, run in chat (#81)
 
 **BETA** until the first chapter of the next volume has run through it end to end and the `format_check.py` tool exists.
