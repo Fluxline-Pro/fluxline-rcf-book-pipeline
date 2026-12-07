@@ -23,11 +23,9 @@ The step files hold the rules: `STEP 1- Check.md`, `STEP 2- Lock.md`, `STEP 3- L
 
 | When you… | It runs | You get |
 |---|---|---|
-| export an eBook, print or workbook PDF | the **format check** (Step 3) | `_BookGovernance/FormatCheck/<ChapterName>_FormatCheck.md`, and an email when its verdict or findings change |
+| export an eBook, print or workbook PDF | the **format check** (Step 3). *Until the watcher calls `format_check.py`, run it by asking Claude: "run the format check on Ch<N>".* | `_BookGovernance/FormatCheck/<ChapterName>_FormatCheck.md` (one verdict, one findings table) |
 | export a narration MP3 | the **audio check** (ACX specs + script comparison) | a report beside the MP3 and an email |
 | (nightly) | the RAG refresh, if you use it (`OPTIONAL- Packet, RAG, Automation, Copilot.md`) | nothing unless it fails |
-
-Until the combined `format_check.py` tool exists (`MIGRATION_FROM_v1_3_0.md` §4), the old print-QA watcher still runs on print exports, and Claude runs the rest of the format check in chat.
 
 ---
 
