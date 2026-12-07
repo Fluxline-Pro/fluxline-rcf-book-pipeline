@@ -1,0 +1,18 @@
+{
+  "python": "python",
+  "bookRoot": "<BOOK_ROOT>",
+  "tools": {
+    "printCheck": "<LOCAL_AI>/print_check.py",
+    "congruencyCheck": "<BOOK_ROOT>/_BookAutomation/phase4_tools/congruency_check.py",
+    "printBoldCheck": "<LOCAL_AI>/booktools/print_bold_check.py"
+  },
+  "outputDir": "<BOOK_ROOT>/_BookGovernance/FormatCheck",
+  "printQaDir": "<BOOK_ROOT>/_BookGovernance/PrintQA",
+  "congruencyQaDir": "<BOOK_ROOT>/_BookGovernance/CongruencyQA",
+  "volumeConfig": "<RELEASE_ROOT>/_build/volume_config.json",
+  "toolTimeoutSec": 1800,
+  "format": {
+    "disallowedRunningHeadColors": [],
+    "colorTolerance": 12
+  }
+}

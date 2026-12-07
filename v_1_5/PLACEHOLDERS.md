@@ -19,6 +19,7 @@ Tokens look like `<THIS>`. A few also appear inside example file names (`<BOOK>_
 | `<EDITION>` | Edition label | `First Edition` |
 | `<AUTHOR>` | Author's name. Appears in the PHASE 7 sign-off and wherever a phase needs a human decision. | `A. Writer` |
 | `<ChapterName>` | Per-chapter folder and file prefix. The phases assume `Ch<N>_<PascalCaseTitle>` and governance flags anything that drifts from it. | `Ch1_YourChapterTitle` |
+| `<LOCAL_AI>` | (v1.5) Folder holding your local check scripts (`print_check.py` and `booktools/`), named in `format_check.config.json` | `D:\Automation\LocalAI` |
 | `<PASS7_SOURCE>` | Folder holding your locked final-draft manuscripts (see "PASS 7" below) | `<BOOK_ROOT>/_PASS7/` |
 | `<DRAFT_SOURCE>` | Folder holding the current full-book draft that PHASE 0.9 audits before PASS 7 (one file per chapter) | `<BOOK_ROOT>/_PASS6/` |
 | `<DSM_NAME>` | Name of your Design System Manual — the token, typography, and component spec the design phase must obey | `Quiet Engine DSM` |

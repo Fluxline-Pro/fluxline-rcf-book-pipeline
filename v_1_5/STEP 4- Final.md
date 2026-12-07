@@ -48,7 +48,7 @@ Build the chapter's Kindle files from the final text. This is v1.3.0 PHASE 4 Par
 
 - **Build profile:** `includeConceptCards` and `includeFurtherExploration` are **off** unless the optional packet was built from the final text. `includeInstructorNotes` stays off.
 
-The format check then adds the Kindle text to its comparison (the old congruency pass 2). It must match the manuscript.
+The Kindle text is then compared with the manuscript by `congruency_check.py <Section> --pass 2` (not part of `format_check.py`). It must match the manuscript.
 
 Kindle Previewer is checked once, on the assembled volume EPUB (Volume stage), not per chapter.
 
@@ -84,6 +84,6 @@ The step is complete when the following exist:
 - `MANUSCRIPT_SYNCED.md` with `finalLock: yes`;
 - `KINDLE_BUILT.md`;
 - the narration script;
-- a format check that still passes with the Kindle text included.
+- a congruency pass 2 that passes with the Kindle text included, and a format check that still passes.
 
 The chapter is **Final**. It is released with its volume (`VOLUME- Release.md`), and there is no per-chapter release checklist.
