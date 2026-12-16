@@ -13,7 +13,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
   - the marketing-drafts workflow loses its `MARKETING_READY.md` trigger;
   - no nightly RAG refresh is required (syncing when a chunk file changes is enough);
   - step 0 no longer applies once step 3 is done.
-- **Workbook PDFs are not watched.** The book's volume config gives them false gutter and page-position HOLDs, so they're checked on request with the workbook's trim and page count. Step 3 §5 gives the tested command (`--print-pdf`, `--skip-tools`, and optionally `--volume-config`). Also updated: PIPELINE_OVERVIEW §2 and §4, and HOW_TO_RUN's export table, watcher note and Step 3 walkthrough.
+- **Workbook PDFs are not watched.** The book's volume config gives them false gutter and folio HOLDs (and page-position warnings), so they're checked on request. Step 3 §5 gives the tested command (`<ChapterName>_Workbook --print-pdf … --skip-tools`, optionally `--volume-config`), and the gutter, outside margins and folios are checked by hand. A separate section name keeps the book's report and accepted list safe (follow-up #99, from the post-merge review of #96). Also updated: PIPELINE_OVERVIEW §2 and §4, and HOW_TO_RUN's export table, watcher note and Step 3 walkthrough.
 - **Marketing drafts run on request** (by hand or webhook). They find the chapter by `Marketing/Intake/` and don't create new output folders (`OPTIONAL- Packet, RAG, Automation, Copilot.md`).
 
 ## [v1.5.0] — 2026-12-07 (BETA)
