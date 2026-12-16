@@ -26,7 +26,7 @@ The step files hold the rules: `STEP 1- Check.md`, `STEP 2- Lock.md`, `STEP 3- L
 | When you… | It runs | You get |
 |---|---|---|
 | export an eBook or print PDF | the **format check** (Step 3) | `_BookGovernance/FormatCheck/<ChapterName>_FormatCheck.md` (one verdict, one findings table, and an email, with the watcher) |
-| export a workbook PDF | the **format check**, with the workbook's trim and page count; say "I've exported" (the watcher skips workbook PDFs) | the same report |
+| export a workbook PDF | the **format check**, without the book's page positions; say "I've exported" (the watcher skips workbook PDFs) | `<ChapterName>_Workbook_FormatCheck.md`, plus a hand check of the gutter, outside margins and folios against the workbook's trim and page count |
 | export a narration MP3 | the **audio check** (ACX specs + script comparison) | a report beside the MP3 (and an email, with the watcher) |
 | (nightly) | the RAG refresh, if you use it (`OPTIONAL- Packet, RAG, Automation, Copilot.md`) | nothing unless it fails |
 

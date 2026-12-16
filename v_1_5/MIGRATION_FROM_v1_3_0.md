@@ -78,7 +78,7 @@ Protected chapters stay protected. Report-only checks still cover them.
 
 1. **Live instructions.** After this PR is merged, copy `v_1_5/` into `<BOOK_ROOT>/_ClaudeInstructions/`. The v1.3.0 files there move to `_ClaudeInstructions/_Superseded/v1_3_0/`.
 2. **Runner.** Until the n8n workflows are changed, add every v1.5 chapter folder to the runner's `protectedChapterFolders`, so the v1.3.0 phase triggers never fire on it.
-3. **n8n.** Retire the Chapter Pipeline phase triggers. Keep the watchers: print QA becomes the format check, plus audiobook QA, the nightly RAG refresh and error alerts. Re-import only with approval. **As first deployed (2026-12-15), each step approved:**
+3. **n8n.** Retire the Chapter Pipeline phase triggers. Keep the watchers: print QA becomes the format check, plus audiobook QA, the RAG refresh (optional; see below) and error alerts. Re-import only with approval. **As first deployed (2026-12-15), each step approved:**
    - Unpublish the Chapter Pipeline workflow and rename it `[RETIRED v1.3]`, then disable the runner's scheduled task. Nothing is deleted, so rollback is a republish plus re-enabling the task. Back up the exported workflows, the task XML and the watcher script first.
    - The local watcher calls `format_check.py` (as a separate `python -I -B` process) for each chapter whose eBook or print PDF changed and has been quiet for 5 minutes, and emails the verdict.
      - Its first pass only records a baseline, so already-shipped volumes don't send a flood of reports.
