@@ -42,7 +42,7 @@ The author's choices live in `<BOOK_ROOT>/MY_PIPELINE.md`, made by the setup cha
 | `MANUSCRIPT_LOCKED.md` (hashes, research and source-check lines, `finalLock: no`) | `Manuscript/Trigger/` | Step 2 | Steps 3–4 |
 | `MANUSCRIPT_REVISED.md` (one line per reopen or erratum: date, sections, reason) | `Manuscript/Trigger/` | Step 2 §6, Step 4 §6 | the next lock |
 | `<ChapterName>_FigurePrompts.md`, `FigureRegistry.json`, `VersionMetadata.json`, `GlossaryNormalized.json` | `Figures/`, `Governance/` | Steps 1–3 | Steps 3–4 |
-| `<ChapterName>_FormatCheck.md` + `.json`, `<ChapterName>_Accepted.json` | `_BookGovernance/FormatCheck/` | Step 3 (watcher) | Step 4, the volume checklist |
+| `<ChapterName>_FormatCheck.md` + `.json`, `<ChapterName>_Accepted.json` | `_BookGovernance/FormatCheck/` | Step 3 (watcher or on request) | Step 4, the volume checklist |
 | `<ChapterName>_PrintOnlyDifferences.md` (by <AUTHOR>) | `<CH_ROOT>` | Step 3 | the format check |
 | `MANUSCRIPT_SYNCED.md` (`finalLock: yes`) | `Manuscript/Trigger/` | Step 4 | the volume stage; everything that must not edit a final chapter |
 | `KINDLE_BUILT.md` | `Kindle/Trigger/` | Step 4 | the volume stage |
@@ -76,9 +76,9 @@ The author's choices live in `<BOOK_ROOT>/MY_PIPELINE.md`, made by the setup cha
 ## 4. How it runs
 
 - **In chat.** <AUTHOR> asks; Claude runs the step, writes the records and says what's next. Claude checks each step's entry conditions from the files, not from memory.
-- **Watchers** (optional, local, report-only): with the watcher, the format check runs on any eBook, print or workbook PDF export, the audio check on any narration MP3 export, and the RAG refresh nightly (optional), with no author action. Without it, <AUTHOR> says "I've exported" and Claude runs them.
+- **Watchers** (optional, local, report-only): with the watcher, the format check runs on any book eBook or print PDF export, the audio check on any narration MP3 export, and the RAG refresh nightly (optional), with no author action. Workbook PDFs are not watched. The format check would measure them against the book's volume config (gutter, page position) and report false HOLDs, so for a workbook export <AUTHOR> says "I've exported" and Claude runs the check with the workbook's trim and page count. Without the watcher, <AUTHOR> says "I've exported" for every export.
 - **Local scripts are not shipped.** The scripts the steps name (`references_check.py`, `docx_md_sync.py`, `congruency_check.py`, `ebook_paginate.py`, `ebook_print.py`, `acx_check.py`, `script_check.py`) are the original author's local tools and aren't in this repository. Without one, Claude does the same check by reading the text, and the report says "checked by reading, no script". The format check (`tools/format_check.py`) and the volume scripts (`tools/volume/`) are shipped.
-- **The n8n runner** is reduced to those watchers and their emails. Re-importing the workflows and changing the runner need <AUTHOR>'s approval (`MIGRATION_FROM_v1_3_0.md` §4). Until then, the v1.3.0 runner must ignore v1.5 chapters (add them to `protectedChapterFolders`).
+- **The n8n runner** is reduced to those watchers and their emails. The v1.3.0 Chapter Pipeline workflow and its runner task are retired (`MIGRATION_FROM_v1_3_0.md` §4 step 3). Re-importing the workflows and changing the runner need <AUTHOR>'s approval. While the v1.3.0 runner is still live, it must ignore v1.5 chapters (add them to `protectedChapterFolders`).
 - **Protected chapters** (the runner's `protectedChapterFolders`) are never edited by automation. Report-only checks still cover them.
 
 ## 5. Folders

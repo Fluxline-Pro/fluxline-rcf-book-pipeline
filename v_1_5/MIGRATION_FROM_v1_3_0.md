@@ -74,9 +74,18 @@ Protected chapters stay protected. Report-only checks still cover them.
    - pause the Chapter Pipeline workflow in n8n (the watchers keep running);
    - or give the manuscript to Claude in chat, and Claude copies it straight into the chapter folder. Add that folder to `protectedChapterFolders` before anything else touches it.
 
+   Once step 3 is done (Chapter Pipeline unpublished, runner task disabled), step 0 no longer applies.
+
 1. **Live instructions.** After this PR is merged, copy `v_1_5/` into `<BOOK_ROOT>/_ClaudeInstructions/`. The v1.3.0 files there move to `_ClaudeInstructions/_Superseded/v1_3_0/`.
 2. **Runner.** Until the n8n workflows are changed, add every v1.5 chapter folder to the runner's `protectedChapterFolders`, so the v1.3.0 phase triggers never fire on it.
-3. **n8n.** Retire the Chapter Pipeline phase triggers. Keep the watchers: print QA becomes the format check, plus audiobook QA, the nightly RAG refresh and error alerts. Re-import only with approval.
+3. **n8n.** Retire the Chapter Pipeline phase triggers. Keep the watchers: print QA becomes the format check, plus audiobook QA, the nightly RAG refresh and error alerts. Re-import only with approval. **As first deployed (2026-12-15), each step approved:**
+   - Unpublish the Chapter Pipeline workflow and rename it `[RETIRED v1.3]`, then disable the runner's scheduled task. Nothing is deleted, so rollback is a republish plus re-enabling the task. Back up the exported workflows, the task XML and the watcher script first.
+   - The local watcher calls `format_check.py` (as a separate `python -I -B` process) for each chapter whose eBook or print PDF changed and has been quiet for 5 minutes, and emails the verdict.
+     - Its first pass only records a baseline, so already-shipped volumes don't send a flood of reports.
+     - The older print-QA and congruency watchers may keep running alongside it.
+     - Workbook PDFs are left out (Step 3 §5).
+   - The marketing-drafts workflow loses its `MARKETING_READY.md` trigger (`OPTIONAL- Packet, RAG, Automation, Copilot.md`). Other workflows that only mention the old phases get wording fixes; inactive duplicates are labelled.
+   - No nightly RAG refresh is required. A sync that runs when a chapter's chunk file changes is enough.
 4. ~~**Format check tool** (#83)~~ **Done:** `tools/format_check.py` runs `print_check.py`, `congruency_check.py` (pass 1), `print_bold_check.py` and the new checks (KDP margins by section position, reference numbering 1..N, duplicate running heads and folios, folio continuity, running-head colour), and writes the one report to `_BookGovernance/FormatCheck/`. The existing tools stay as they are. To deploy it, copy `tools/format_check.py` to `<BOOK_ROOT>/_BookAutomation/phase4_tools/` and write a `format_check.config.json` beside it (see `format_check.config.example.json`). Pointing the print-QA watcher at it is part of step 3.
 5. **Volume scripts** (#84): make the first volume's `_build` scripts read a small volume config (sections, ISBNs, page-count constants) instead of having them written in.
 6. **GitHub backup** (#85, done): the nightly book sync skips `ARCHIVE/`, `_archived/` and `_review_copies_archived/` folders (any case) and the runner log folders. In `_ToolChain/github-sync/config.json` these are `excludeDirNames` entries plus the log paths in `excludeAlwaysRelative`. Archive manifests sit inside those folders, so they stay local too. The first run after the change removes the excluded files from the repo in its first sync PRs (one for the book, one for the workbook). The sync scripts have no deletion limit, so the PRs merge as usual. The files stay on the local drive.

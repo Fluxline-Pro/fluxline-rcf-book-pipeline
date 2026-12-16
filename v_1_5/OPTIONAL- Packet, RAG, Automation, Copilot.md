@@ -16,7 +16,10 @@ The procedures are v1.3.0 PHASE 1 and PHASE 3 Part B (packet DSM, Claude Design)
 ## RAG and automation (was v1.3.0 PHASE 5 and PHASE 6)
 
 - **RAG index:** chunks from the final text, local (ChromaDB) and optionally cloud (Azure Blob), built per chapter after Step 4 or nightly. The procedure is v1.3.0 PHASE 5, unchanged (chunk rule: 500–1000 words, 100-word overlap, section name in metadata, never split a concept).
-- **Automation and marketing workflows** (n8n, OpenClaw): v1.3.0 PHASE 6, unchanged. Every generated item is a draft; only <AUTHOR> approves.
+- **Automation and marketing workflows** (n8n, OpenClaw): v1.3.0 PHASE 6, with one change. Every generated item is a draft, and only <AUTHOR> approves it.
+  - **Marketing drafts run on request.** `MARKETING_READY.md` is retired, so the marketing-drafts workflow has no file trigger. Start it by hand or through its webhook.
+  - It finds the chapter by its `Marketing/Intake/` files, so it needs an intake.
+  - It writes to `Marketing/Generated/<YYYYMMDD>/` and doesn't create new folders (n8n's file node can't). Make sure that day's folder exists before a run.
 
 ## Copilot checkpoints (optional evidence)
 

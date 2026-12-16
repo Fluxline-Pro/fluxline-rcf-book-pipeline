@@ -25,11 +25,12 @@ The step files hold the rules: `STEP 1- Check.md`, `STEP 2- Lock.md`, `STEP 3- L
 
 | When you… | It runs | You get |
 |---|---|---|
-| export an eBook, print or workbook PDF | the **format check** (Step 3) | `_BookGovernance/FormatCheck/<ChapterName>_FormatCheck.md` (one verdict, one findings table) |
+| export an eBook or print PDF | the **format check** (Step 3) | `_BookGovernance/FormatCheck/<ChapterName>_FormatCheck.md` (one verdict, one findings table, and an email, with the watcher) |
+| export a workbook PDF | the **format check**, with the workbook's trim and page count; say "I've exported" (the watcher skips workbook PDFs) | the same report |
 | export a narration MP3 | the **audio check** (ACX specs + script comparison) | a report beside the MP3 (and an email, with the watcher) |
 | (nightly) | the RAG refresh, if you use it (`OPTIONAL- Packet, RAG, Automation, Copilot.md`) | nothing unless it fails |
 
-With the optional watcher installed, these run by themselves and only report. Without it, say "I've exported" and Claude runs them.
+With the optional watcher installed, the eBook, print and MP3 checks run by themselves and only report. For workbook PDFs, and for every export when there's no watcher, say "I've exported" and Claude runs them.
 
 ---
 
@@ -63,7 +64,7 @@ With the optional watcher installed, these run by themselves and only report. Wi
 🧑 Make the figures (RGB + CMYK), review the eBook, and give your notes. Small wording edits go straight into the layout; Step 4 copies them back once.
 🤖 Claude builds the print IDMLs (chapter and exercise) from the reviewed eBook.
 🧑 Finish them in InDesign and export the eBook, print and workbook PDFs.
-🤖 Each export gets the **format check** (by itself with the optional watcher, or when you say "I've exported"): one report, one verdict.
+🤖 Each export gets the **format check**: one report, one verdict. The eBook and print PDFs get it by themselves with the optional watcher. For the workbook PDF, or when there's no watcher, say "I've exported".
 
 ✅ The format check says **PASS** (or every open item is accepted by you).
 
