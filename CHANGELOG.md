@@ -5,7 +5,21 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 
 ---
 
-## [Unreleased] — v1.5 runner switch recorded as deployed (#95)
+## [v1.6.0] — 2026-12-16 (PROD)
+
+**Folder:** `v_1_5/` (edited in place, so no new version folder) · **Tag:** `v1_6_0.PROD`, on `main`. Released with the author's go-ahead, as a minor update. This is the first release of the v1.5 pipeline to `main`, so `main` now carries everything since v1.4.3, including all of v1.5.0 (BETA) below. The author chose PROD on 2026-12-16; this replaces v1.5.0's note that it stays BETA until a chapter has run through it end to end (the first chapter, Ch13, has run Step 1).
+
+This release adds:
+- the v1.5 runner switch recorded as deployed (#95, PR #96), with the workbook format-check command and wording fixes (#99, PR #100);
+- the Title Case headings house rule (#97, PR #98).
+
+v1.3.0 (`v_1_3_0/`) is unchanged for books already in progress on it.
+
+## [v1.6.0] — Title Case headings house rule (#97)
+
+- **PIPELINE_OVERVIEW §7** gains a dated row (2026-12-15): headings in Title Case, workbook style (articles, conjunctions and prepositions of four letters or fewer lowercase unless first or after a colon; framework terms keep their own form), for chapters locked from the date (Ch13 onward; earlier chapters only if named). The row matches the book's working copy.
+
+## [v1.6.0] — v1.5 runner switch recorded as deployed (#95, #99)
 
 - **MIGRATION §4 step 3** now describes the switch as first deployed on 2026-12-15:
   - the v1.3.0 Chapter Pipeline workflow is unpublished and labelled `[RETIRED v1.3]`, and its runner task is disabled (rollback is a republish plus re-enabling the task);
