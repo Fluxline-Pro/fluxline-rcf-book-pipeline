@@ -72,7 +72,7 @@ The three existing tools it calls are set in `format_check.config.json` (`tools.
 
 Wherever a later step asks for a format check PASS, a reading comparison with no open HOLD counts too, and its `layout edit` items are what Step 4 copies back.
 
-One local tool, `tools/format_check.py`, gives one `PASS` / `HOLD` report per section. It runs when a PDF export lands (with the optional local watcher; see `MIGRATION_FROM_v1_3_0.md` §4) or when <AUTHOR> says "I've exported" or asks.
+One local tool, `tools/format_check.py`, gives one `PASS` / `HOLD` report per section. It runs when a book eBook or print PDF export lands (with the optional local watcher; see `MIGRATION_FROM_v1_3_0.md` §4) or when <AUTHOR> says "I've exported" or asks. Workbook PDFs are always run on request, never by the watcher, because the book's volume config reports false gutter and page-position HOLDs on them. Run `python -I -B format_check.py <Section> --print-pdf <workbook PDF> --skip-tools`, and add `--volume-config <workbook volume config>` when the workbook has one that lists the section. A section that isn't in the loaded volume config gets every PDF check except the position-dependent ones: the KDP gutter and folio continuity are skipped, and the report says so. Check those two against the workbook's KDP trim and page count by hand.
 
 ```
 python -I -B format_check.py <Section>                       one section's print PDF, plus the wrapped tools
