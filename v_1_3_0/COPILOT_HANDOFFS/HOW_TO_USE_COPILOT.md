@@ -22,7 +22,7 @@
 | **3** Design + figures | Training materials, figures and the design packet; then the eBook pass, **your notes**, and the print IDML created from the eBook (book and workbook) | 🤖 / 🧠 | Make the figures (Photoshop); review the eBook and write notes; **review, edit and pass off the print book in InDesign** | **Optional: image generation** (Create) |
 | **3.5** Design QA | Checks the design against the design system | 🧠 | ✋ Say it's Production Ready | Optional: design review |
 | **3W** Workbook | Workbook manuscript and layouts | 🤖 / 🧠 checks | Produce the workbook eBook and print PDFs | No |
-| **4** Part 0 | Compares the manuscript with your final eBook PDF | 🤖 / 🧠 | ✋ Decide any wording differences | **Yes: final eBook review** (Step 0F) |
+| **4** Part 0 | Compares the manuscript with your final eBook PDF | 🤖 / 🧠 | ✋ Decide any wording differences | No (the final eBook review was retired on 2026-12-03, #77) |
 | **4** 0P | Compares print with eBook | 🤖 report | Fix in InDesign | Optional: print review |
 | **4** Step 0V | **You verify the eBook and print books, chapter and workbook, in InDesign** | 🤖 checks it | ✋ **Create `LAYOUT_VERIFIED.md` yourself** | Use Copilot's findings as a checklist, if you ran it |
 | **4** Part A | Kindle build | 🤖 / 🧠 (starts after Step 0V) | Check in Kindle Previewer | No |
@@ -41,7 +41,6 @@
 | PHASE 2.5, research | **Researcher** | `COPILOT_PHASE2_5_RESEARCH_REVIEW.md` | Yes, for chapters marked `copilotRequired: yes` |
 | PHASE 3, a figure | **Create** | `Figures/Copilot/<FigureID>_CopilotHandoff.md` (built from `COPILOT_PHASE3_IMAGE_GENERATION.md`) | Optional |
 | PHASE 3.5, design | Chat | `COPILOT_PHASE3_5_DESIGN_REVIEW.md` | Optional |
-| PHASE 4 Step 0F, your final eBook PDF | Chat | `COPILOT_PHASE4_FINAL_EBOOK_REVIEW.md` | Yes, when `copilotRequired: yes` |
 | PHASE 4 0P, print PDF | Chat | `COPILOT_PRINT_PDF_REVIEW.md` | Optional |
 | PHASE 4 Part B, Kindle (book level) | Chat | `COPILOT_KINDLE_REVIEW.md` | Optional |
 | PHASE 6.5, whole publication | Chat | `COPILOT_PHASE6_5_PUBLICATION_QA.md` | Yes, when `copilotRequired: yes` |
@@ -73,7 +72,7 @@ Chapters with `copilotRequired: no` (Ch1 to Ch6 today) need none of these; you'v
 
 - 20 files per conversation, 50 MB each. PDF, DOCX, XLSX, PPTX, MD, TXT, JSON, CSV and images work; **EPUB and IDML don't**.
 - Researcher is included with Microsoft 365 Premium with extensive usage. Microsoft does not currently publish a fixed Researcher query count for Premium. Feature limits may vary by feature, entry point, system conditions, and service changes. Copilot provides in-product notifications when applicable limits are approached or reached. Batching a chapter into one Researcher run is a preference, not a quota.
-- If Copilot can't do a required step (limit reached, outage, no access), you can: **wait**; **waive** it by adding a line to `Governance/Copilot/Copilot_Waivers.md`: `research: waived — <reason> (<initials> <date>)` (also `final-ebook`, `publication-qa`); or, for research only, **ask Claude to run it as a backup**. A Claude backup is less independent, is recorded as a backup, and is never counted as a Copilot review.
+- If Copilot can't do a required step (limit reached, outage, no access), you can: **wait**; **waive** it by adding a line to `Governance/Copilot/Copilot_Waivers.md`: `research: waived — <reason> (<initials> <date>)` (also `publication-qa`); or, for research only, **ask Claude to run it as a backup**. A Claude backup is less independent, is recorded as a backup, and is never counted as a Copilot review.
 
 ## Reading a Copilot report
 
@@ -86,7 +85,6 @@ Chapters with `copilotRequired: no` (Ch1 to Ch6 today) need none of these; you'v
 ## What makes a result out of date
 
 - Research report: after it, the text gained or strengthened a claim, a number or a citation. Softening, spelling and story edits don't count.
-- Final eBook review: a new eBook PDF.
 - Design, print, Kindle and publication reviews: a new export or build, or a manuscript change.
 
 When unsure, tell Claude; it re-runs only the changed parts.

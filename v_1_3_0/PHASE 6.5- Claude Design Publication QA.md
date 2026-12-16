@@ -159,7 +159,7 @@ An independent comparative read, run by <AUTHOR> in Microsoft Copilot (`COPILOT_
 
 - Check its front matter: formats listed, manuscript hash equal to the one the standard's table expects (`MANUSCRIPT_SYNCED.md` if present, else the lock), no format file newer than the review. A stale report is only noted.
 - Verify each blocking finding yourself against the files (a finding you can't reproduce is `not reproduced`) and carry the confirmed ones into the report's findings at the severity they merit.
-- Read its earlier-findings table against the real state of Phase 2.5 (`RESEARCH_CLEAR.md`), 3.5 (`DesignQA`, any `COPILOT_DESIGN_REVIEW`), and 4 (`Final_eBook_Gate`, print and Kindle reviews, the congruency pass 2). Any finding still open and not accepted by <AUTHOR> in writing is a **Major** issue.
+- Read its earlier-findings table against the real state of Phase 2.5 (`RESEARCH_CLEAR.md`), 3.5 (`DesignQA`, any `COPILOT_DESIGN_REVIEW`), and 4 (print and Kindle reviews, the congruency pass 2). Any finding still open and not accepted by <AUTHOR> in writing is a **Major** issue.
 - It is one input. A Copilot `PASS` never produces Publishing Ready, and it does not replace the deterministic checks in sections 3, 4, 5, 8 and 9.
 - Required for chapters with `copilotRequired: yes` in their lock, unless `Governance/Copilot/Copilot_Waivers.md` has a `publication-qa: waived — <reason> (<initials> <date>)` line (copy it into this report). Not applicable to a chapter with `copilotRequired: no`.
 

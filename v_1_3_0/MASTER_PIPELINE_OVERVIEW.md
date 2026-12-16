@@ -30,10 +30,10 @@
 - **It runs per chapter** (<AUTHOR>, 2026-11-16, #43): a chapter's 6.9 starts once its PHASE 6.5 Publishing Ready, `MANUSCRIPT_SYNCED.md` and congruency pass 2 PASS are in place, without waiting for other chapters or the book-wide final audit. A later approved revision makes its `AUDIOBOOK_READY.md` stale, and the chapter is recorded again in full.
 - The runner, the n8n Decide logic, the congruency check (pass 3) and its watcher, and the release check were updated the same day (CHANGELOG). The n8n change is live only once the rebuilt `RCF_ChapterPipeline` workflow is re-imported; until then n8n queues PHASE 7 straight after 6.5 and ignores `RERUN_P6.9.md`.
 **Release v1.3.0 (2026-10-31): Microsoft Copilot as a governed research, image and QA layer; science verification (Pass 4); optional sidebars.**
-- **Human-in-the-loop handoffs** (`COPILOT_HANDOFFS/`): at seven points the pipeline writes a file list and a prompt; <AUTHOR> runs Microsoft Copilot (the personal Microsoft 365 Premium account) and saves the answer; Claude validates and reconciles it. **Nothing automated (Claude, the runner, n8n, Graph) calls or can reach <AUTHOR>'s personal Copilot.** Copilot's output is evidence or a draft, never the source of truth.
+- **Human-in-the-loop handoffs** (`COPILOT_HANDOFFS/`): at six points (seven until the final eBook review was retired on 2026-12-03, #77) the pipeline writes a file list and a prompt; <AUTHOR> runs Microsoft Copilot (the personal Microsoft 365 Premium account) and saves the answer; Claude validates and reconciles it. **Nothing automated (Claude, the runner, n8n, Graph) calls or can reach <AUTHOR>'s personal Copilot.** Copilot's output is evidence or a draft, never the source of truth.
 - **PHASE 2.5, §3.2b:** independent Researcher verification after Pass 4 → `RESEARCH_RECONCILIATION.md` (Claude) → <AUTHOR>'s decisions → **`RESEARCH_CLEAR.md`** just before `MANUSCRIPT_LOCKED.md`, bound to the same hashes. PHASE 3 needs no new gate (it already requires the lock). Later wording changes that add or strengthen a claim or change a citation invalidate it for those sections.
 - **PHASE 3 A0:** Copilot Create as an optional figure generator; the figure registry gains provenance fields (`aiGenerated`, `approval`, `resolutionStatus`, …). PHASE 3.5 §15 checks generated figures and folds in an optional Copilot design review.
-- **PHASE 4 Step 0F:** Copilot reviews the final eBook PDF before it becomes the manuscript's wording source (required when `copilotRequired: yes`). Optional print-PDF (0P) and Kindle (Part B) reviews.
+- **PHASE 4:** optional print-PDF (0P) and Kindle (Part B) reviews. (Step 0F, the Copilot final eBook review, was retired on 2026-12-03, #77: the PHASE 3 / 3.5 design QA, Step 0V and the congruency passes cover the final eBook PDF.)
 - **PHASE 6.5 §9b:** a Copilot cross-format review is one input to Publishing Ready, never the whole gate. Deterministic checks, human checks and <AUTHOR>'s sign-off remain.
 - **Pass 4 (v1.2.7 content, first published here):** science and source verification in PHASE 0.9 and 2.5 (category SCIENCE); local models never rate a claim or source.
 - **Sidebars are optional per book** (`sidebars: on`; default off).
@@ -194,7 +194,7 @@ The handoff prompts in `COPILOT_HANDOFFS/` carry their own prompt versions (for 
 | 1 | PHASE 2.5 §3.2b | Researcher | `COPILOT_RESEARCH_REPORT.md` | Reconciled into the decisions log; `RESEARCH_CLEAR.md` before the lock (required when `copilotRequired: yes`) |
 | 2 | PHASE 3 A0 | Create | images + alt-text/rationale drafts | Figure registry (`approval: pending`) → PHASE 3.5 §15 |
 | 3 | PHASE 3.5 | Chat | `COPILOT_DESIGN_REVIEW.md` | Optional; folded into the DesignQA report |
-| 4 | PHASE 4 Step 0F | Chat | `COPILOT_FINAL_EBOOK_REVIEW.md` | Gate before the eBook PDF becomes the wording source (required when `copilotRequired: yes`) |
+| 4 | ~~PHASE 4 Step 0F~~ | — | — | Retired 2026-12-03 (#77); the number is kept so the other rows keep theirs |
 | 5 | PHASE 4 0P | Chat | `COPILOT_PRINT_PDF_REVIEW.md` | Optional; print drift list |
 | 6 | PHASE 4 Part B | Chat | `COPILOT_KINDLE_REVIEW.md` | Optional; assembly report |
 | 7 | PHASE 6.5 §9b | Chat | `COPILOT_PUBLICATION_QA.md` | One input to Publishing Ready (required when `copilotRequired: yes`) |
@@ -208,7 +208,7 @@ PASS 6 (tighten) ─▶ 0.9 audit ─▶ PASS 7 (voice; semi-locked) ─▶ poli
         └─ MANUSCRIPT_REVISED.md (after the lock: approved by <AUTHOR>) ─▶ 1 (changed sections) ─▶ 2 re-validates ─▶ 2.5 delta ─▶ new lock ─▶ 3.5A/3.5B re-run
         └─ 3W workbook: WORKBOOK_MANUSCRIPT_READY (end of 2) ─▶ Claude Design workbook (3) ─▶ InDesign eBook + print
                           ─▶ upload PDFs ─▶ W3 sync + check (PDF = DOCX = MD) ─▶ WORKBOOK_READY
-  ─▶ 4: [Copilot final eBook review 0F] ─▶ Part 0 sync + 0.7 spot check ─▶ 0P print QA closed ─▶ <AUTHOR> verifies eBook + print (chapter + workbook) in InDesign ─▶ LAYOUT_VERIFIED.md (0V) ─▶ 0C ─▶ Part A Kindle ─▶ 0C pass 2
+  ─▶ 4: Part 0 sync + 0.7 spot check ─▶ 0P print QA closed ─▶ <AUTHOR> verifies eBook + print (chapter + workbook) in InDesign ─▶ LAYOUT_VERIFIED.md (0V) ─▶ 0C ─▶ Part A Kindle ─▶ 0C pass 2
   ─▶ 5 ─▶ 6 ─▶ 6.5 ─▶ 6.9 audiobook, last (script from the Kindle output; XTTS draft; <AUTHOR> records the chapter in full in Audition; audiobook QA) ─▶ 7 ─▶ Published   (per chapter; 6.9 does not wait for B0, #43)
   Freeze chapters (#42): every content check in 2.5 ─▶ lock ─▶ small layout edits only ─▶ 4 Part 0 = final lock ─▶ read-only (content findings ─▶ next-edition log; major error ─▶ errata)
 
@@ -347,7 +347,7 @@ Per-chapter phase records (all at `<CH_ROOT>` root unless noted):
     │   ├── Audiobook/            script, markers [P1]; script from Kindle, Drafts/ (XTTS), final MP3, Trigger/ [P6.9]
     │   ├── RAG/                  PHASE 1 packet; Ingestion, Chunks/, Index/, Trigger/ [P1, P5]
     │   ├── Marketing/            Intake/, Seeds/, Trigger/ [P1]; Generated/        [P6]
-    │   ├── Governance/           reports, Trigger/, _Backups/, QA reports; Copilot/ (design, final eBook, print, Kindle, publication reviews) [P3.5, P4, P6.5]
+    │   ├── Governance/           reports, Trigger/, _Backups/, QA reports; Copilot/ (design, print, Kindle, publication reviews) [P3.5, P4, P6.5]
     │   ├── DeepResearch/         reference-only research folder: upload snapshots (1_Upload_First, 2_Upload_Second), the prompt, the manifest, and the results (Copilot report, reconciliation, RESEARCH_CLEAR) [P2.5]
     │   ├── DesignPacket/         _ds/ (DSM), packet/, figures_export/, templates/, uploads/, Trigger/ [P2 staging, P3]
     │   └── <ChapterName>_*Checklist / _Report files
@@ -368,10 +368,10 @@ Per-chapter phase records (all at `<CH_ROOT>` root unless noted):
 | `AUDIT_CLEAR.md` / `AUDIT_INCOMPLETE.md` | `_BookGovernance/Audit/Trigger/` | P0.9 Mode F | P1 entry; P3.5A entry (the DOCX must be newer) |
 | `RUN_CONGRUENCY.md` (v1.2.6): optional first line `pass 2` (or `pass 3`, PHASE 6.9); renamed `RUN_CONGRUENCY_done_<timestamp>.md` after the run | `Manuscript/Trigger/` (Parts: `Trigger/`) | <AUTHOR> | The watcher runs the congruency check now |
 | `MANUSCRIPT_LOCKED.md` / `MANUSCRIPT_LOCK_INCOMPLETE.md` (v1.2.5): run ID, chapter version, DOCX and MD SHA-256 hashes, finding and decision counts, decisions log, snapshot; a `freezePilot:` line marks a freeze chapter and is carried forward (#42) | `Manuscript/Trigger/` | P2.5 (once every finding is decided and applied, DOCX = MD) | Entry gates of P3 (A0 starts from it), P3.5, P3.5A, P3.5B, P3W, P4 Part 0/A; P4 B0 (since-lock delta); P6.9. **Stale** when a hash no longer matches the files or `MANUSCRIPT_REVISED.md` is newer |
-| `RESEARCH_CLEAR.md` / `RESEARCH_INCOMPLETE.md` (v1.3.0): hashes equal to the lock, Pass 4 and Copilot report refs, reconciliation counts, `changesAfterReport`, author approval | `DeepResearch/` | P2.5 (just before the lock) | P2.5 exit gate / lock; P4 Step 0F; P6.5 §9b; P7 |
+| `RESEARCH_CLEAR.md` / `RESEARCH_INCOMPLETE.md` (v1.3.0): hashes equal to the lock, Pass 4 and Copilot report refs, reconciliation counts, `changesAfterReport`, author approval | `DeepResearch/` | P2.5 (just before the lock) | P2.5 exit gate / lock; P4 Part 0 (0.3 research check); P6.5 §9b; P7 |
 | `COPILOT_RESEARCH_REPORT.md` (saved by <AUTHOR>), `RESEARCH_RECONCILIATION.md` (Claude) (v1.3.0) | `DeepResearch/` | <AUTHOR> (from Copilot) · P2.5 §3.2b | P2.5 decisions log; `RESEARCH_CLEAR.md` |
 | `START_HERE.md`, `PROMPT_PasteIntoCopilot.md`, `Copilot_Research_Handoff.md` (manifest), `1_Upload_First/`, `2_Upload_Second/` (v1.3.0): the reference-only snapshots and instructions for the Copilot research review | `DeepResearch/` | P2.5 audit run (rebuilt when the manuscript changes) | <AUTHOR> (drags the folders into Copilot) |
-| `Final_eBook_Handoff.md`, `COPILOT_FINAL_EBOOK_REVIEW_<date>.md` (<AUTHOR>), `Final_eBook_Gate_<date>.md` (Claude) (v1.3.0) | `Governance/Copilot/` | P4 Step 0F · <AUTHOR> | P4 Part 0 (0.2 starts only on an open gate); P6.5 §9b |
+| `Final_eBook_Handoff.md`, `COPILOT_FINAL_EBOOK_REVIEW_<date>.md`, `Final_eBook_Gate_<date>.md` (v1.3.0; **retired 2026-12-03, #77**: existing copies are history only) | `Governance/Copilot/` | (none) | (none) |
 | `COPILOT_DESIGN_REVIEW_`, `COPILOT_PRINT_PDF_REVIEW_`, `COPILOT_KINDLE_REVIEW_`, `COPILOT_PUBLICATION_QA_<date>.md` (v1.3.0, optional except the last) | `Governance/Copilot/` (book level: `_BookGovernance/Copilot/`) | <AUTHOR> (from Copilot) | P3.5 §15; P4 0P; P4 B6; P6.5 §9b |
 | `<ChapterName>_LockDecisions.md` (v1.2.5): one row per finding, blank **Decision** column | `Manuscript/` | P2.5 (rows) → <AUTHOR> (decisions), then `_Pipeline/RERUN_P2.5.md` | P2.5 apply run |
 | `MANUSCRIPT_REVISED.md` (v1.1.3): changed sections + reason, one dated section per revision; **after the lock, each section carries <AUTHOR>'s `Approved: <initials> <date>` line** (v1.2.5); after a freeze chapter's final lock, only a section titled `Errata — <criterion>: NE-<nnn>` belongs there (#42; since #48 the gates read the manuscript hashes, not this file's time: a newer section on its own is informational, and a text change shows in the DOCX hash) | `Manuscript/Trigger/` | <AUTHOR> (after PHASE 1; DOCX edited, MD brought in line with `docx_md_sync.py`) | (nothing wakes by itself; the author creates `RERUN_P1`, `RERUN_P2`, `RERUN_P2.5` in turn) P1 re-run from Step 1 for the changed sections → P2 re-validation → P2.5 delta audit + new lock; P3.5A / 3.5B re-run; P4 Part 0 stop (if newer than the eBook PDF: re-export) |
@@ -438,7 +438,7 @@ Rules: triggers only fire workflows for chapters whose `automationStatus` is `ac
 | Local LLM (Ollama, e.g. phi4 14B) — v1.1 | PHASE 7 Part B recommendations (from the unmet checks only); writing/voice checks; grounded chat over the book | 7 (+ tools) |
 | Deterministic local tools (no LLM) — v1.1 | References check (Crossref), glossary rollup + drift, print vs. eBook QA (v1.1.2), print build to tagged text (`idml_build.py`, v1.1.3), eBook pagination and print (`ebook_paginate.py`, `ebook_print.py`, v1.2), print IDML builds (`idml_chapter_build.py`, `idml_workbook_build.py`, v1.2), print bold check (`print_bold_check.py`, #72), DOCX → MD replica sync (`docx_md_sync.py`, v1.2.5), PHASE 7 Part A evidence | 1, 2.5, 3W, 3.5A, 3.5B, 4, 7 |
 | Claude Design | DSM-bound HTML packet, layouts, exports; applies HTML fixes | 3 (and fixes from 3.5 / 6.5) |
-| Microsoft Copilot (Researcher / Chat / Create), personal Microsoft 365 Premium; **human-initiated handoffs only** (v1.3.0) | Independent research verification; independent artifact reviews (design, final eBook, print, Kindle, cross-format); concept image generation. Evidence and drafts only; never edits the manuscript, never certifies, never opens a gate alone | 2.5, 3 (A0), 3.5, 4 (0F, 0P, B), 6.5 |
+| Microsoft Copilot (Researcher / Chat / Create), personal Microsoft 365 Premium; **human-initiated handoffs only** (v1.3.0) | Independent research verification; independent artifact reviews (design, print, Kindle, cross-format); concept image generation. Evidence and drafts only; never edits the manuscript, never certifies, never opens a gate alone | 2.5, 3 (A0), 3.5, 4 (0P, B), 6.5 |
 | Gemini / Firefly / Photoshop / Illustrator (<AUTHOR>, manual) | Figure generation and finishing (RGB masters, CMYK TIFFs) | 3 (A0) |
 | Ollama: drafting model (default Qwen2.5 14B Instruct) | Grounded marketing/design drafts | 5 (configure), 6 (run) |
 | ONNX/TEI embedding container (default `nomic-ai/nomic-embed-text-v1.5`) | Local embeddings for `<RAG_COLLECTION>` (Track L); one model for all chapters | 5, 6 (query embeddings) |
@@ -456,7 +456,7 @@ Rules: triggers only fire workflows for chapters whose `automationStatus` is `ac
 |---|---|---|---|---|
 | Research | Claude (Pass 4, reconciliation) | Copilot Researcher | `references_check.py` | <AUTHOR> |
 | Figures | Claude (prompts, registry), Gemini / Copilot / Firefly (images) | Copilot (optional design review) | Photoshop (resolution, CMYK) | <AUTHOR> |
-| eBook / print / Kindle | Claude, Claude Design, InDesign | Copilot (0F, 0P, B) | Part 0 comparison, congruency check, preflight, EPUBCheck, Kindle Previewer | <AUTHOR> |
+| eBook / print / Kindle | Claude, Claude Design, InDesign | Copilot (0P, B) | Part 0 comparison, congruency check, preflight, EPUBCheck, Kindle Previewer | <AUTHOR> |
 | Publication | Claude (QA report) | Copilot (§9b) | all of the above | <AUTHOR> (PHASE 7) |
 
 **Local-LLM context load order (8k window):** VoiceKit → TerminologyLock → Claims + Do-Not-Claim → Marketing rules → Design rules → Governance rules → RAG query rules → task.

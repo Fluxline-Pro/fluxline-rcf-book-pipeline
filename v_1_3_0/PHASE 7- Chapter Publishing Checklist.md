@@ -197,13 +197,12 @@
 
 ## PHASE 4 — Layout verification before Kindle (v1.3.0)
 
-- [ ] `Manuscript/Trigger/LAYOUT_VERIFIED.md` created by <AUTHOR> and newer than the eBook, print and workbook PDFs (chapters with a lock)
+- [ ] `Manuscript/Trigger/LAYOUT_VERIFIED.md` created by <AUTHOR> and newer than the eBook, print and workbook PDFs, and than `MANUSCRIPT_SYNCED.md` unless every sync file written after it (superseded copies included) says `layoutNeutral: yes` (#79) (chapters with a lock)
 - [ ] eBook and print books (chapter and workbook) checked in InDesign; 0P closed; workbook ready and its print QA closed
 - [ ] Kindle built after the layouts were verified (the audiobook is recorded last, in PHASE 6.9)
 
 ## PHASE 4 — Copilot reviews (v1.3.0)
 
-- [ ] Copilot-required chapters (`copilotRequired: yes`): `Governance/Copilot/Final_eBook_Gate_<date>.md` present with outcome PASS, or CONDITIONAL PASS with each finding accepted in writing, or a `final-ebook` waiver (N/A if `copilotRequired: no`)
 - [ ] Print PDF and Kindle Copilot reviews: confirmed blocking findings fixed or accepted in writing (optional steps)
 - [ ] EPUB validation, Kindle Previewer, InDesign preflight and proofs done separately (a Copilot review replaces none of them)
 

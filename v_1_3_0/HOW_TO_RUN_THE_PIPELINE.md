@@ -10,7 +10,7 @@
 
 **New (2026-11-16, unreleased, #42): the manuscript freezes after PHASE 4 Part 0.** For a **freeze chapter** (its `MANUSCRIPT_LOCKED.md` has a `freezePilot:` line; the pilot is the first chapter locked with it, and Ch1 to Ch6 keep the old process), every content check is done before the lock (Step 2a). After the lock you change wording only in the eBook and print layouts, and only small edits. Part 0 copies them back once; that is the **final lock** (Step 4). From then on the manuscript is read-only: findings go to the next-edition log, and only a major error reopens a chapter (errata).
 
-**New in v1.3.0: Microsoft Copilot as a governed second opinion.** At seven points the pipeline hands you a list of files and a prompt (in `COPILOT_HANDOFFS/`); you open Microsoft Copilot yourself, upload the named files, paste the prompt, and save the answer where it says. Claude then checks the answer and the gate moves on only with your decision. Copilot checks research (before the lock), generates concept images, and gives independent reads of the design, the final eBook PDF, the print PDF, the Kindle files, and the whole publication. **Nothing in this pipeline calls or has access to your Copilot.** See "Copilot checkpoints" at the end of this guide. The same release also adds Pass 4 (science and source verification) and makes sidebars an optional per-book setting.
+**New in v1.3.0: Microsoft Copilot as a governed second opinion.** At six points (seven until the final eBook review was retired on 2026-12-03, #77) the pipeline hands you a list of files and a prompt (in `COPILOT_HANDOFFS/`); you open Microsoft Copilot yourself, upload the named files, paste the prompt, and save the answer where it says. Claude then checks the answer and the gate moves on only with your decision. Copilot checks research (before the lock), generates concept images, and gives independent reads of the design, the print PDF, the Kindle files, and the whole publication. **Nothing in this pipeline calls or has access to your Copilot.** See "Copilot checkpoints" at the end of this guide. The same release also adds Pass 4 (science and source verification) and makes sidebars an optional per-book setting.
 
 This is the operating guide: what to do, in what order, one step at a time. The PHASE files hold the full rules; `MASTER_PIPELINE_OVERVIEW.md` holds every path, gate, and trigger, and wins if anything here disagrees.
 
@@ -216,7 +216,7 @@ This follows the order in Steps 2c and 2d: the packet and figures, your updates,
 
 🤖 **Automatic**, after 30 minutes with no further changes in `eBook/`:
 1. **3.5 closed:** writes `DESIGN_READY.md` as attested by your upload, if PHASE 3.5 hadn't already.
-2. **Part 0, manuscript sync:** **first, Step 0F (when `copilotRequired: yes`)** pauses and gives you the handoff for Copilot checkpoint 4 (see below); the sync starts when you have saved the review or a `final-ebook` waiver and its findings are resolved. Then it checks the manuscript is still locked, then compares it with your eBook PDF. It expects no differences; any it finds is listed in `_Pipeline/P4_DECISIONS.md` for your decision, since it would change the locked text (v1.2.5). Writes `MANUSCRIPT_SYNCED.md`.
+2. **Part 0, manuscript sync:** it checks the manuscript is still locked, then compares it with your eBook PDF. It expects no differences; any it finds is listed in `_Pipeline/P4_DECISIONS.md` for your decision, since it would change the locked text (v1.2.5). Writes `MANUSCRIPT_SYNCED.md`.
 3. **0R, references re-check:** report-only, since the manuscript is now locked.
 4. **0G, glossary lock:** refreshes the chapter glossary from the locked text and rebuilds the **official master glossary** and the drift report.
 5. **Part A, Kindle:** DOCX, HTML, metadata, and figures. **From v1.3.0 it waits for Step 5v** (your InDesign verification of the eBook and print books, chapter and workbook); nothing is built for Kindle until you confirm the layouts are final.
@@ -283,7 +283,7 @@ It changes nothing; it writes `_BookGovernance/PrintQA/<ChapterName>_PrintQA.md`
 
 🧑 **You** (as the graphic designer):
 1. Check the chapter's eBook and print books, and the workbook's eBook and print, in InDesign for final anomalies. Fix them there (wording that should reach the manuscript goes through the DOCX and `MANUSCRIPT_REVISED.md`, or Part 0's decision list). For a freeze chapter (#42) this is the last chance for a small wording edit: make it in the layouts and re-export, and Part 0 syncs it before Kindle is built. After the Kindle build, wording is final.
-2. Re-export the PDFs: the eBook PDF to `eBook/`, the print PDF to `InDesign/<ChapterName>_Print7x10.pdf`, the workbook PDFs as Step 5 says. Part 0 (Step 4) and 0P (Step 5b) re-run by themselves; for `copilotRequired: yes`, a new eBook PDF first re-opens Step 0F (a new Copilot review or a `final-ebook` waiver) for the changed pages. If you ran the optional Copilot print review, use its confirmed findings as a checklist.
+2. Re-export the PDFs: the eBook PDF to `eBook/`, the print PDF to `InDesign/<ChapterName>_Print7x10.pdf`, the workbook PDFs as Step 5 says. Part 0 (Step 4) and 0P (Step 5b) re-run by themselves. If you ran the optional Copilot print review, use its confirmed findings as a checklist.
 3. Wait until the Part 0 and 0P results are closed (nothing left to check; warnings fixed or accepted).
 4. **Create `Manuscript/Trigger/LAYOUT_VERIFIED.md` yourself** (the template is in PHASE 4, Step 0V). Claude never writes it. Then **create `_Pipeline/RERUN_P4.md`**: creating `LAYOUT_VERIFIED.md` alone wakes nothing.
 
@@ -434,10 +434,10 @@ The phase runner watches only the events in the table below; anything else you c
 |---|---|---|
 | Drop the manuscript in `<PASS7_SOURCE>` | Yes: PHASE 1 | none |
 | Create `_Pipeline/APPROVE_EDITORIAL.md` | Yes: PHASE 2 | none |
-| Upload the final eBook PDF to `eBook/`, or create `DesignPacket/Trigger/DESIGN_READY.md` | Yes: PHASE 4 (after 30 quiet minutes) | none; for `copilotRequired: yes` Step 0F pauses it |
+| Upload the final eBook PDF to `eBook/`, or create `DesignPacket/Trigger/DESIGN_READY.md` | Yes: PHASE 4 (after 30 quiet minutes) | none |
 | Upload the final workbook PDF | Yes: PHASE 3W W3 | none |
 | Create `_Pipeline/RERUN_P<n>.md` | Yes: re-runs that phase | none |
-| Save a Copilot report (research, final eBook, design, print, Kindle, publication) | **No** | create the `RERUN_P<n>.md` the handoff names (`2.5`, `4`, `3.5`, `6.5`) |
+| Save a Copilot report (research, design, print, Kindle, publication) | **No** | create the `RERUN_P<n>.md` the handoff names (`2.5`, `4`, `3.5`, `6.5`) |
 | Add a line to `Copilot_Waivers.md` | **No** | create the matching `RERUN_P<n>.md` |
 | Create `LAYOUT_VERIFIED.md` | **No** | create `_Pipeline/RERUN_P4.md` |
 | Export the final narration MP3 (PHASE 6.9) | **No** (a local watcher runs the audiobook QA) | once the QA email arrives, create `_Pipeline/RERUN_P6.9.md` |
@@ -495,19 +495,9 @@ A dedicated Copilot agent (`COPILOT_AGENT_INSTRUCTIONS.md`) is optional: the han
 | **You approve** | Production Ready / `DESIGN_READY.md` (always yours) |
 | **Invalidated by** | A new export, a manuscript or registry change |
 
-### 4. Final eBook review (PHASE 4 Step 0F; required when `copilotRequired: yes`)
+### 4. Final eBook review (PHASE 4 Step 0F): retired 2026-12-03 (#77)
 
-| | |
-|---|---|
-| **When** | After you upload the final eBook PDF; PHASE 4 pauses and writes `Governance/Copilot/Final_eBook_Handoff.md` |
-| **Why** | An independent final read before the PDF becomes the manuscript's wording source |
-| **Upload** | The eBook PDF, the manuscript MD (and DOCX), the reference list, figure registry, terminology lock, condensed DSM checklist, `RESEARCH_CLEAR.md` + `RESEARCH_RECONCILIATION.md`, the layout-wording log if any |
-| **Mode / prompt** | Chat · `COPILOT_HANDOFFS/COPILOT_PHASE4_FINAL_EBOOK_REVIEW.md` |
-| **Output / save to** | `COPILOT_FINAL_EBOOK_REVIEW.md` → `<CH_ROOT>/Governance/Copilot/COPILOT_FINAL_EBOOK_REVIEW_<date>.md` (or add a `final-ebook: waived — <reason> (<initials> <date>)` line to `Governance/Copilot/Copilot_Waivers.md`) |
-| **Pass / fail** | `PASS` or accepted `CONDITIONAL PASS` lets Part 0 continue. `FAIL` / `AUTHOR DECISION REQUIRED` stop the chapter until you fix the eBook and re-upload, or accept the findings in writing |
-| **Next** | Create `_Pipeline/RERUN_P4.md` (saving the report does not start anything): Claude verifies the findings, writes `Final_eBook_Gate_<date>.md`, and Part 0 runs (0.2 onward) |
-| **You approve** | Each non-blocking finding you accept; any wording change that touches research (goes through `MANUSCRIPT_REVISED.md` and a re-lock; after a freeze chapter's final lock, only as errata for a major error, otherwise to the next-edition log, #42) |
-| **Invalidated by** | A new eBook PDF (the changed pages), or a manuscript change other than the Part 0 changes taken from the PDF that was reviewed |
+There is no Copilot step here any more. The PHASE 3 / 3.5 design QA, your layout sign-off (`LAYOUT_VERIFIED.md`, Step 0V) and the congruency passes cover the final eBook PDF, so PHASE 4 Part 0 starts as soon as you upload it. A PDF wording change that touches research is still held back by Part 0 (0.3) for a `MANUSCRIPT_REVISED.md` change and a PHASE 2.5 delta audit. The section number is kept so that the references to sections 5 to 7 still match.
 
 ### 5. Print PDF review (PHASE 4 0P; optional)
 
@@ -555,4 +545,4 @@ A dedicated Copilot agent (`COPILOT_AGENT_INSTRUCTIONS.md`) is optional: the han
 
 ### Waivers
 
-Any required Copilot step can be waived by a line in `Governance/Copilot/Copilot_Waivers.md`: `research`, `final-ebook` or `publication-qa`, then `: waived — <reason> (<initials> <date>)`. Claude copies it into the report and the PHASE 7 checklist; it is never silent. If Copilot is unavailable (a usage limit is reached, the service or model changes), a waiver, a delay, or, for research only, a recorded Claude backup run is the correct response (see the backup path in `COPILOT_HANDOFFS/COPILOT_HANDOFF_STANDARD.md`); do not paper over it.
+Any required Copilot step can be waived by a line in `Governance/Copilot/Copilot_Waivers.md`: `research` or `publication-qa` (`final-ebook` is retired with Step 0F, #77), then `: waived — <reason> (<initials> <date>)`. Claude copies it into the report and the PHASE 7 checklist; it is never silent. If Copilot is unavailable (a usage limit is reached, the service or model changes), a waiver, a delay, or, for research only, a recorded Claude backup run is the correct response (see the backup path in `COPILOT_HANDOFFS/COPILOT_HANDOFF_STANDARD.md`); do not paper over it.

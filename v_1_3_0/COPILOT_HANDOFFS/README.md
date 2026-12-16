@@ -32,7 +32,6 @@ Claude consumes the saved report ◀── you save it where it says ◀── C
 | `COPILOT_PHASE2_5_RESEARCH_REVIEW.md` | PHASE 2.5 | Researcher | `COPILOT_RESEARCH_REPORT.md` | `RESEARCH_CLEAR.md` before `MANUSCRIPT_LOCKED.md` |
 | `COPILOT_PHASE3_IMAGE_GENERATION.md` | PHASE 3 A0 | Create | one image per request + `<FigureID>_opt<n>_AltText_Rationale.md` | figure registry → PHASE 3.5 |
 | `COPILOT_PHASE3_5_DESIGN_REVIEW.md` | PHASE 3.5 (optional) | Chat | `COPILOT_DESIGN_REVIEW.md` | folded into the DesignQA report |
-| `COPILOT_PHASE4_FINAL_EBOOK_REVIEW.md` | PHASE 4 Step 0F | Chat | `COPILOT_FINAL_EBOOK_REVIEW.md` | the eBook PDF is not accepted as final wording source until resolved |
 | `COPILOT_PRINT_PDF_REVIEW.md` | PHASE 4 0P (optional) | Chat | `COPILOT_PRINT_PDF_REVIEW.md` | print drift list, PHASE 6.5 |
 | `COPILOT_KINDLE_REVIEW.md` | PHASE 4 Part B (optional) | Chat | `COPILOT_KINDLE_REVIEW.md` | Part B, PHASE 6.5 |
 | `COPILOT_PHASE6_5_PUBLICATION_QA.md` | PHASE 6.5 | Chat | `COPILOT_PUBLICATION_QA.md` | one input to Publishing Ready, never the whole gate |
@@ -46,7 +45,7 @@ Claude consumes the saved report ◀── you save it where it says ◀── C
 | Kind | Location |
 |---|---|
 | Research folder (reference only): upload snapshots, prompt, manifest, report, reconciliation, `RESEARCH_CLEAR.md` | `<CH_ROOT>/DeepResearch/` |
-| Design, final eBook, print, Kindle, publication reviews | `<CH_ROOT>/Governance/Copilot/` (book level: `<BOOK_ROOT>/_BookGovernance/Copilot/`) |
+| Design, print, Kindle, publication reviews | `<CH_ROOT>/Governance/Copilot/` (book level: `<BOOK_ROOT>/_BookGovernance/Copilot/`) |
 | Copilot image handoffs, alt-text and rationale drafts | `<CH_ROOT>/Figures/Copilot/` |
 | Generated image drafts | `<CH_ROOT>/Figures/Drafts/` |
 
@@ -67,7 +66,6 @@ Claude consumes the saved report ◀── you save it where it says ◀── C
 | Research review (PHASE 2.5) | **Required**, or a `research` waiver | Opt-in, through `MANUSCRIPT_REVISED.md` and a re-lock |
 | Image generation | Optional generator | Optional |
 | Design review (3.5) | Optional | Optional |
-| Final eBook review (4 / 0F) | **Required**, or a waiver | Optional |
 | Print and Kindle reviews (Kindle is book level) | Optional | Optional |
 | Publication QA (6.5) | **Required**, or a waiver | Optional |
 
