@@ -133,6 +133,7 @@ A house rule about the **manuscript** applies from its date to chapters **not ye
 | 2026-12-06 | Reference numbers and anything else near the binding stay ≥ the KDP gutter + 0.05 in (Step 3 §5) | every print export from the date |
 | 2026-12-07 | HumanSourceCheck: Tier 1 only, common knowledge excluded, one signature (Step 2 §4) | chapters locked from the date |
 | 2026-12-15 | Headings in Title Case (workbook style: articles, conjunctions and prepositions of four letters or fewer lowercase unless first or after a colon; framework terms keep their own form) | chapters locked from the date (Ch13 onward; earlier chapters only if named) |
+| 2026-12-20 | Punctuation: em dashes are kept for emphasis only, such as landing a strong point; interrupters, asides and add-ons take a comma, a new sentence, a colon or a semicolon, whichever reads best; never a double hyphen (`--`) in place of an em dash. Sharpens the 2026-11-03 rule | new wording from the date |
 
 ### The author TODO file
 
